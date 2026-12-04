@@ -1,9 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aswin V â€” AI Systems Engineering Portfolio</title>
+  <title>Aswin V — AI Systems Engineering Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -204,7 +204,7 @@
 <body>
   <div class="wrap">
     <header>
-      <div class="kicker">AI Systems Engineering Portfolio Â· Evidence-First</div>
+      <div class="kicker">AI Systems Engineering Portfolio · Evidence-First</div>
       <h1>Aswin V</h1>
       <p class="subtitle">
         Inference tooling, deterministic AI verification, and enterprise automation. I build lean systems that run on commodity hardware, measure their own failure modes, and ship.
@@ -221,11 +221,11 @@
 
     <section class="metrics-strip">
       <div class="stat">
-        <div class="stat-val">4.0 â†’ 0.5 FTE</div>
+        <div class="stat-val">4.0 → 0.5 FTE</div>
         <div class="stat-lbl">87.5% enterprise workload reduction (CMA CGM Eureka Award 2026)</div>
       </div>
       <div class="stat">
-        <div class="stat-val">3.54Ã—â€“3.61Ã—</div>
+        <div class="stat-val">3.54×–3.61×</div>
         <div class="stat-lbl">Hadamard-W4 DiT weight compression + 23.27 ms 240-layer LoRA swap</div>
       </div>
       <div class="stat">
@@ -243,14 +243,14 @@
       <article class="card">
         <div class="card-head">
           <div class="card-title"><a href="https://github.com/opptunist/aii-w4-swap" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">1. aii-w4-swap &amp; ComfyUI-Aii-W4 &mdash; 4-Bit Quantization + SQLite LoRA Hot-Swap &nearr;</a></div>
-          <span class="badge">Triton Â· PyTorch Â· SQLite</span>
+          <span class="badge">Triton · PyTorch · SQLite</span>
         </div>
         <p>Packs DiT linear layers into 4-bit Hadamard <code>H_64</code> residual weights with a low-rank SVD branch and dynamically hot-swaps LoRA adapters from SQLite without re-packing base weights.</p>
         <ul>
-          <li><strong>FP8 Tensor Core Dispatch (Blackwell MIG, CC 12.0):</strong> Column-major Triton unpack into <code>torch._scaled_mm</code> achieved <strong>1.09Ã—</strong> vs BF16 (<code>0.792 ms</code> vs <code>0.863 ms</code>) on <code>(4096, 3840, 3840)</code> and <strong>1.13Ã—</strong> (<code>1.675 ms</code> vs <code>1.890 ms</code>) on <code>(4096, 3840, 10240)</code>, with <code>3.54Ã—â€“3.61Ã—</code> compression.</li>
+          <li><strong>FP8 Tensor Core Dispatch (Blackwell MIG, CC 12.0):</strong> Column-major Triton unpack into <code>torch._scaled_mm</code> achieved <strong>1.09×</strong> vs BF16 (<code>0.792 ms</code> vs <code>0.863 ms</code>) on <code>(4096, 3840, 3840)</code> and <strong>1.13×</strong> (<code>1.675 ms</code> vs <code>1.890 ms</code>) on <code>(4096, 3840, 10240)</code>, with <code>3.54×–3.61×</code> compression.</li>
           <li><strong>Zero-Repack Hot-Swap:</strong> Indexed <code>1,000</code> adapters in a <code>160.0 KB</code> SQLite DB and swapped <code>240</code> layers in <strong>23.27 ms</strong> (Blackwell) / <strong>66.43 ms</strong> (Tesla T4); includes <code>.safetensors</code> parser (<code>convert_loras_to_sqlite.py</code>) and dual-adapter <code>ZipLoRA-Ortho</code> merging.</li>
         </ul>
-        <div class="callout">Honest limit: Small-batch <code>M=64</code> runs at <code>0.48Ã—</code> BF16 due to Python wrapper overhead, and Turing <code>sm_75</code> (T4) falls back to <code>associative_dequant</code> (<code>0.57Ã—â€“0.77Ã—</code> FP16).</div>
+        <div class="callout">Honest limit: Small-batch <code>M=64</code> runs at <code>0.48×</code> BF16 due to Python wrapper overhead, and Turing <code>sm_75</code> (T4) falls back to <code>associative_dequant</code> (<code>0.57×–0.77×</code> FP16).</div>
         <div class="tags">
           <span class="tag">PyTorch</span><span class="tag">Triton</span><span class="tag">FP8 _scaled_mm</span><span class="tag">ComfyUI</span><span class="tag">SQLite</span>
         </div>
@@ -259,7 +259,7 @@
       <article class="card">
         <div class="card-head">
           <div class="card-title"><a href="https://github.com/opptunist/aii-verifier" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">2. aii-verifier &mdash; Deterministic Sufficiency Gate, Receipts &amp; Agent Harness &nearr;</a></div>
-          <span class="badge">Python Stdlib Â· FTS5 Â· SHA-256</span>
+          <span class="badge">Python Stdlib · FTS5 · SHA-256</span>
         </div>
         <p>Local retrieval + deterministic sufficiency gating + tamper-evident audit receipts built to eliminate ungrounded or wrong-slot model answers.</p>
         <ul>
@@ -276,7 +276,7 @@
       <article class="card">
         <div class="card-head">
           <div class="card-title">3. Aii Sovereign Go Backend &amp; Desktop Shell (Aii-go)</div>
-          <span class="badge">Go Â· TypeScript Â· Tauri 2</span>
+          <span class="badge">Go · TypeScript · Tauri 2</span>
         </div>
         <p>Local-first AI assistant backend and desktop client designed with zero first-party servers and zero telemetry.</p>
         <ul>
@@ -291,7 +291,7 @@
       <article class="card">
         <div class="card-head">
           <div class="card-title">4. AiiNative Android Companion &amp; Tenantry Multi-Tenant SaaS</div>
-          <span class="badge">Kotlin KMP Â· Next.js Â· Postgres RLS</span>
+          <span class="badge">Kotlin KMP · Next.js · Postgres RLS</span>
         </div>
         <p>Two shipped application stacks spanning mobile edge inference packaging and production multi-tenant SaaS security.</p>
         <ul>
@@ -315,9 +315,9 @@
       </thead>
       <tbody>
         <tr>
-          <td><code>aii-w4-swap</code> DiT GEMM (<code>4096Ã—3840Ã—10240</code>)</td>
+          <td><code>aii-w4-swap</code> DiT GEMM (<code>4096×3840×10240</code>)</td>
           <td>HF PRO ZeroGPU (Blackwell MIG)</td>
-          <td><code>1.675 ms</code> vs <code>1.890 ms</code> BF16 (<code>1.13Ã—</code>), <code>3.61Ã—</code> compression</td>
+          <td><code>1.675 ms</code> vs <code>1.890 ms</code> BF16 (<code>1.13×</code>), <code>3.61×</code> compression</td>
         </tr>
         <tr>
           <td><code>aii-w4-swap</code> 240-layer SQLite Hot-Swap</td>
@@ -341,8 +341,8 @@
         </tr>
         <tr>
           <td>CMA CGM / CEVA Payroll &amp; Billing Automation</td>
-          <td>Enterprise Production (Dec 2021â€“Present)</td>
-          <td><code>4.0 FTE â†’ 0.5 FTE</code> (<code>87.5%</code> reduction), Eureka Award Nov 2026</td>
+          <td>Enterprise Production (Dec 2021–Present)</td>
+          <td><code>4.0 FTE → 0.5 FTE</code> (<code>87.5%</code> reduction), Eureka Award Nov 2026</td>
         </tr>
       </tbody>
     </table>
@@ -351,11 +351,11 @@
     <section class="projects">
       <article class="card">
         <div class="card-head">
-          <div class="card-title">Senior Officer â€” CMA CGM (CEVA Logistics Division)</div>
-          <span class="badge">Dec 2021 â€“ Present Â· Chennai</span>
+          <div class="card-title">Senior Officer — CMA CGM (CEVA Logistics Division)</div>
+          <span class="badge">Dec 2021 – Present · Chennai</span>
         </div>
         <ul>
-          <li><strong>Eureka â€” Idea of the Year (Nov 2026):</strong> End-to-end automation across CEVA payroll and USA billing (<code>4.0 FTE â†’ 0.5 FTE</code>).</li>
+          <li><strong>Eureka — Idea of the Year (Nov 2026):</strong> End-to-end automation across CEVA payroll and USA billing (<code>4.0 FTE → 0.5 FTE</code>).</li>
           <li><strong>Intelligent Document Processing:</strong> Built ABBYY Vantage extraction &amp; validation pipelines for shipping and compliance contracts.</li>
           <li><strong>RPA &amp; Reporting:</strong> Production bots in Automation Anywhere, Power Automate, Python, and VBA with Power BI dashboards.</li>
         </ul>
@@ -363,11 +363,11 @@
       <article class="card">
         <div class="card-head">
           <div class="card-title">Education &amp; Certifications</div>
-          <span class="badge">2018 â€“ 2021</span>
+          <span class="badge">2018 – 2021</span>
         </div>
         <ul>
           <li><strong>B.C.A.</strong>, Patrician College of Arts and Science, University of Madras (<code>70%</code>)</li>
-          <li>Google Certified Data Analyst Â· Big Data &amp; Entrepreneurship Development</li>
+          <li>Google Certified Data Analyst · Big Data &amp; Entrepreneurship Development</li>
         </ul>
       </article>
     </section>
@@ -378,4 +378,3 @@
   </div>
 </body>
 </html>
-
