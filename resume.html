@@ -297,14 +297,28 @@
 
       <div class="item">
         <div class="item-head">
-          <div class="item-title"><a href="https://github.com/opptunist/aii-verifier" target="_blank" rel="noopener">aii-verifier &mdash; Deterministic Sufficiency Gate, Receipts &amp; Fail-Closed Agent Harness</a></div>
+          <div class="item-title"><a href="https://github.com/opptunist/aii-verifier" target="_blank" rel="noopener">aii-verifier &mdash; Installable Deterministic RAG Sufficiency Gate, Audit &amp; Agent Harness</a></div>
           <div class="item-meta">Python (Zero External Dependencies) · SQLite FTS5</div>
         </div>
-        <div class="item-sub">github.com/opptunist/aii-verifier · 100% Stdlib · Self-Testing Verification Suite</div>
+        <div class="item-sub">github.com/opptunist/aii-verifier · pip-installable stdlib library · GitHub Actions CI green</div>
         <ul>
-          <li>Replaced naive substring-containment RAG checks with <code>sufficiency.py</code> (<code>MINIMAL</code>/<code>UNIQUE</code>/<code>PRESENT</code> rules + head-noun attachment): reached <strong><code>100.0%</code> (<code>20/20</code>) certified precision</strong> on <code>22</code> real multi-numeral notes vs <code>40.7%</code> containment, and raised Kaggle CPU pipeline precision (<code>29</code> items) from <strong><code>51.7%</code> raw to <code>81.2%</code></strong> at <code>55.2%</code> coverage.</li>
-          <li>Built <code>receipts.py</code> (append-only SHA-256 hash-chained JSONL logs detecting 3 tamper modes) and <code>harness.py</code> (event-sourced task board enforcing exit-<code>0</code> acceptance gates, write-scope conflict checks, and retry budgets; <code>11/11</code> self-test guarantees passing).</li>
-          <li>Scaled SQLite FTS5 cited-fact indexing to <code>55,061</code> Common Crawl facts (<code>97.2%</code> R@1, <code>330.7 B/fact</code>, <code>4,019 facts/s</code>) and established mandatory deterministic lookup baselines after auditing earlier copy-policy eval inflation.</li>
+          <li>Shipped <code>aii_verifier</code> (typed stdlib package, <code>25</code> unit tests passing) alongside <code>audit.py</code>, <code>monitor.py</code> (CI precision-drift gate), and <code>benchmark.py</code> (<code>76.2%</code> certified precision vs <code>45.5%</code> first-span baseline on <code>22</code> multi-candidate items).</li>
+          <li>Built <code>sufficiency.py</code> (<code>100.0%</code> precision on <code>22</code> real multi-numeral notes vs <code>40.7%</code> containment; raised Kaggle CPU QA pipeline from <code>51.7%</code> raw to <code>81.2%</code> at <code>55.2%</code> coverage), plus SHA-256 hash-chained receipts (<code>receipts.py</code>) and fail-closed harness (<code>harness.py</code>, <code>11/11</code> guarantees).</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="item-head">
+          <div class="item-title">
+            <a href="https://github.com/opptunist/aii-local-search" target="_blank" rel="noopener">aii-local-search</a> &amp;
+            <a href="https://github.com/opptunist/aii-fts5-memory" target="_blank" rel="noopener">aii-fts5-memory</a> &mdash; Local Web Search, Structured Ingestion &amp; FTS5 Recall
+          </div>
+          <div class="item-meta">Python · FastAPI · SQLite FTS5 · Wikipedia / Wikidata / GDELT · CI Green</div>
+        </div>
+        <div class="item-sub">github.com/opptunist/aii-local-search · github.com/opptunist/aii-fts5-memory</div>
+        <ul>
+          <li><strong><code>aii-local-search</code>:</strong> Zero-paid-API FastAPI multi-engine search service (`ddgs`, Bing base64 redirect unwrapping, SSRF-hardened Trafilatura extractor blocking loopback/private/metadata IPs, SQLite TTL cache) with Wikipedia, Wikidata, GDELT, and GLiNER-connective triple ingestion.</li>
+          <li><strong><code>aii-fts5-memory</code>:</strong> Zero-dependency SQLite FTS5 Markdown indexer (`porter unicode61` + BM25) returning exact `file:line` citations with no daemon or vector server required.</li>
         </ul>
       </div>
 
