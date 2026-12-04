@@ -1,0 +1,361 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aswin V â€” AI Systems Engineer &amp; Enterprise Automation Lead</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --paper: #ffffff;
+      --surface: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0369a1;
+      --accent-soft: #e0f2fe;
+      --border: #e2e8f0;
+      --award-bg: #fffbeb;
+      --award-border: #f59e0b;
+      --award-text: #78350f;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0f17;
+        --paper: #111827;
+        --surface: #1e293b;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+        --accent-soft: rgba(56, 189, 248, 0.14);
+        --border: #1e293b;
+        --award-bg: rgba(245, 158, 11, 0.12);
+        --award-border: #d97706;
+        --award-text: #fcd34d;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 28px 16px 60px;
+      font-size: 13.5px;
+    }
+    .toolbar {
+      max-width: 880px;
+      margin: 0 auto 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--text);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { opacity: 0.92; color: #ffffff; }
+    .page {
+      max-width: 880px;
+      margin: 0 auto;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px 40px;
+      box-shadow: 0 10px 30px rgba(2, 6, 23, 0.08);
+    }
+    header {
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+    .name-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    h1 {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+    .role {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+    .contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .contact a { color: var(--text); text-decoration: none; font-weight: 500; }
+    .contact a:hover { color: var(--accent); text-decoration: underline; }
+    .award {
+      background: var(--award-bg);
+      border-left: 4px solid var(--award-border);
+      color: var(--award-text);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 12.8px;
+      margin-bottom: 18px;
+    }
+    section { margin-bottom: 18px; }
+    h2 {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+    }
+    .summary { font-size: 13.3px; color: var(--text); line-height: 1.58; }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 14px;
+    }
+    .skill-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 11px;
+    }
+    .skill-box strong {
+      display: block;
+      font-size: 12px;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+    .skill-box span { font-size: 12px; color: var(--muted); }
+    .item { margin-bottom: 13px; }
+    .item:last-child { margin-bottom: 0; }
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+    .item-title { font-size: 14.2px; font-weight: 700; }
+    .item-title a { color: var(--text); text-decoration: none; }
+    .item-title a:hover { color: var(--accent); text-decoration: underline; }
+    .item-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .item-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    ul { padding-left: 17px; }
+    li { margin-bottom: 3.5px; font-size: 12.9px; }
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+    }
+    @media (max-width: 700px) {
+      .page { padding: 22px 18px; }
+      .skills-grid, .two-col { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body { background: #ffffff !important; color: #000000 !important; padding: 0; font-size: 11px; }
+      .toolbar { display: none !important; }
+      .page {
+        max-width: 100%;
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        background: #ffffff !important;
+      }
+      header { border-bottom-color: #0f172a; margin-bottom: 10px; padding-bottom: 8px; }
+      h1 { font-size: 22px; }
+      .role, h2, .item-sub, .skill-box strong { color: #0f172a !important; }
+      h2 { border-bottom-color: #94a3b8; margin-bottom: 6px; font-size: 11.5px; }
+      .award { background: #fffbeb !important; color: #78350f !important; border-left-color: #d97706 !important; padding: 6px 10px; margin-bottom: 10px; font-size: 11px; }
+      .skill-box { background: #f8fafc !important; border-color: #cbd5e1 !important; padding: 5px 8px; }
+      code { background: #f1f5f9 !important; color: #0f172a !important; }
+      section { margin-bottom: 10px; }
+      .item { margin-bottom: 8px; }
+      li { font-size: 10.8px; margin-bottom: 2px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="nav-links">
+      <a class="btn" href="./index.html">Engineering Portfolio &rarr;</a>
+      <a class="btn" href="https://github.com/opptunist" target="_blank" rel="noopener">GitHub (@opptunist)</a>
+    </div>
+    <button class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
+  </div>
+
+  <main class="page">
+    <header>
+      <div class="name-row">
+        <h1>Aswin V</h1>
+        <span class="item-meta">Chennai, India Â· Open to Remote / Relocation</span>
+      </div>
+      <div class="role">AI Systems Engineer Â· Inference Tooling, Deterministic Verification &amp; Enterprise Automation</div>
+      <div class="contact">
+        <span><a href="tel:+916379480623">+91-6379480623</a></span>
+        <span><a href="mailto:theopp.tunist@gmail.com">theopp.tunist@gmail.com</a></span>
+        <span><a href="mailto:aswinmc761@gmail.com">aswinmc761@gmail.com</a></span>
+        <span><a href="https://github.com/opptunist" target="_blank" rel="noopener">github.com/opptunist</a></span>
+        <span><a href="https://www.linkedin.com/in/aswin-vincent-raj-a47630452/" target="_blank" rel="noopener">LinkedIn</a></span>
+      </div>
+    </header>
+
+    <div class="award">
+      <strong>CMA CGM Eureka &mdash; Idea of the Year (Nov 2026):</strong> Awarded for shipping end-to-end payroll and USA operational billing automation at CEVA Logistics, reducing manual workload from <strong>4.0 FTE to 0.5 FTE (87.5% reduction)</strong>. Also recipient of the <strong>2023 GEM Award</strong> (Performer of the Month).
+    </div>
+
+    <section>
+      <h2>Summary</h2>
+      <p class="summary">
+        Systems engineer with <strong>4+ years of enterprise automation delivery at CMA CGM / CEVA Logistics</strong> and independent systems engineering across <strong>PyTorch/Triton 4-bit quantization kernels</strong>, <strong>deterministic RAG verification &amp; tamper-evident agent harnesses</strong>, <strong>single-binary Go backends</strong>, and <strong>PostgreSQL RLS multi-tenant SaaS</strong>. Known for strict falsification discipline: every benchmark is executed on hardware (local CPU, Kaggle CPU/T4, Hugging Face ZeroGPU Blackwell) with explicit failure baselines.
+      </p>
+    </section>
+
+    <section>
+      <h2>Technical Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-box">
+          <strong>Inference &amp; Quantization Engineering</strong>
+          <span>PyTorch, Triton kernels (<code>W4 &rarr; FP8 _scaled_mm</code>), Hadamard-SVDQuant, Diffusers/PEFT/Kohya LoRA pipelines, ComfyUI custom nodes, <code>llama.cpp</code> / GGUF</span>
+        </div>
+        <div class="skill-box">
+          <strong>Verification, Retrieval &amp; Agents</strong>
+          <span>Deterministic sufficiency gates, SQLite FTS5 knowledge indexing, SHA-256 hash-chained audit receipts, fail-closed agent harnesses, adversarial baseline evals</span>
+        </div>
+        <div class="skill-box">
+          <strong>Systems &amp; Application Stack</strong>
+          <span>Go (single-binary services, <code>modernc.org/sqlite</code>), Python, TypeScript / React / Next.js, Rust (Tauri 2), Kotlin Multiplatform (Android/Room), PostgreSQL (RLS)</span>
+        </div>
+        <div class="skill-box">
+          <strong>Enterprise RPA &amp; Analytics</strong>
+          <span>ABBYY Vantage (IDP), Automation Anywhere, Microsoft Power Automate, Power BI, Excel/VBA, SharePoint automation</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Selected Engineering Systems (Verified Metrics)</h2>
+
+      <div class="item">
+        <div class="item-head">
+          <div class="item-title"><a href="https://github.com/opptunist/aii-w4-swap" target="_blank" rel="noopener">aii-w4-swap &amp; ComfyUI-Aii-W4 &mdash; 4-Bit Hadamard-SVDQuant + SQLite LoRA Hot-Swap</a></div>
+          <div class="item-meta">Python Â· PyTorch Â· Triton Â· SQLite Â· ComfyUI</div>
+        </div>
+        <div class="item-sub">github.com/opptunist/aii-w4-swap Â· Verified on Kaggle Tesla T4 &amp; HF PRO ZeroGPU (Blackwell MIG)</div>
+        <ul>
+          <li>Implemented <code>FastHadamardSVDQuantW4Linear</code>: packs residual weights into signed 4-bit nibbles in <code>H_64</code> Hadamard coordinates with rank-<code>r</code> SVD factors and pre-transposed adapter slots, achieving <strong><code>3.54&times;&ndash;3.61&times;</code> weight compression</strong> on DiT shapes (<code>3840&rarr;3840</code>, <code>3840&rarr;10240</code>) with <code>19.74&ndash;19.76 dB</code> SNR (<code>rel_err = 0.107&ndash;0.114</code>).</li>
+          <li>Built column-major <code>float8_e4m3fn</code> Triton scratchpad unpacking into <code>torch._scaled_mm</code> (<code>sm_89+</code>) with automatic <code>associative_dequant</code> fallback: measured <strong><code>1.09&times;&ndash;1.13&times;</code> BF16 speed</strong> at <code>M=4096</code> on Blackwell MIG (<code>0.792 ms</code> vs <code>0.863 ms</code>; <code>1.675 ms</code> vs <code>1.890 ms</code>), and documented small-batch <code>M=64</code> Python wrapper overhead (<code>0.48&times;</code>) and T4 fallback (<code>0.57&times;&ndash;0.77&times;</code> FP16).</li>
+          <li>Engineered <code>SparseSQLiteLoRASwap</code>, <code>merge_sparse_svd_ziplora</code>, and <code>convert_loras_to_sqlite.py</code> supporting Diffusers/PEFT and Kohya <code>.safetensors</code> LoRAs: stored <code>1,000</code> adapters in a <code>160.0 KB</code> SQLite DB and swapped <strong><code>240</code> layers in <code>23.27 ms</code></strong> (Blackwell) and <strong><code>66.43 ms</code></strong> (T4) without repacking quantized base weights.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="item-head">
+          <div class="item-title"><a href="https://github.com/opptunist/aii-verifier" target="_blank" rel="noopener">aii-verifier &mdash; Deterministic Sufficiency Gate, Receipts &amp; Fail-Closed Agent Harness</a></div>
+          <div class="item-meta">Python (Zero External Dependencies) Â· SQLite FTS5</div>
+        </div>
+        <div class="item-sub">github.com/opptunist/aii-verifier Â· 100% Stdlib Â· Self-Testing Verification Suite</div>
+        <ul>
+          <li>Replaced naive substring-containment RAG checks with <code>sufficiency.py</code> (<code>MINIMAL</code>/<code>UNIQUE</code>/<code>PRESENT</code> rules + head-noun attachment): reached <strong><code>100.0%</code> (<code>20/20</code>) certified precision</strong> on <code>22</code> real multi-numeral notes vs <code>40.7%</code> containment, and raised Kaggle CPU pipeline precision (<code>29</code> items) from <strong><code>51.7%</code> raw to <code>81.2%</code></strong> at <code>55.2%</code> coverage.</li>
+          <li>Built <code>receipts.py</code> (append-only SHA-256 hash-chained JSONL logs detecting 3 tamper modes) and <code>harness.py</code> (event-sourced task board enforcing exit-<code>0</code> acceptance gates, write-scope conflict checks, and retry budgets; <code>11/11</code> self-test guarantees passing).</li>
+          <li>Scaled SQLite FTS5 cited-fact indexing to <code>55,061</code> Common Crawl facts (<code>97.2%</code> R@1, <code>330.7 B/fact</code>, <code>4,019 facts/s</code>) and established mandatory deterministic lookup baselines after auditing earlier copy-policy eval inflation.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="item-head">
+          <div class="item-title">Aii Sovereign Runtime &amp; Multi-Tenant SaaS Systems (Aii-go Â· Tenantry Â· AiiNative)</div>
+          <div class="item-meta">Go Â· TypeScript/React Â· Rust/Tauri 2 Â· Kotlin Â· PostgreSQL RLS</div>
+        </div>
+        <ul>
+          <li><strong>Single-Binary Go Runtime (<code>Aii-go</code>):</strong> Engineered a <code>20.8 MB</code> Go 1.26 backend (<code>3</code> direct dependencies, <code>81+</code> API routes) using pure-Go <code>modernc.org/sqlite</code>, free-first BYOK provider routing across 5+ LLM providers, multi-model synthesis, and a FastAPI retrieval sidecar.</li>
+          <li><strong>Tenantry B2B SaaS (<code>sellmycode-saas-admin</code>):</strong> Built a Next.js + PostgreSQL multi-tenant platform (<code>scrypt</code> auth, 4-role RBAC, Stripe idempotent webhooks, audit logs) enforcing tenant isolation via forced Row-Level Security policies (<code>6/6</code> <code>verify-db.mjs</code> checks passing).</li>
+          <li><strong>AiiNative Android (<code>AiiNative_work</code>):</strong> Built and signed a <code>91.52 MiB</code> Kotlin Multiplatform APK on Kaggle CPU (<code>7m 36s</code>, exit <code>0</code>) featuring AES-256-GCM key storage, banking-app protection, and bundled SQLite knowledge assets.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Professional Experience</h2>
+      <div class="item">
+        <div class="item-head">
+          <div class="item-title">Senior Officer &mdash; CMA CGM (CEVA Logistics Division)</div>
+          <div class="item-meta">Chennai, India Â· Dec 2021 &ndash; Present (4+ Years)</div>
+        </div>
+        <ul>
+          <li><strong>End-to-End Payroll &amp; Billing Automation (Eureka Award, Nov 2026):</strong> Architected and deployed production RPA and document validation workflows for CEVA payroll and USA operational billing, reducing manual effort from <strong><code>4.0 FTE</code> to <code>0.5 FTE</code></strong> (<code>87.5%</code> reduction).</li>
+          <li><strong>Intelligent Document Processing (IDP):</strong> Built an automated audit pipeline with <strong>ABBYY Vantage</strong> to extract, cross-check, and validate shipping, compliance, and regulatory contract fields.</li>
+          <li><strong>RPA &amp; Operational BI:</strong> Engineered production bots across <strong>Automation Anywhere</strong>, <strong>Microsoft Power Automate</strong>, <strong>Python</strong>, and <strong>Excel/VBA</strong>, paired with Power BI dashboards and SharePoint tracking for USA operations leadership; earned <strong>2023 GEM Award</strong>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="two-col">
+      <section>
+        <h2>Education &amp; Credentials</h2>
+        <ul>
+          <li><strong>B.C.A. (Bachelor of Computer Applications)</strong> &mdash; Patrician College of Arts and Science, University of Madras (2018&ndash;2021) Â· <code>70%</code></li>
+          <li><strong>Google Certified Data Analyst</strong></li>
+          <li><strong>Big Data and Entrepreneurship Development</strong></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Honors &amp; Public Verification</h2>
+        <ul>
+          <li><strong>Eureka &mdash; Idea of the Year</strong> (CMA CGM, Nov 2026)</li>
+          <li><strong>GEM Award &mdash; Performer of the Month</strong> (CEVA, 2023)</li>
+          <li><strong>State Level Gold Medalist</strong> &mdash; Cognizant Quiz (2014)</li>
+          <li><strong>Kaggle / HF ZeroGPU:</strong> Public verification notebooks &amp; CI-tested repos on GitHub</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
+
