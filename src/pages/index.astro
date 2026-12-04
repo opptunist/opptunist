@@ -1,0 +1,374 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { BENCHMARKS, EDUCATION, EXPERIENCE, HERO_STATS, PROFILE, PROJECTS } from '../data/portfolio';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<BaseLayout title={`${PROFILE.name} — AI Systems Engineering Portfolio`} activePage="portfolio">
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <header class="hero">
+      <div class="kicker">Astro Portfolio · Evidence-First Engineering · Built via GitHub Actions</div>
+      <h1>{PROFILE.name}</h1>
+      <p class="subtitle">{PROFILE.tagline}</p>
+
+      <div class="award-strip">
+        <strong>Highlight:</strong> {PROFILE.awardBanner}
+      </div>
+
+      <div class="contact-chips">
+        <span>{PROFILE.location}</span>
+        <a href={`mailto:${PROFILE.emailPrimary}`}>{PROFILE.emailPrimary}</a>
+        <a href={`tel:${PROFILE.phone}`}>{PROFILE.phone}</a>
+        <a href={`${base}/resume.html`} class="cta">Open Print-Ready Resume &rarr;</a>
+      </div>
+    </header>
+
+    <section class="metrics-strip" aria-label="Key Engineering Telemetry">
+      {HERO_STATS.map((s) => (
+        <div class="stat">
+          <div class="stat-val">{s.value}</div>
+          <div class="stat-lbl">{s.label}</div>
+        </div>
+      ))}
+    </section>
+
+    <section aria-labelledby="systems-heading">
+      <div class="section-head">
+        <h2 id="systems-heading">Selected Systems &amp; Public CI Repositories</h2>
+        <div class="filter-bar" role="tablist" aria-label="Filter projects by domain">
+          <button class="filter-btn active" type="button" data-filter="all">All ({PROJECTS.length})</button>
+          <button class="filter-btn" type="button" data-filter="ml">ML &amp; Kernels</button>
+          <button class="filter-btn" type="button" data-filter="verification">Verification &amp; Search</button>
+          <button class="filter-btn" type="button" data-filter="systems">Systems &amp; SaaS</button>
+        </div>
+      </div>
+
+      <div class="projects" id="projectsGrid">
+        {PROJECTS.map((project) => (
+          <ProjectCard project={project} />
+        ))}
+      </div>
+    </section>
+
+    <section aria-labelledby="bench-heading">
+      <h2 id="bench-heading">Verified Benchmark Matrix</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>System / Experiment</th>
+              <th>Environment</th>
+              <th>Measured Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            {BENCHMARKS.map((row) => (
+              <tr>
+                <td><strong>{row.system}</strong></td>
+                <td>{row.environment}</td>
+                <td><code>{row.result}</code></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="exp-heading">
+      <h2 id="exp-heading">Enterprise Experience &amp; Credentials</h2>
+      <div class="two-col">
+        <article class="plain-card">
+          <div class="plain-head">
+            <h3>{EXPERIENCE.title}</h3>
+            <span class="period">{EXPERIENCE.period}</span>
+          </div>
+          <ul>
+            {EXPERIENCE.bullets.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </article>
+
+        <article class="plain-card">
+          <div class="plain-head">
+            <h3>Education, Certifications &amp; Honors</h3>
+          </div>
+          <ul>
+            {EDUCATION.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      Built with <a href="https://astro.build" target="_blank" rel="noopener">Astro</a> · Every metric links to runnable open-source tests, hardware telemetry, or verified production records; retired/inflated numbers are strictly excluded.
+    </footer>
+  </main>
+
+  <script is:inline>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('#projectsGrid .card');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        cards.forEach((card) => {
+          const cat = card.getAttribute('data-category');
+          card.style.display = filter === 'all' || cat === filter ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</BaseLayout>
+
+<style>
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.12), transparent 38%),
+      radial-gradient(circle at 85% 20%, rgba(52, 211, 153, 0.08), transparent 36%);
+  }
+
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 36px 20px 72px;
+  }
+
+  .hero {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 28px;
+    margin-bottom: 30px;
+  }
+
+  .kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  h1 {
+    font-size: clamp(32px, 4.5vw, 46px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 790px;
+    margin-bottom: 16px;
+  }
+
+  .award-strip {
+    background: var(--amber-soft);
+    border-left: 3px solid var(--amber);
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 13.5px;
+    margin-bottom: 16px;
+  }
+
+  .contact-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 13px;
+  }
+
+  .contact-chips a,
+  .contact-chips span {
+    padding: 6px 12px;
+    border-radius: 7px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .contact-chips a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .contact-chips a.cta {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  .metrics-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-bottom: 38px;
+  }
+
+  .stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+  }
+
+  .stat-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  .stat-lbl {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 34px 0 16px;
+  }
+
+  h2 {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  section > h2 {
+    margin: 38px 0 16px;
+  }
+
+  .filter-bar {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .filter-btn:hover,
+  .filter-btn.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .projects {
+    display: grid;
+    gap: 18px;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+
+  th,
+  td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  th {
+    background: var(--surface-alt);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 18px;
+  }
+
+  .plain-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+  }
+
+  .plain-head {
+    margin-bottom: 10px;
+  }
+
+  .plain-head h3 {
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .period {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--accent);
+  }
+
+  .plain-card ul {
+    padding-left: 18px;
+    display: grid;
+    gap: 7px;
+    font-size: 13.6px;
+  }
+
+  footer {
+    margin-top: 46px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  footer a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+</style>
