@@ -263,9 +263,9 @@
         </div>
         <p>Local retrieval + deterministic sufficiency gating + tamper-evident audit receipts built to eliminate ungrounded or wrong-slot model answers.</p>
         <ul>
-          <li><strong>Retrieval Scale:</strong> Python FTS5 hit <strong>95.0% R@1</strong> (<code>97.5%</code> with coverage rerank), <strong>99.2%</strong> at <code>9,310</code> facts (<code>290.8 B/fact</code>), and <strong>97.2%</strong> at <code>55,061</code> Common Crawl facts (<code>4,019 facts/s</code> ingest).</li>
-          <li><strong>Sufficiency Gate (<code>sufficiency.py</code>):</strong> Bounded-span, distance-weighted, head-noun attachment gate scored <strong>100.0% (20/20)</strong> precision on <code>22</code> real multi-numeral notes vs <code>40.7%</code> containment, lifting the <code>29</code>-item Kaggle CPU pipeline from <code>51.7%</code> raw to <strong>81.2%</strong> certified precision.</li>
-          <li><strong>Governance &amp; Receipts:</strong> Append-only SHA-256 hash-chained JSONL receipts (<code>467</code> lines), event-sourced task harness (<code>11/11</code> selftest guarantees, <code>16</code> verified events), and mechanical provenance enforcement (<code>onboard.py</code>).</li>
+          <li><strong>Package, Audit &amp; Drift Suite (<code>aii_verifier</code>):</strong> Installable zero-dependency stdlib package (<code>25</code> unit tests), <code>benchmark.py</code> (<code>76.2%</code> precision vs <code>45.5%</code> baseline on <code>22</code> items), <code>audit.py</code>, and <code>monitor.py</code> CI drift gate.</li>
+          <li><strong>Sufficiency Gate &amp; Retrieval:</strong> <code>sufficiency.py</code> hit <strong>100.0% (20/20)</strong> precision on <code>22</code> real multi-numeral notes vs <code>40.7%</code> containment and raised the <code>29</code>-item Kaggle CPU pipeline to <strong>81.2%</strong>; paired with <a href="https://github.com/opptunist/aii-fts5-memory" target="_blank" rel="noopener"><code>aii-fts5-memory</code></a> and FTS5 scaling to <code>55,061</code> Common Crawl facts (<code>97.2%</code> R@1).</li>
+          <li><strong>Governance &amp; Receipts:</strong> Append-only SHA-256 hash-chained JSONL receipts (<code>467</code> lines), event-sourced task harness (<code>11/11</code> selftest guarantees), and mechanical provenance enforcement (<code>onboard.py</code>).</li>
         </ul>
         <div class="callout">Self-audit highlight: Identified and retired inflated copy-policy evals (where a regex scored <code>100%</code>) and containment-echo scoring (<code>40.0%</code> exact match vs <code>76.7%</code> containment).</div>
         <div class="tags">
@@ -275,7 +275,7 @@
 
       <article class="card">
         <div class="card-head">
-          <div class="card-title">3. Aii Sovereign Go Backend &amp; Desktop Shell (Aii-go)</div>
+          <div class="card-title">3. Aii-go &amp; <a href="https://github.com/opptunist/aii-local-search" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">aii-local-search &nearr;</a> &mdash; Sovereign Go Runtime &amp; Search Service</div>
           <span class="badge">Go · TypeScript · Tauri 2</span>
         </div>
         <p>Local-first AI assistant backend and desktop client designed with zero first-party servers and zero telemetry.</p>
