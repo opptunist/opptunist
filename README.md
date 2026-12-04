@@ -1,14 +1,14 @@
 # Hi, I'm Aswin V (`@opptunist`)
 
 **AI Systems Engineer & Enterprise Automation Lead** · Chennai, India  
-`theopp.tunist@gmail.com` · [Interactive Portfolio & Resume](https://opptunist.github.io/opptunist/) · [LinkedIn](https://www.linkedin.com/in/aswin-vincent-raj-a47630452/)
+`theopp.tunist@gmail.com` · [Astro Portfolio (`opptunist.github.io`)](https://opptunist.github.io/opptunist/) · [Print-Ready Resume](https://opptunist.github.io/opptunist/resume.html) · [LinkedIn](https://www.linkedin.com/in/aswin-vincent-raj-a47630452/)
 
 > *"The architecture is not the bottleneck; the last mile is."*  
-> Every metric below comes from executed hardware benchmarks, GitHub Actions CI runs, or verified enterprise production records. Where an earlier experiment failed or revealed an eval artifact, the correction is reported alongside the win.
+> Built with **Astro 7** and deployed via GitHub Actions. Every metric below comes from executed hardware benchmarks, GitHub Actions CI runs, or verified enterprise production records.
 
 ---
 
-## Public Open-Source Repositories (CI Passing)
+## Public Open-Source Repositories (All CI Passing)
 
 ### 1. [`aii-w4-swap`](https://github.com/opptunist/aii-w4-swap) — 4-Bit Hadamard-SVDQuant + SQLite LoRA Hot-Swap
 - Packs Diffusion Transformer linear weights into signed 4-bit nibbles in `H_64` Hadamard coordinates with rank-`r` SVD factors and pre-transposed hot-swappable LoRA slots.
@@ -36,11 +36,13 @@
 
 - **Senior Officer — CMA CGM Global Business Services (CEVA Logistics Division)** *(Dec 2021 – Present)*
   - **CMA CGM Eureka — Idea of the Year (Nov 2026):** Automated end-to-end CEVA payroll and USA operational billing workflows, reducing manual workload from **`4.0 FTE` to `0.5 FTE` (`87.5%` reduction)**.
-  - **GEM Award — Performer of the Month (2023)** · ABBYY Vantage IDP, Automation Anywhere, Power Automate, Power BI, Python, and VBA.
+  - **GEM Award — Performer of the Month (2023)** · ABBYY Vantage IDP, Automation Anywhere, Power Automate, Power BI, Python, VBA, Cargowise, OFS.
 
 ---
 
-## Live Portfolio & Resume
+## Local Astro Build
 
-- **[Interactive Portfolio (`index.html`)](https://opptunist.github.io/opptunist/)**
-- **[Print-Ready Resume (`resume.html`)](https://opptunist.github.io/opptunist/resume.html)**
+```bash
+npm install
+npm run build   # emits dist/index.html and dist/resume.html
+```
