@@ -188,8 +188,37 @@ export const EXPERIENCE = {
   ],
 };
 
+export const SKILL_GROUPS = [
+  {
+    name: 'ML, Quantization & GPU Kernels',
+    items:
+      'Python, PyTorch, Triton (Custom GPU Kernels), W4 → FP8 (_scaled_mm), Hadamard-SVDQuant (H_64), Low-Rank SVD, ZipLoRA-Ortho Merging, Diffusers / PEFT / Kohya .safetensors, ComfyUI Custom Nodes, llama.cpp / GGUF, Kaggle GPU (Tesla T4), Hugging Face ZeroGPU (Blackwell MIG)',
+  },
+  {
+    name: 'RAG Verification, Retrieval & Search',
+    items:
+      'Deterministic Sufficiency Gating, SQLite FTS5 (Porter/Unicode61, BM25), GLiNER2 + Connective Triple Extraction, Multi-Engine Search (ddgs, Trafilatura, BeautifulSoup4), Wikipedia / Wikidata SPARQL / GDELT APIs, SHA-256 Hash-Chained Receipts, Fail-Closed Agent Harnesses, Drift CI',
+  },
+  {
+    name: 'Systems, Backend, Frontend & Mobile',
+    items:
+      'Go 1.26 (Single-Binary Microservices, modernc.org/sqlite, Concurrent BYOK Routing), FastAPI, Uvicorn, Pydantic, TypeScript, React 18/19, Next.js 16, Astro 7, Tailwind CSS, Radix UI, TanStack Table, Recharts, Drizzle ORM, Rust (Tauri 2), Kotlin Multiplatform, Jetpack Compose, Android Room',
+  },
+  {
+    name: 'Databases, Security & DevOps',
+    items:
+      'PostgreSQL (Forced Row-Level Security / RLS, Multi-Tenant Isolation, PGlite), SQLite (WAL, Factor Banks), scrypt Auth, Stripe Idempotent Webhooks, SSRF IP-Resolution Guards, AES-256-GCM, GitHub Actions CI/CD, Docker, Vitest, Python unittest, Linux',
+  },
+  {
+    name: 'Enterprise Automation, IDP & Analytics',
+    items:
+      'Robotic Process Automation (RPA), ABBYY Vantage (IDP), Automation Anywhere, Microsoft Power Automate, Power BI, SharePoint Workflow Automation, Advanced Excel & VBA Macros, Logistics Operations (Cargowise, OFS), SOP Governance, FTE Optimization',
+  },
+];
+
 export const EDUCATION = [
   'B.C.A. (Bachelor of Computer Applications) — Patrician College of Arts and Science, University of Madras (2018–2021, 70%)',
+  'Class XII (HSC, 2018) & Class X (SSLC, 2016) — Government ADW Higher Secondary School, Moulivakkam (TN State Board · 761/1200 [63.4%] · 439/500 [87.8%])',
   'Certifications: Google Certified Data Analyst · SAP Business One: Production & Logistics · Big Data & Entrepreneurship Development (NSIC)',
   'Honors: CMA CGM Eureka Award (Nov 2026) · CEVA GEM Award (2023) · State Level Gold Medalist, Cognizant GK Competition (2014)',
 ];
