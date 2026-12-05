@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { EDUCATION, EXPERIENCE, PROFILE, PROJECTS } from '../data/portfolio';
+import { EDUCATION, EXPERIENCE, PROFILE, PROJECTS, SKILL_GROUPS } from '../data/portfolio';
 ---
 
 <BaseLayout title={`${PROFILE.name} — Resume`} activePage="resume">
@@ -37,22 +37,12 @@ import { EDUCATION, EXPERIENCE, PROFILE, PROJECTS } from '../data/portfolio';
       <section>
         <h2>Technical Skills</h2>
         <div class="skills-grid">
-          <div class="skill">
-            <strong>Inference &amp; Quantization</strong>
-            <span>PyTorch, Triton kernels (<code>W4 &rarr; FP8 _scaled_mm</code>), Hadamard-SVDQuant, Diffusers/PEFT/Kohya LoRA, ComfyUI custom nodes, <code>llama.cpp</code></span>
-          </div>
-          <div class="skill">
-            <strong>Verification, Search &amp; Agents</strong>
-            <span>Deterministic sufficiency gates, SQLite FTS5 indexing, SHA-256 hash-chained audit receipts, fail-closed harnesses, FastAPI, SSRF guards</span>
-          </div>
-          <div class="skill">
-            <strong>Systems &amp; Web Stack</strong>
-            <span>Go (<code>modernc.org/sqlite</code>), Python, TypeScript / Next.js / Astro, PostgreSQL (RLS), Stripe webhooks, Kotlin Multiplatform</span>
-          </div>
-          <div class="skill">
-            <strong>Enterprise RPA &amp; BI</strong>
-            <span>ABBYY Vantage (IDP), Automation Anywhere, Power Automate, Power BI, Excel/VBA, SharePoint, Cargowise, OFS</span>
-          </div>
+          {SKILL_GROUPS.map((grp) => (
+            <div class="skill">
+              <strong>{grp.name}</strong>
+              <span>{grp.items}</span>
+            </div>
+          ))}
         </div>
       </section>
 
