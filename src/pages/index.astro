@@ -1,36 +1,149 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { BENCHMARKS, EDUCATION, EXPERIENCE, HERO_STATS, PROFILE, PROJECTS } from '../data/portfolio';
+import {
+  BENCHMARKS,
+  EDUCATION,
+  EXPERIENCE,
+  HERO_STATS,
+  PROFILE,
+  PROJECTS,
+  SKILL_GROUPS,
+} from '../data/portfolio';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const tickerItems = [
+  'BLACKWELL MIG CC 12.0 · 1.13× BF16 GEMM',
+  '240-LAYER SQLITE LORA SWAP · 23.27 MS',
+  'SUFFICIENCY GATE · 100.0% MULTI-NUMERAL PRECISION',
+  'CMA CGM EUREKA AWARD · 4.0 → 0.5 FTE (-87.5%)',
+  'COMMON CRAWL FTS5 · 97.2% R@1 AT 55,061 FACTS',
+  '4 PUBLIC CI-GREEN REPOS · ZERO RETIRED CLAIMS',
+];
 ---
 
-<BaseLayout title={`${PROFILE.name} — AI Systems Engineering Portfolio`} activePage="portfolio">
-  <div class="backdrop" aria-hidden="true"></div>
+<BaseLayout title={`${PROFILE.name} — AI Systems & Kernel Engineer`} activePage="portfolio">
+  <div class="aurora" aria-hidden="true"></div>
 
   <main class="wrap">
-    <header class="hero">
-      <div class="kicker">Astro Portfolio · Evidence-First Engineering · Built via GitHub Actions</div>
-      <h1>{PROFILE.name}</h1>
-      <p class="subtitle">{PROFILE.tagline}</p>
+    <section class="hero">
+      <div class="hero-left">
+        <div class="eyebrow mono">
+          <span class="status-pill">CHENNAI · OPEN TO HIGH-IMPACT AI &amp; SYSTEMS ROLES</span>
+        </div>
 
-      <div class="award-strip">
-        <strong>Highlight:</strong> {PROFILE.awardBanner}
+        <h1 class="hero-title">
+          Engineering AI systems that <span class="gradient-text">prove what they claim.</span>
+        </h1>
+
+        <p class="hero-sub">
+          <strong>{PROFILE.name}</strong> ({PROFILE.handle}) &mdash; {PROFILE.tagline}
+        </p>
+
+        <div class="hero-actions">
+          <a class="cta-primary" href={`${base}/resume.html`}>
+            View Print-Ready Resume &rarr;
+          </a>
+          <a class="cta-secondary" href="#systems-heading">
+            Inspect CI-Verified Work
+          </a>
+          <a class="cta-secondary" href={`mailto:${PROFILE.emailPrimary}`}>
+            {PROFILE.emailPrimary}
+          </a>
+        </div>
+
+        <div class="award-banner">
+          <span class="award-badge mono">HONOR · NOV 2026</span>
+          <span>{PROFILE.awardBanner}</span>
+        </div>
       </div>
 
-      <div class="contact-chips">
-        <span>{PROFILE.location}</span>
-        <a href={`mailto:${PROFILE.emailPrimary}`}>{PROFILE.emailPrimary}</a>
-        <a href={`tel:${PROFILE.phone}`}>{PROFILE.phone}</a>
-        <a href={`${base}/resume.html`} class="cta">Open Print-Ready Resume &rarr;</a>
-      </div>
-    </header>
+      <aside class="telemetry-console" aria-label="Interactive Benchmark Console">
+        <div class="console-head">
+          <div class="win-dots" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <span class="mono console-title">verified_telemetry.ts</span>
+          <div class="console-tabs" role="tablist">
+            <button class="ctab active" type="button" data-panel="kernel">W4→FP8</button>
+            <button class="ctab" type="button" data-panel="gate">Gate v2</button>
+            <button class="ctab" type="button" data-panel="rpa">CEVA FTE</button>
+          </div>
+        </div>
 
-    <section class="metrics-strip" aria-label="Key Engineering Telemetry">
+        <div class="console-body">
+          <div class="cpanel active" data-panel="kernel">
+            <div class="cp-kicker mono">HF PRO ZEROGPU · BLACKWELL MIG CC 12.0</div>
+            <div class="cp-big">1.13× BF16 <span class="cp-sub">with 3.61× compression</span></div>
+            <div class="bars">
+              <div class="bar-row">
+                <span class="mono">BF16 Dense (3840→10240)</span>
+                <div class="track"><div class="fill muted-fill" style="width: 100%">1.890 ms</div></div>
+              </div>
+              <div class="bar-row">
+                <span class="mono">aii-w4-swap Triton FP8</span>
+                <div class="track"><div class="fill accent-fill" style="width: 88.6%">1.675 ms</div></div>
+              </div>
+              <div class="bar-row">
+                <span class="mono">240-Layer LoRA Swap</span>
+                <div class="track"><div class="fill green-fill" style="width: 28%">23.27 ms</div></div>
+              </div>
+            </div>
+            <p class="cp-note mono">Honest limit: M=64 decode runs 0.48× BF16 (Python wrapper overhead).</p>
+          </div>
+
+          <div class="cpanel" data-panel="gate">
+            <div class="cp-kicker mono">KAGGLE CPU + 22 REAL MULTI-NUMERAL NOTES</div>
+            <div class="cp-big">100.0% <span class="cp-sub">precision vs 40.7% containment</span></div>
+            <div class="bars">
+              <div class="bar-row">
+                <span class="mono">Substring Containment</span>
+                <div class="track"><div class="fill muted-fill" style="width: 40.7%">40.7%</div></div>
+              </div>
+              <div class="bar-row">
+                <span class="mono">Raw 0.8B Pipeline (29 items)</span>
+                <div class="track"><div class="fill muted-fill" style="width: 51.7%">51.7%</div></div>
+              </div>
+              <div class="bar-row">
+                <span class="mono">Sufficiency Gate v2 E2E</span>
+                <div class="track"><div class="fill green-fill" style="width: 81.2%">81.2%</div></div>
+              </div>
+            </div>
+            <p class="cp-note mono">Zero-dependency stdlib package · 25 unit tests passing.</p>
+          </div>
+
+          <div class="cpanel" data-panel="rpa">
+            <div class="cp-kicker mono">CMA CGM / CEVA LOGISTICS PRODUCTION</div>
+            <div class="cp-big">-87.5% <span class="cp-sub">4.0 FTE → 0.5 FTE workload</span></div>
+            <div class="bars">
+              <div class="bar-row">
+                <span class="mono">Manual Operations Baseline</span>
+                <div class="track"><div class="fill muted-fill" style="width: 100%">4.0 FTE</div></div>
+              </div>
+              <div class="bar-row">
+                <span class="mono">Automated IDP + RPA State</span>
+                <div class="track"><div class="fill green-fill" style="width: 12.5%">0.5 FTE</div></div>
+              </div>
+            </div>
+            <p class="cp-note mono">ABBYY Vantage · Automation Anywhere · Power Automate · Power BI</p>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <div class="ticker" aria-label="Verified Engineering Highlights">
+      <div class="ticker-track mono">
+        {[...tickerItems, ...tickerItems].map((item) => (
+          <span>{item}</span>
+        ))}
+      </div>
+    </div>
+
+    <section class="stats-grid" aria-label="Key Engineering Telemetry">
       {HERO_STATS.map((s) => (
-        <div class="stat">
-          <div class="stat-val">{s.value}</div>
+        <div class="stat-card" data-reveal>
+          <div class="stat-val mono">{s.value}</div>
           <div class="stat-lbl">{s.label}</div>
         </div>
       ))}
@@ -38,7 +151,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
     <section aria-labelledby="systems-heading">
       <div class="section-head">
-        <h2 id="systems-heading">Selected Systems &amp; Public CI Repositories</h2>
+        <div>
+          <span class="sec-kicker mono">01 // ARCHITECTURE &amp; CODE</span>
+          <h2 id="systems-heading">Flagship Systems &amp; Public CI Repositories</h2>
+        </div>
         <div class="filter-bar" role="tablist" aria-label="Filter projects by domain">
           <button class="filter-btn active" type="button" data-filter="all">All ({PROJECTS.length})</button>
           <button class="filter-btn" type="button" data-filter="ml">ML &amp; Kernels</button>
@@ -47,15 +163,20 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         </div>
       </div>
 
-      <div class="projects" id="projectsGrid">
-        {PROJECTS.map((project) => (
-          <ProjectCard project={project} />
+      <div class="bento-grid" id="projectsGrid">
+        {PROJECTS.map((project, idx) => (
+          <ProjectCard project={project} index={idx} featured={idx === 0} />
         ))}
       </div>
     </section>
 
-    <section aria-labelledby="bench-heading">
-      <h2 id="bench-heading">Verified Benchmark Matrix</h2>
+    <section aria-labelledby="bench-heading" data-reveal>
+      <div class="section-head compact">
+        <div>
+          <span class="sec-kicker mono">02 // FALSIFIABLE EVIDENCE</span>
+          <h2 id="bench-heading">Verified Benchmark Matrix</h2>
+        </div>
+      </div>
       <div class="table-wrap">
         <table>
           <thead>
@@ -70,7 +191,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
               <tr>
                 <td><strong>{row.system}</strong></td>
                 <td>{row.environment}</td>
-                <td><code>{row.result}</code></td>
+                <td><code class="mono">{row.result}</code></td>
               </tr>
             ))}
           </tbody>
@@ -78,13 +199,36 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       </div>
     </section>
 
+    <section aria-labelledby="skills-heading">
+      <div class="section-head compact">
+        <div>
+          <span class="sec-kicker mono">03 // FULL ENGINEERING STACK</span>
+          <h2 id="skills-heading">Technical Stack Across Production &amp; Research</h2>
+        </div>
+      </div>
+      <div class="skills-bento">
+        {SKILL_GROUPS.map((grp, i) => (
+          <article class="skill-card" data-reveal>
+            <div class="skill-num mono">0{i + 1}</div>
+            <h3>{grp.name}</h3>
+            <p>{grp.items}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
     <section aria-labelledby="exp-heading">
-      <h2 id="exp-heading">Enterprise Experience &amp; Credentials</h2>
-      <div class="two-col">
-        <article class="plain-card">
+      <div class="section-head compact">
+        <div>
+          <span class="sec-kicker mono">04 // PRODUCTION TRACK RECORD</span>
+          <h2 id="exp-heading">Enterprise Automation &amp; Credentials</h2>
+        </div>
+      </div>
+      <div class="exp-grid">
+        <article class="plain-card" data-reveal>
           <div class="plain-head">
             <h3>{EXPERIENCE.title}</h3>
-            <span class="period">{EXPERIENCE.period}</span>
+            <span class="period mono">{EXPERIENCE.period}</span>
           </div>
           <ul>
             {EXPERIENCE.bullets.map((item) => (
@@ -93,7 +237,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           </ul>
         </article>
 
-        <article class="plain-card">
+        <article class="plain-card" data-reveal>
           <div class="plain-head">
             <h3>Education, Certifications &amp; Honors</h3>
           </div>
@@ -106,14 +250,18 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       </div>
     </section>
 
-    <footer>
-      Built with <a href="https://astro.build" target="_blank" rel="noopener">Astro</a> · Every metric links to runnable open-source tests, hardware telemetry, or verified production records; retired/inflated numbers are strictly excluded.
+    <footer data-reveal>
+      <div>
+        Built with <a href="https://astro.build" target="_blank" rel="noopener">Astro</a> &middot; <a href={`${base}/resume.html`}>Resume PDF</a> &middot; <a href={PROFILE.githubUrl} target="_blank" rel="noopener">github.com/opptunist</a>
+      </div>
+      <div class="footer-note mono">Zero unverified claims &middot; All metrics trace to executed runs or CI logs.</div>
     </footer>
   </main>
 
   <script is:inline>
+    // Interactive filter pills
     const buttons = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('#projectsGrid .card');
+    const cards = document.querySelectorAll('#projectsGrid .bento-card');
     buttons.forEach((btn) => {
       btn.addEventListener('click', () => {
         const filter = btn.getAttribute('data-filter');
@@ -125,139 +273,398 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         });
       });
     });
+
+    // Interactive telemetry console tabs
+    const tabs = document.querySelectorAll('.ctab');
+    const panels = document.querySelectorAll('.cpanel');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const key = tab.getAttribute('data-panel');
+        tabs.forEach((t) => t.classList.remove('active'));
+        panels.forEach((p) => p.classList.toggle('active', p.getAttribute('data-panel') === key));
+        tab.classList.add('active');
+      });
+    });
+
+    // Subtle pointer spotlight on Bento cards
+    cards.forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08 }
+    );
+    document.querySelectorAll('[data-reveal]').forEach((el) => observer.observe(el));
   </script>
 </BaseLayout>
 
 <style>
-  .backdrop {
+  .aurora {
     position: fixed;
     inset: 0;
     pointer-events: none;
     z-index: -1;
     background:
-      radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.12), transparent 38%),
-      radial-gradient(circle at 85% 20%, rgba(52, 211, 153, 0.08), transparent 36%);
+      radial-gradient(65% 45% at 15% 0%, rgba(56, 189, 248, 0.16), transparent 60%),
+      radial-gradient(50% 40% at 88% 14%, rgba(129, 140, 248, 0.12), transparent 60%),
+      radial-gradient(45% 40% at 50% 95%, rgba(52, 211, 153, 0.08), transparent 60%);
   }
 
   .wrap {
-    max-width: 1080px;
+    max-width: 1180px;
     margin: 0 auto;
-    padding: 36px 20px 72px;
+    padding: 42px 24px 80px;
   }
 
   .hero {
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 28px;
-    margin-bottom: 30px;
+    display: grid;
+    grid-template-columns: 1.18fr 0.82fr;
+    gap: 28px;
+    align-items: center;
+    padding-bottom: 36px;
   }
 
-  .kicker {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11.5px;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
+  .eyebrow {
+    margin-bottom: 14px;
+  }
+
+  .status-pill {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 0.1em;
     color: var(--accent);
-    margin-bottom: 8px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--accent-soft);
   }
 
-  h1 {
-    font-size: clamp(32px, 4.5vw, 46px);
+  .hero-title {
+    font-size: clamp(38px, 5.2vw, 64px);
     font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1.1;
-    margin-bottom: 10px;
+    letter-spacing: -0.04em;
+    line-height: 1.03;
+    margin-bottom: 16px;
   }
 
-  .subtitle {
-    font-size: 17px;
+  .gradient-text {
+    background: linear-gradient(125deg, var(--accent) 0%, var(--accent-2) 55%, var(--green) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hero-sub {
+    font-size: 16.5px;
     color: var(--muted);
-    max-width: 790px;
-    margin-bottom: 16px;
+    max-width: 600px;
+    margin-bottom: 22px;
   }
 
-  .award-strip {
-    background: var(--amber-soft);
-    border-left: 3px solid var(--amber);
-    padding: 10px 14px;
-    border-radius: 6px;
-    font-size: 13.5px;
-    margin-bottom: 16px;
+  .hero-sub strong {
+    color: var(--text);
   }
 
-  .contact-chips {
+  .hero-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    font-size: 13px;
+    margin-bottom: 20px;
   }
 
-  .contact-chips a,
-  .contact-chips span {
-    padding: 6px 12px;
-    border-radius: 7px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    color: var(--text);
+  .cta-primary {
+    padding: 11px 18px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 13.5px;
     text-decoration: none;
+    box-shadow: 0 10px 26px rgba(56, 189, 248, 0.25);
+    transition: transform 0.18s ease, opacity 0.18s ease;
   }
 
-  .contact-chips a:hover {
+  .cta-primary:hover {
+    transform: translateY(-2px);
+    opacity: 0.94;
+  }
+
+  .cta-secondary {
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 600;
+    font-size: 13px;
+    text-decoration: none;
+    transition: border-color 0.18s ease, color 0.18s ease;
+  }
+
+  .cta-secondary:hover {
     border-color: var(--accent);
     color: var(--accent);
   }
 
-  .contact-chips a.cta {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #ffffff;
+  .award-banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 11px 15px;
+    border-radius: 10px;
+    background: var(--amber-soft);
+    border: 1px solid color-mix(in srgb, var(--amber) 35%, transparent);
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .award-badge {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--amber);
+    letter-spacing: 0.08em;
+  }
+
+  /* Interactive Telemetry Console */
+  .telemetry-console {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  .console-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 11px 15px;
+    background: var(--surface-alt);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .win-dots {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .win-dots span {
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--muted) 40%, transparent);
+  }
+
+  .console-title {
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  .console-tabs {
+    display: inline-flex;
+    gap: 4px;
+  }
+
+  .ctab {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .ctab.active {
+    background: var(--accent-soft);
+    border-color: var(--border-strong);
+    color: var(--accent);
     font-weight: 600;
   }
 
-  .metrics-strip {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 14px;
-    margin-bottom: 38px;
+  .console-body {
+    padding: 20px;
   }
 
-  .stat {
+  .cpanel {
+    display: none;
+  }
+
+  .cpanel.active {
+    display: block;
+  }
+
+  .cp-kicker {
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    color: var(--dim);
+    margin-bottom: 6px;
+  }
+
+  .cp-big {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 14px;
+  }
+
+  .cp-sub {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--accent);
+  }
+
+  .bars {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .bar-row span {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+
+  .track {
+    width: 100%;
+    background: var(--surface-alt);
+    border-radius: 7px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .fill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 8px;
+    color: #ffffff;
+    white-space: nowrap;
+  }
+
+  .muted-fill {
+    background: #475569;
+  }
+
+  .accent-fill {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  }
+
+  .green-fill {
+    background: linear-gradient(90deg, #059669, #34d399);
+    color: #022c22;
+  }
+
+  .cp-note {
+    font-size: 11px;
+    color: var(--dim);
+  }
+
+  /* Marquee Ticker */
+  .ticker {
+    overflow: hidden;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: color-mix(in srgb, var(--surface) 75%, transparent);
+    padding: 11px 0;
+    margin-bottom: 30px;
+  }
+
+  .ticker-track {
+    display: flex;
+    gap: 44px;
+    width: max-content;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    animation: oppTicker 34s linear infinite;
+  }
+
+  .ticker:hover .ticker-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes oppTicker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* Stats */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
+    margin-bottom: 46px;
+  }
+
+  .stat-card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 16px 18px;
+    border-radius: 14px;
+    padding: 18px 20px;
     box-shadow: var(--shadow);
   }
 
   .stat-val {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 21px;
+    font-size: 22px;
     font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat-lbl {
+    font-size: 12.6px;
+    color: var(--muted);
+  }
+
+  /* Section Headings */
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin: 46px 0 18px;
+  }
+
+  .section-head.compact {
+    margin: 50px 0 18px;
+  }
+
+  .sec-kicker {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.1em;
     color: var(--accent);
     margin-bottom: 4px;
   }
 
-  .stat-lbl {
-    font-size: 12.5px;
-    color: var(--muted);
-  }
-
-  .section-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin: 34px 0 16px;
-  }
-
   h2 {
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: -0.015em;
-  }
-
-  section > h2 {
-    margin: 38px 0 16px;
+    font-size: clamp(22px, 2.6vw, 28px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
   }
 
   .filter-bar {
@@ -269,12 +676,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   .filter-btn {
     font-family: 'JetBrains Mono', monospace;
     font-size: 11.5px;
-    padding: 6px 11px;
+    padding: 7px 12px;
     border-radius: 999px;
     border: 1px solid var(--border);
     background: var(--surface);
     color: var(--muted);
     cursor: pointer;
+    transition: all 0.16s ease;
   }
 
   .filter-btn:hover,
@@ -284,14 +692,15 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     color: var(--accent);
   }
 
-  .projects {
+  .bento-grid {
     display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
   }
 
   .table-wrap {
     overflow-x: auto;
-    border-radius: 12px;
+    border-radius: 16px;
     border: 1px solid var(--border);
     background: var(--surface);
     box-shadow: var(--shadow);
@@ -305,7 +714,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
   th,
   td {
-    padding: 12px 15px;
+    padding: 13px 16px;
     text-align: left;
     border-bottom: 1px solid var(--border);
   }
@@ -313,17 +722,49 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   th {
     background: var(--surface-alt);
     font-family: 'JetBrains Mono', monospace;
-    font-size: 11.5px;
+    font-size: 11px;
     color: var(--muted);
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.06em;
   }
 
   tr:last-child td {
     border-bottom: none;
   }
 
-  .two-col {
+  .skills-bento {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+
+  .skill-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+  }
+
+  .skill-num {
+    font-size: 11px;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .skill-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .skill-card p {
+    font-size: 13.2px;
+    color: var(--muted);
+    line-height: 1.58;
+  }
+
+  .exp-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
     gap: 18px;
@@ -332,22 +773,21 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   .plain-card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 20px 22px;
+    border-radius: 16px;
+    padding: 22px 24px;
     box-shadow: var(--shadow);
   }
 
   .plain-head {
-    margin-bottom: 10px;
+    margin-bottom: 12px;
   }
 
   .plain-head h3 {
-    font-size: 16px;
+    font-size: 16.5px;
     font-weight: 700;
   }
 
   .period {
-    font-family: 'JetBrains Mono', monospace;
     font-size: 11.5px;
     color: var(--accent);
   }
@@ -355,14 +795,19 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   .plain-card ul {
     padding-left: 18px;
     display: grid;
-    gap: 7px;
+    gap: 8px;
     font-size: 13.6px;
   }
 
   footer {
-    margin-top: 46px;
-    padding-top: 18px;
+    margin-top: 56px;
+    padding-top: 22px;
     border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
     font-size: 13px;
     color: var(--muted);
   }
@@ -370,5 +815,31 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   footer a {
     color: var(--accent);
     text-decoration: none;
+  }
+
+  .footer-note {
+    font-size: 11.5px;
+    color: var(--dim);
+  }
+
+  /* Scroll Reveal */
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  [data-reveal].revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 960px) {
+    .hero {
+      grid-template-columns: 1fr;
+    }
+    .bento-grid {
+      grid-template-columns: 1fr;
+    }
   }
 </style>
