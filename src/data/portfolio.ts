@@ -46,12 +46,12 @@ export const HERO_STATS = [
     label: 'Hadamard-W4 DiT compression + 1.09×–1.13× BF16 kernel on Blackwell MIG',
   },
   {
-    value: '100% / 81.2%',
-    label: 'Sufficiency gate precision on multi-numeral notes & Kaggle CPU E2E QA',
+    value: '100% / 100%',
+    label: 'Sub-1B CPU tool calling (40/40 benchmark & 24/24 holdout via aii-tools-lab)',
   },
   {
-    value: '4 CI-Green Repos',
-    label: 'aii-w4-swap · aii-verifier · aii-local-search · aii-fts5-memory',
+    value: '6 CI-Green Repos',
+    label: 'aii-w4-swap · aii-verifier · aii-tools-lab · aii-context-kit · aii-local-search · aii-fts5-memory',
   },
 ];
 
@@ -79,20 +79,56 @@ export const PROJECTS: ProjectItem[] = [
     id: 'aii-verifier',
     category: 'verification',
     categoryLabel: 'Verification & Search',
-    title: 'aii-verifier — Installable RAG Sufficiency Gate, Audit Receipts & Fail-Closed Harness',
+    title: 'aii-verifier v0.2.0 — RAG Sufficiency Gate, Tool Span Gate & Audit Harness',
     repoUrl: 'https://github.com/opptunist/aii-verifier',
-    ciUrl: 'https://github.com/opptunist/aii-verifier/actions/runs/47428815853',
-    ciLabel: 'CI #12 Passed (13s)',
+    ciUrl: 'https://github.com/opptunist/aii-verifier/actions/runs/47693366164',
+    ciLabel: 'CI #15 Passed (11s)',
     badge: 'Python Stdlib · pip install -e .',
     summary:
-      'Zero-dependency typed Python package (25 unit tests) plus audit/drift CLI suite engineered to reject ungrounded, echo, and wrong-slot model answers before they reach users.',
+      'Zero-dependency typed Python package (38 unit tests) combining Pillar-1 RAG sufficiency gating (judge) and Pillar-2 tool-call span verification (verify_tool_call) with audit/drift CLI suites.',
     bullets: [
-      'Sufficiency Gate & Audit/Monitor Suite: benchmark.py scores 76.2% certified precision (84.8% decoy rejection) vs 45.5% first-span baseline; sufficiency.py hit 100.0% (20/20) on 22 real multi-numeral notes vs 40.7% containment and raised 29-item Kaggle CPU E2E QA precision from 51.7% raw to 81.2% at 55.2% coverage.',
-      'Cryptographic Receipts & Governance: append-only SHA-256 hash-chained JSONL logs (detecting payload tampering, deletions, and reordering), fail-closed task harness (11/11 guarantees), and mechanical provenance/retired-claim linter (onboard.py).',
+      'Sufficiency & Tool-Call Gates: benchmark.py scores 76.2% certified precision (84.8% decoy rejection) vs 45.5% first-span baseline; tool_gate rejects ungrounded dates, invented moduli, computed deltas, overflow repeat counts, and non-math words before tool execution.',
+      'Cryptographic Receipts & Governance: append-only SHA-256 hash-chained JSONL logs (3/3 tamper attacks detected), fail-closed task harness (11/11 guarantees), and mechanical provenance/retired-claim linter (onboard.py).',
     ],
     callout:
       'Self-audit discipline: identified and retired earlier inflated copy-policy evals (27.6% exact match vs 100.0% deterministic lookup baseline) and containment-echo checks.',
     tags: ['Python Stdlib', 'RAG Verification', 'SHA-256 Hash Chain', 'Drift CI', 'Eval Design'],
+  },
+  {
+    id: 'aii-tools-lab',
+    category: 'verification',
+    categoryLabel: 'Verification & Search',
+    title: 'aii-tools-lab — Two-Stage Tool Router, Isolated Cards & Span Grounding (100% on 0.8B CPU)',
+    repoUrl: 'https://github.com/opptunist/aii-tools-lab',
+    ciUrl: 'https://github.com/opptunist/aii-tools-lab/actions/runs/47699852407',
+    ciLabel: 'CI #1 Passed (10s)',
+    badge: 'Python Stdlib · Qwen3.5-0.8B CPU',
+    summary:
+      'Controlled v3–v10 Kaggle CPU ablation proving decoupled routing + single-tool cards + span-grounding gates lift sub-1B CPU tool calling from 32.5% to 100.0% with zero execution errors.',
+    bullets: [
+      'Decoupled Two-Stage Architecture: separating Stage-1 tool classification from isolated Stage-2 slot cards doubled Qwen2.5-0.5B single-shot accuracy (32.5% → 60.0%) and cut errors from 24 to 6 before any model upgrade.',
+      '100% Benchmark & Holdout Proof (v10): Qwen3.5-0.8B-Q5_K_M (0.89s CPU load) reached 40/40 (100.0%) on the v3 suite and 24/24 (100.0%) on unseen holdout items across 8 categories (0 errors, 738.6s total).',
+    ],
+    callout:
+      'Negative ablation (v7): inline routing few-shots inside the 0.8B router bled surface tokens across tools and regressed accuracy from 85.0% to 80.0%; removing them restored 100% routing.',
+    tags: ['Tool Calling', 'Span Grounding', 'Qwen3.5-0.8B', 'Kaggle CPU', 'Ablation Study'],
+  },
+  {
+    id: 'aii-context-kit',
+    category: 'systems',
+    categoryLabel: 'Systems & SaaS',
+    title: 'aii-context-kit — OS-Locked File Memory, SHA-256 Receipts & Multi-Process Proof',
+    repoUrl: 'https://github.com/opptunist/aii-context-kit',
+    ciUrl: 'https://github.com/opptunist/aii-context-kit/actions/runs/47700646045',
+    ciLabel: 'CI #1 Passed (18s)',
+    badge: 'Python Stdlib · msvcrt / fcntl',
+    summary:
+      'Zero-dependency file-native session memory and fail-closed agent governance kit tested under multi-process OS races (5/5 adversarial proof claims held).',
+    bullets: [
+      'Serialised OS-Locked Append (writer.py): closes concurrent open("a") append data loss (0/10 losses at 8 & 16 processes vs 3/10 losses on raw append); paired with optimistic-SHA state.py (8/8 checks) and file mutex lock.py (9/9 checks).',
+      'Tamper-Evident Receipts & Task Harness: SHA-256 hash-chained logs detect edits, deletions, and reordering (3/3 attacks), while harness.py enforces exit-0 acceptance gates and check budgets (11/11 guarantees).',
+    ],
+    tags: ['File Mutex', 'OS Advisory Lock', 'SHA-256', 'Agent Governance', 'Python Stdlib'],
   },
   {
     id: 'aii-local-search',
@@ -158,8 +194,18 @@ export const BENCHMARKS: BenchmarkRow[] = [
   },
   {
     system: 'aii_verifier Package Benchmark & Sufficiency v2',
-    environment: 'Python Stdlib (22 items / Kaggle CPU 29-item E2E)',
-    result: '76.2% precision vs 45.5% baseline · 100.0% (20/20) multi-numeral · 81.2% E2E',
+    environment: 'Python Stdlib (38 unit tests · 22 benchmark items)',
+    result: '76.2% precision vs 45.5% baseline · 84.8% decoy rejection · 100.0% (20/20) multi-numeral',
+  },
+  {
+    system: 'aii-tools-lab Two-Stage Caller + Grounding Gate (v10)',
+    environment: 'Kaggle CPU (Qwen3.5-0.8B-Q5_K_M · 0.89s load)',
+    result: '40/40 (100.0%) v3 suite & 24/24 (100.0%) holdout · up from 32.5% monolithic baseline',
+  },
+  {
+    system: 'aii-context-kit Multi-Process Adversarial Proof',
+    environment: 'Windows & Ubuntu CI (8–16 racing OS processes)',
+    result: '5/5 proof claims held · 0/10 locked-append losses vs 3/10 raw open("a") losses',
   },
   {
     system: 'Common Crawl SQLite FTS5 Ingest & Search',
