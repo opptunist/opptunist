@@ -268,3 +268,21 @@ export const EDUCATION = [
   'Certifications: Google Certified Data Analyst · SAP Business One: Production & Logistics · Big Data & Entrepreneurship Development (NSIC)',
   'Honors: CMA CGM Eureka Award (Nov 2026) · CEVA GEM Award (2023) · State Level Gold Medalist, Cognizant GK Competition (2014)',
 ];
+
+export const FEATURED_BOOK = {
+  kicker: '00 // PUBLISHED FIELD MANUAL · 64 PAGES · CHAPTERS 00–14',
+  title: 'The Constraint-Breaker Playbook',
+  subtitle:
+    'How to Build Verified AI Systems, W4→FP8 GPU Kernels, Rust DSP & Real Products From Zero Local GPUs — With Failed Benchmarks & Audit Receipts.',
+  gumroadUrl: 'https://tunist.gumroad.com/l/constraint-breaker-playbook',
+  linkedinPostUrl: 'https://www.linkedin.com/feed/update/urn:li:share:7536888532561444865/',
+  priceTag: '$9.99 Digital Edition',
+  formatsNote: 'Includes 64-page Web PDF, reflowable Kindle EPUB, HTML & verification guide · KDP Print launching next',
+  highlights: [
+    '91.52 MiB signed Android APK compiled on free Kaggle CPU (7m 36s)',
+    '0.8B CPU tool calling: 32.5% → 100.0% (40/40 dev, 24/24 unseen holdout)',
+    'Wan 2.2 28B MoE (54.5 → 15.1 GB) via W4→FP8 Triton kernels (1.64×–2.03× vs BF16)',
+    'ArchTune Rust DSP: 0 heap allocations proven across 4,000 audio callbacks',
+    'Rule R8 Honesty Audit: 7 retired synthetic claims exposed directly from source code',
+  ],
+};
