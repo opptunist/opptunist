@@ -5,6 +5,7 @@ import {
   BENCHMARKS,
   EDUCATION,
   EXPERIENCE,
+  FEATURED_BOOK,
   HERO_STATS,
   PROFILE,
   PROJECTS,
@@ -42,11 +43,14 @@ const tickerItems = [
         </p>
 
         <div class="hero-actions">
-          <a class="cta-primary" href={`${base}/resume.html`}>
-            View Print-Ready Resume &rarr;
+          <a class="cta-primary" href="#book-heading">
+            The Constraint-Breaker Playbook ($9.99) &rarr;
+          </a>
+          <a class="cta-secondary" href={`${base}/resume.html`}>
+            View Print-Ready Resume
           </a>
           <a class="cta-secondary" href="#systems-heading">
-            Inspect CI-Verified Work
+            Inspect CI Work
           </a>
           <a class="cta-secondary" href={`mailto:${PROFILE.emailPrimary}`}>
             {PROFILE.emailPrimary}
@@ -147,6 +151,59 @@ const tickerItems = [
           <div class="stat-lbl">{s.label}</div>
         </div>
       ))}
+    </section>
+
+    <section class="book-showcase" aria-labelledby="book-heading" data-reveal>
+      <div class="book-card">
+        <div class="book-copy">
+          <span class="sec-kicker mono">{FEATURED_BOOK.kicker}</span>
+          <h2 id="book-heading">{FEATURED_BOOK.title}</h2>
+          <p class="book-sub">{FEATURED_BOOK.subtitle}</p>
+          <ul class="book-list">
+            {FEATURED_BOOK.highlights.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+          <div class="book-actions">
+            <a class="cta-primary" href={FEATURED_BOOK.gumroadUrl} target="_blank" rel="noopener">
+              Get {FEATURED_BOOK.priceTag} on Gumroad &nearr;
+            </a>
+            <a class="cta-secondary" href={FEATURED_BOOK.linkedinPostUrl} target="_blank" rel="noopener">
+              Read Launch Breakdown &nearr;
+            </a>
+          </div>
+          <p class="book-meta mono">{FEATURED_BOOK.formatsNote}</p>
+        </div>
+
+        <aside class="book-specimen" aria-label="Book Cover Preview">
+          <div class="spec-top mono">
+            <span>FIELD MANUAL · 14 CHAPTERS</span>
+            <span>64 PAGES</span>
+          </div>
+          <div class="spec-title">
+            The <span>Constraint-Breaker</span> Playbook
+          </div>
+          <p class="spec-desc">Verified AI Systems, W4&rarr;FP8 GPU Kernels &amp; Zero-Alloc Rust DSP</p>
+          <div class="spec-kpis">
+            <div class="spec-kpi">
+              <strong class="mono">100.0%</strong>
+              <span>0.8B CPU Tools (24/24)</span>
+            </div>
+            <div class="spec-kpi">
+              <strong class="mono">3.62&times; W4</strong>
+              <span>Wan 28B &rarr; 15.1 GB FP8</span>
+            </div>
+            <div class="spec-kpi">
+              <strong class="mono">4.0 &rarr; 0.5</strong>
+              <span>Enterprise FTE (-87.5%)</span>
+            </div>
+          </div>
+          <div class="spec-foot mono">
+            <span>Aswin V (@opptunist)</span>
+            <span>PDF + EPUB + HTML</span>
+          </div>
+        </aside>
+      </div>
     </section>
 
     <section aria-labelledby="systems-heading">
@@ -639,6 +696,127 @@ const tickerItems = [
     color: var(--muted);
   }
 
+  /* Featured Book Showcase */
+  .book-showcase {
+    margin: 12px 0 46px;
+  }
+
+  .book-card {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 28px;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px;
+    padding: 28px 30px;
+    box-shadow: var(--shadow);
+  }
+
+  .book-sub {
+    color: var(--muted);
+    font-size: 14.8px;
+    margin: 10px 0 14px;
+    line-height: 1.55;
+  }
+
+  .book-list {
+    padding-left: 18px;
+    display: grid;
+    gap: 6px;
+    font-size: 13.4px;
+    color: var(--text);
+    margin-bottom: 18px;
+  }
+
+  .book-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .book-meta {
+    font-size: 11px;
+    color: var(--dim);
+  }
+
+  .book-specimen {
+    background: #F5F4EF;
+    color: #0F172A;
+    border: 1px solid #D6D3C9;
+    border-top: 6px solid #0F766E;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 18px 38px rgba(15, 23, 42, 0.22);
+  }
+
+  .spec-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: #0F766E;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+
+  .spec-title {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+
+  .spec-title span {
+    color: #0F766E;
+  }
+
+  .spec-desc {
+    font-size: 12.2px;
+    color: #475569;
+    margin-bottom: 16px;
+    line-height: 1.4;
+  }
+
+  .spec-kpis {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .spec-kpi {
+    background: #FFFFFF;
+    border: 1px solid #E4E2DA;
+    border-radius: 8px;
+    padding: 8px 9px;
+  }
+
+  .spec-kpi strong {
+    display: block;
+    font-size: 12px;
+    color: #0F766E;
+  }
+
+  .spec-kpi span {
+    display: block;
+    font-size: 10px;
+    color: #475569;
+    line-height: 1.25;
+  }
+
+  .spec-foot {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10.5px;
+    color: #475569;
+    border-top: 1px solid #E4E2DA;
+    padding-top: 10px;
+  }
+
   /* Section Headings */
   .section-head {
     display: flex;
@@ -836,6 +1014,9 @@ const tickerItems = [
 
   @media (max-width: 960px) {
     .hero {
+      grid-template-columns: 1fr;
+    }
+    .book-card {
       grid-template-columns: 1fr;
     }
     .bento-grid {
