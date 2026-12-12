@@ -3,378 +3,1303 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aswin V — AI Systems Engineering Portfolio</title>
+  <title>Aswin V (@opptunist) — AI Systems Engineer</title>
+  <meta name="description" content="Aswin V — Edge Small-Model Retrieval (645k SQLite FTS5), Zero-Quota CPU Agents (~43 tok/s), Hadamard-W4 Triton Kernels & Fail-Closed AI Verification.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b0f17;
-      --surface: #111827;
-      --surface-alt: #162033;
+      --bg: #05070b;
+      --bg-elev: #0b0f17;
+      --glass: rgba(13, 18, 28, 0.72);
+      --border: rgba(148, 163, 184, 0.14);
+      --border-hi: rgba(56, 189, 248, 0.45);
       --text: #f1f5f9;
       --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.12);
-      --green: #34d399;
+      --dim: #64748b;
+      --cyan: #38bdf8;
+      --emerald: #34d399;
       --amber: #fbbf24;
-      --border: #1e293b;
+      --rose: #fb7185;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     }
-    @media (prefers-color-scheme: light) {
-      :root {
-        --bg: #f8fafc;
-        --surface: #ffffff;
-        --surface-alt: #f1f5f9;
-        --text: #0f172a;
-        --muted: #475569;
-        --accent: #0284c7;
-        --accent-soft: rgba(2, 132, 199, 0.08);
-        --green: #059669;
-        --amber: #d97706;
-        --border: #e2e8f0;
-      }
-    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--text); overflow-x: clip; }
+
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
-      padding: 40px 20px 80px;
+      line-height: 1.55;
+      width: 100%;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 1020px; margin: 0 auto; }
-    header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 28px;
-      margin-bottom: 36px;
+
+    /* Ambient Canvas + Grid + Grain */
+    #neural-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.58;
     }
-    .kicker {
+
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 25%, #000 35%, transparent 100%);
+    }
+
+    .cursor-glow {
+      position: fixed;
+      width: 680px;
+      height: 680px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.095) 0%, rgba(52, 211, 153, 0.03) 38%, transparent 70%);
+      transition: opacity 0.4s ease;
+    }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Scroll progress */
+    .scroll-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      z-index: 100;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald), var(--amber));
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+    }
+
+    /* Floating Navigation */
+    .nav-shell {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      width: min(calc(100vw - 24px), 960px);
+      background: rgba(8, 11, 18, 0.72);
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 10px 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+      animation: pulse 2.2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65); }
+      70% { box-shadow: 0 0 0 9px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: color 0.2s, background 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); background: rgba(255, 255, 255, 0.05); }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #0ea5e9, #38bdf8);
+      color: #03131d !important;
+      font-weight: 700 !important;
+      font-size: 12px !important;
+      text-decoration: none;
+      transition: transform 0.25s var(--ease-out), box-shadow 0.25s;
+    }
+    .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(56, 189, 248, 0.4); }
+
+    main { position: relative; z-index: 10; width: 100%; overflow-x: clip; }
+    .container { max-width: 1140px; width: 100%; margin: 0 auto; padding: 0 22px; }
+
+    /* Hero */
+    .hero {
+      padding: 122px 0 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 22px;
+      max-width: 100%;
+      width: fit-content;
+    }
+
+    .hero-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(25px, 6vw, 74px);
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
+      max-width: 100%;
+    }
+
+    .hero-title .line { display: block; overflow: hidden; padding-bottom: 0.08em; }
+    .hero-title .word {
+      display: inline-block;
+      transform: translateY(108%);
+      opacity: 0;
+      animation: riseIn 0.58s var(--ease-out) forwards;
+    }
+    .hero-title .line:nth-child(2) .word { animation-delay: 0.06s; }
+    .hero-title .line:nth-child(3) .word { animation-delay: 0.12s; }
+    .hero-title .accent-text {
+      background: linear-gradient(95deg, #f8fafc 0%, #38bdf8 55%, #34d399 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    @keyframes riseIn {
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 36px;
+      align-items: end;
+      margin-top: 8px;
+    }
+    .hero-grid > *, .method-grid > *, .projects-bento > *, .bento-metrics > * { min-width: 0; }
+    .term-body {
+      padding: 18px 20px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--accent);
-      margin-bottom: 10px;
+      line-height: 1.65;
+      color: #cbd5e1;
+      min-height: 225px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
     }
-    h1 {
-      font-size: clamp(28px, 4vw, 40px);
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      margin-bottom: 8px;
-    }
-    .subtitle {
-      font-size: 18px;
+
+    .hero-sub {
+      font-size: clamp(16px, 1.5vw, 19px);
       color: var(--muted);
-      margin-bottom: 18px;
-      max-width: 760px;
+      max-width: 650px;
+      line-height: 1.65;
     }
-    .links {
+    .hero-sub strong { color: var(--text); font-weight: 600; }
+
+    .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      font-size: 13.5px;
+      margin-top: 28px;
     }
-    .links a, .links span {
-      padding: 6px 12px;
-      border-radius: 6px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
+
+    .btn-mag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
       text-decoration: none;
-    }
-    .links a:hover { border-color: var(--accent); color: var(--accent); }
-    .metrics-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-      margin-bottom: 40px;
-    }
-    .stat {
-      background: var(--surface);
+      cursor: pointer;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px 18px;
+      transition: transform 0.28s var(--ease-out), border-color 0.25s, box-shadow 0.25s, background 0.25s;
     }
-    .stat-val {
+    .btn-primary {
+      background: var(--text);
+      color: #05070b;
+      border-color: var(--text);
+    }
+    .btn-primary:hover {
+      box-shadow: 0 10px 35px rgba(241, 245, 249, 0.22);
+    }
+    .btn-ghost {
+      background: var(--glass);
+      color: var(--text);
+      backdrop-filter: blur(10px);
+    }
+    .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    .hero-status-card {
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 22px;
+      font-size: 12px;
+    }
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.14);
+    }
+    .status-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .status-k { color: var(--dim); }
+    .status-v { color: var(--emerald); font-weight: 600; }
+    .status-v.cyan { color: var(--cyan); }
+    .status-v.amber { color: var(--amber); }
+
+    /* Marquee Ticker */
+    .marquee-wrap {
+      width: 100%;
+      max-width: 100vw;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 15, 23, 0.65);
+      overflow: hidden;
+      padding: 14px 0;
+      margin: 18px 0 42px;
+    }
+    .marquee-track {
+      display: flex;
+      gap: 40px;
+      width: max-content;
+      animation: marquee 32s linear infinite;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .marquee-track span { white-space: nowrap; display: inline-flex; align-items: center; gap: 10px; }
+    .marquee-track b { color: var(--cyan); font-weight: 600; }
+    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* Section Headings */
+    .sec { padding: 54px 0; }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .sec-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 8px;
+    }
+    .sec-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(26px, 3.6vw, 42px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+    }
+    .sec-desc {
+      max-width: 460px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    /* Bento Metrics Grid */
+    .bento-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .spotlight-card {
+      position: relative;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      overflow: hidden;
+      transition: transform 0.35s var(--ease-out), border-color 0.3s;
+      transform-style: preserve-3d;
+    }
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.14), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+    .spotlight-card:hover::before { opacity: 1; }
+    .spotlight-card:hover { border-color: var(--border-hi); transform: translateY(-3px); }
+
+    .kpi-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(26px, 2.7vw, 34px);
       font-weight: 700;
-      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      background: linear-gradient(120deg, #fff, var(--cyan));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 6px;
+    }
+    .kpi-num.emerald {
+      background: linear-gradient(120deg, #fff, var(--emerald));
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+    .kpi-num.amber {
+      background: linear-gradient(120deg, #fff, var(--amber));
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+    .kpi-lbl { font-size: 13px; color: var(--muted); line-height: 1.45; }
+
+    /* Interactive Methodology Stepper */
+    .method-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .method-list { display: grid; gap: 10px; }
+    .method-step {
+      text-align: left;
+      width: 100%;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.25s, background 0.25s, transform 0.25s var(--ease-out);
+    }
+    .method-step:hover { border-color: rgba(56, 189, 248, 0.35); transform: translateX(4px); }
+    .method-step.active {
+      border-color: var(--cyan);
+      background: rgba(56, 189, 248, 0.08);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.2) inset;
+    }
+    .step-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--cyan);
       margin-bottom: 4px;
     }
-    .stat-lbl { font-size: 12.5px; color: var(--muted); }
-    h2 {
-      font-size: 20px;
-      font-weight: 700;
-      margin: 36px 0 16px;
-      letter-spacing: -0.015em;
-    }
-    .projects { display: grid; gap: 18px; }
-    .card {
-      background: var(--surface);
+    .step-title { font-size: 16px; font-weight: 700; }
+
+    .method-detail {
+      background: var(--bg-elev);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 22px 24px;
+      border-radius: 18px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
     }
-    .card-head {
+    .method-detail::after {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.14), transparent 70%);
+      pointer-events: none;
+    }
+    .md-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--emerald);
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      width: fit-content;
+      margin-bottom: 14px;
+    }
+    .method-detail h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+    .method-detail p { color: var(--muted); font-size: 15px; line-height: 1.65; margin-bottom: 20px; }
+    .md-proof {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      background: rgba(5, 7, 11, 0.75);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--cyan);
+      border-radius: 10px;
+      padding: 14px 16px;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+
+    /* Interactive Benchmark Explorer */
+    .bench-shell {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+    }
+    .bench-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .tab-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.22s;
+    }
+    .tab-btn:hover { color: var(--text); border-color: rgba(148, 163, 184, 0.4); }
+    .tab-btn.active {
+      background: var(--cyan);
+      color: #03131d;
+      border-color: var(--cyan);
+      font-weight: 700;
+    }
+    .bench-rows { display: grid; gap: 16px; }
+    .b-row { display: grid; gap: 7px; }
+    .b-top {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-    .card-title { font-size: 17.5px; font-weight: 700; }
-    .badge {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-    .card p { color: var(--muted); font-size: 14.5px; margin-bottom: 12px; }
-    .card ul { padding-left: 18px; font-size: 14px; display: grid; gap: 6px; }
-    .card li strong { color: var(--text); }
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 14px;
-    }
-    .tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
-      padding: 2px 8px;
-      border-radius: 4px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      color: var(--muted);
-    }
-    .callout {
-      margin-top: 14px;
-      padding: 10px 14px;
-      border-left: 3px solid var(--amber);
-      background: var(--surface-alt);
-      border-radius: 0 6px 6px 0;
-      font-size: 13px;
-      color: var(--muted);
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
       font-size: 13.5px;
     }
-    th, td {
-      padding: 11px 14px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
+    .b-name { font-weight: 600; }
+    .b-nums { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--muted); }
+    .b-nums strong { color: var(--emerald); }
+    .bar-track {
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.1);
+      position: relative;
+      overflow: hidden;
     }
-    th {
-      background: var(--surface-alt);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      color: var(--muted);
+    .bar-base {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      z-index: 1;
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 999px;
+      transition: width 0.85s var(--ease-out);
     }
-    tr:last-child td { border-bottom: none; }
+    .bar-lift {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      z-index: 2;
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.88), var(--emerald));
+      border-radius: 999px;
+      transition: width 0.95s var(--ease-out);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
+    }
     code {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.9em;
-      background: var(--surface-alt);
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--cyan);
       padding: 1px 5px;
       border-radius: 4px;
     }
-    footer {
-      margin-top: 48px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-      font-size: 13px;
+
+    /* Live Offline Terminal Demo */
+    .terminal-card {
+      background: #04060a;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .term-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 11px 16px;
+      background: #0c111b;
+      border-bottom: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
       color: var(--muted);
     }
-    @media print {
-      body { padding: 0; background: #fff; color: #000; }
-      .card, .stat, table { break-inside: avoid; }
+    .dots { display: flex; gap: 7px; }
+    .dots i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+    .dots i:nth-child(1) { background: #ef4444; }
+    .dots i:nth-child(2) { background: #f59e0b; }
+    .dots i:nth-child(3) { background: #10b981; }
+
+    .term-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+      background: rgba(12, 17, 27, 0.45);
+    }
+    .q-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .q-btn.active { background: rgba(52, 211, 153, 0.14); border-color: var(--emerald); color: var(--emerald); }
+    .term-body {
+      padding: 18px 20px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.2px;
+      line-height: 1.65;
+      color: #cbd5e1;
+      min-height: 225px;
+      white-space: pre-wrap;
+    }
+
+    /* Architecture Bento Projects */
+    .projects-bento {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .span-12 { grid-column: span 12; }
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+    .span-6 { grid-column: span 6; }
+
+    .proj-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 10px 12px;
+      margin-bottom: 12px;
+    }
+    .proj-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+    .proj-title a { color: var(--text); text-decoration: none; }
+    .proj-title a:hover { color: var(--cyan); }
+    .pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: var(--cyan);
+      white-space: nowrap;
+    }
+    .pill.emerald { background: rgba(52, 211, 153, 0.1); border-color: rgba(52, 211, 153, 0.28); color: var(--emerald); }
+    .pill.amber { background: rgba(251, 191, 36, 0.1); border-color: rgba(251, 191, 36, 0.28); color: var(--amber); }
+
+    .proj-desc { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
+    .proj-list { list-style: none; display: grid; gap: 8px; font-size: 13.5px; color: #cbd5e1; }
+    .proj-list li { padding-left: 16px; position: relative; }
+    .proj-list li::before { content: "→"; position: absolute; left: 0; color: var(--cyan); font-family: 'JetBrains Mono', monospace; }
+    .honest-note {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(251, 191, 36, 0.06);
+      border-left: 3px solid var(--amber);
+      font-size: 12.5px;
+      color: #fde68a;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s var(--ease-out), transform 0.75s var(--ease-out);
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 60px;
+      margin-top: 40px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .foot-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 16px; }
+    .foot-links a { color: var(--text); text-decoration: none; }
+    .foot-links a:hover { color: var(--cyan); }
+
+    @media (max-width: 920px) {
+      .hero-grid, .method-grid { grid-template-columns: 1fr; }
+      .bento-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .span-7, .span-5, .span-6 { grid-column: span 12; }
+    }
+    @media (max-width: 600px) {
+      .container { padding: 0 16px; }
+      .nav-links { display: none; }
+      .nav-shell { padding: 7px 8px 7px 14px; }
+      .brand { font-size: 11px; letter-spacing: 0.02em; }
+      .nav-cta { padding: 6px 11px; font-size: 11px !important; }
+      .bento-metrics { grid-template-columns: 1fr; }
+      .hero { padding: 92px 0 28px; }
+      .hero-title { font-size: 28px; line-height: 1.15; letter-spacing: -0.025em; }
+      .hero-title .line { overflow: visible; padding-bottom: 2px; }
+      .hero-title .word { display: block; white-space: normal; }
+      .btn-mag { padding: 11px 15px; font-size: 13px; }
+      .status-row { font-size: 11px; gap: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="kicker">AI Systems Engineering Portfolio · Evidence-First</div>
-      <h1>Aswin V</h1>
-      <p class="subtitle">
-        Inference tooling, deterministic AI verification, and enterprise automation. I build lean systems that run on commodity hardware, measure their own failure modes, and ship.
-      </p>
-      <div class="links">
-        <span>Chennai, India</span>
-        <a href="./resume.html">Print-Ready Resume &rarr;</a>
-        <a href="mailto:theopp.tunist@gmail.com">theopp.tunist@gmail.com</a>
-        <a href="tel:+916379480623">+91-6379480623</a>
-        <a href="https://github.com/opptunist" target="_blank" rel="noopener">GitHub @opptunist</a>
+  <div class="scroll-bar" id="scroll-bar"></div>
+  <canvas id="neural-canvas" aria-hidden="true"></canvas>
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <nav class="nav-shell" aria-label="Primary Navigation">
+    <a class="brand" href="#top"><span class="pulse-dot"></span> ASWIN_V // @OPPTUNIST</a>
+    <div class="nav-links">
+      <a href="#methodology">How I Work</a>
+      <a href="#benchmarks">Benchmarks</a>
+      <a href="#systems">Systems</a>
+      <a href="#terminal">Live CPU Run</a>
+      <a href="#experience">Enterprise</a>
+    </div>
+    <a class="nav-cta" href="./resume.html">Resume &amp; PDF &rarr;</a>
+  </nav>
+
+  <main id="top">
+    <section class="hero container">
+      <div class="eyebrow"><span class="pulse-dot"></span> Verified on Hardware · Zero Hype · MIT Open Source</div>
+      <h1 class="hero-title">
+        <span class="line"><span class="word">Tiny Weights.</span></span>
+        <span class="line"><span class="word accent-text">Sovereign Memory.</span></span>
+        <span class="line"><span class="word">Fail-Closed Proof.</span></span>
+      </h1>
+
+      <div class="hero-grid">
+        <div>
+          <p class="hero-sub">
+            I engineer AI systems that refuse to waste compute: moving world memory into a <strong>296.74 MB SQLite FTS5 pack</strong> (<code>645,143</code> facts) to lift <strong><code>0.6B–1.7B</code> models 2×–5×</strong>, running live on a <strong>4-core CPU at 41.6–43.8 tok/s ($0 API cost)</strong>, and rejecting <strong>84.8% of RAG decoys</strong> with SHA-256 receipts.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-mag btn-primary" href="https://github.com/opptunist/aii-zero-quota-agent" target="_blank" rel="noopener">Explore aii-zero-quota-agent &nearr;</a>
+            <a class="btn-mag btn-ghost" href="./Aswin_V_Resume_Dec2026.pdf" target="_blank" rel="noopener">Download Resume PDF</a>
+            <a class="btn-mag btn-ghost" href="https://github.com/opptunist" target="_blank" rel="noopener">GitHub @opptunist</a>
+            <a class="btn-mag btn-ghost" href="https://www.linkedin.com/in/aswin-vincent-raj-a47630452/" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+
+        <div class="hero-status-card" aria-label="Verified System Telemetry">
+          <div class="status-row"><span class="status-k">CORPUS_FTS5</span><span class="status-v cyan">645,143 facts (296.7 MB)</span></div>
+          <div class="status-row"><span class="status-k">OFFLINE_CPU</span><span class="status-v">43.82 tok/s ($0 API)</span></div>
+          <div class="status-row"><span class="status-k">DECOY_GUARD</span><span class="status-v">84.8% rejected / SHA-256</span></div>
+          <div class="status-row"><span class="status-k">W4_FP8_KERNEL</span><span class="status-v cyan">3.61× shrink · 23.27ms swap</span></div>
+          <div class="status-row"><span class="status-k">EUREKA_AWARD</span><span class="status-v amber">4.0 &rarr; 0.5 FTE (87.5%)</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee-wrap" aria-label="Verified Hardware Strip">
+      <div class="marquee-track">
+        <span><b>645,143</b> FACTS IN SQLITE FTS5</span>
+        <span><b>62.55 MS</b> WARM LAPTOP CPU LOOKUP</span>
+        <span><b>4.25×</b> HOTPOTQA EM LIFT (QWEN3-1.7B)</span>
+        <span><b>-59.6%</b> PROMPT TOKENS VIA TARG+CRAG</span>
+        <span><b>43.82 TOK/S</b> 4-CORE CLOUD CPU ($0 QUOTA)</span>
+        <span><b>84.8%</b> DECOY REJECTION VS 100% CONTAINMENT FAIL</span>
+        <span><b>4.0 &rarr; 0.5 FTE</b> CMA CGM EUREKA AWARD (NOV 2026)</span>
+        <span><b>645,143</b> FACTS IN SQLITE FTS5</span>
+        <span><b>62.55 MS</b> WARM LAPTOP CPU LOOKUP</span>
+        <span><b>4.25×</b> HOTPOTQA EM LIFT (QWEN3-1.7B)</span>
+        <span><b>-59.6%</b> PROMPT TOKENS VIA TARG+CRAG</span>
+        <span><b>43.82 TOK/S</b> 4-CORE CLOUD CPU ($0 QUOTA)</span>
+        <span><b>84.8%</b> DECOY REJECTION VS 100% CONTAINMENT FAIL</span>
+        <span><b>4.0 &rarr; 0.5 FTE</b> CMA CGM EUREKA AWARD (NOV 2026)</span>
+      </div>
+    </div>
+
+    <section class="sec container reveal">
+      <div class="bento-metrics">
+        <div class="spotlight-card">
+          <div class="kpi-num" data-count="645143" data-fmt="comma">0</div>
+          <div class="kpi-lbl">Cross-benchmark facts compressed to <strong>296.74 MB</strong> SQLite FTS5 (<code>1,292 B/fact</code>, zero vector DB)</div>
+        </div>
+        <div class="spotlight-card">
+          <div class="kpi-num emerald" data-count="43.8" data-dec="1" data-suffix=" tok/s">0</div>
+          <div class="kpi-lbl">Offline <strong>Qwen3-0.6B</strong> CPU generation in a <code>4</code>-core <code>4 GB</code> cloud container (<code>$0</code> API cost)</div>
+        </div>
+        <div class="spotlight-card">
+          <div class="kpi-num" data-count="84.8" data-dec="1" data-suffix="%">0</div>
+          <div class="kpi-lbl">Decoy rejection on multi-candidate evals (vs <strong>100.0%</strong> false-accept by naive containment)</div>
+        </div>
+        <div class="spotlight-card">
+          <div class="kpi-num amber" data-count="87.5" data-dec="1" data-suffix="%">0</div>
+          <div class="kpi-lbl">Enterprise manual effort cut (<code>4.0 → 0.5 FTE</code>) earning <strong>CMA CGM Eureka Idea of the Year</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec container reveal" id="methodology">
+      <div class="sec-head">
+        <div>
+          <div class="sec-tag">// 01. ENGINEERING DISCIPLINE</div>
+          <h2 class="sec-title">How I Work</h2>
+        </div>
+        <p class="sec-desc">Every architecture starts with a measurable bottleneck, a falsifiable baseline, and deterministic verification before scaling.</p>
+      </div>
+
+      <div class="method-grid">
+        <div class="method-list" role="tablist">
+          <button class="method-step active" data-step="0" type="button">
+            <div class="step-kicker">PRINCIPLE 01</div>
+            <div class="step-title">Decouple Reasoning Weights from Memory</div>
+          </button>
+          <button class="method-step" data-step="1" type="button">
+            <div class="step-kicker">PRINCIPLE 02</div>
+            <div class="step-title">Falsify Before Celebrating (Log Regressions)</div>
+          </button>
+          <button class="method-step" data-step="2" type="button">
+            <div class="step-kicker">PRINCIPLE 03</div>
+            <div class="step-title">Fail Closed with Receipts &amp; Tool Gates</div>
+          </button>
+          <button class="method-step" data-step="3" type="button">
+            <div class="step-kicker">PRINCIPLE 04</div>
+            <div class="step-title">Optimize for Real Hardware Ceilings</div>
+          </button>
+        </div>
+
+        <div class="method-detail" id="method-detail">
+          <div>
+            <div class="md-badge" id="md-badge">VERIFIED IN MEMORY + ADAPTERS</div>
+            <h3 id="md-title">Decouple Reasoning Weights from Memory</h3>
+            <p id="md-desc">Forcing factual recall into transformer parameters wastes billions of FLOPs. I keep runtime models compact (<code>0.6B–1.7B</code> or 4-bit quantized) and offload encyclopedic passages, episodic user memory (<code>brain.db</code>), and <code>1,000+</code> LoRA adapters into inspectable SQLite indexes.</p>
+          </div>
+          <div class="md-proof" id="md-proof">PROOF → Qwen3-1.7B jumped 8% → 34% (HotpotQA) &amp; 30% → 58% (SciQ) via 296.74 MB SQLite FTS5; 1,000 DiT LoRAs stored in 160.0 KB SQLite (23.27 ms 240-layer swap).</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec container reveal" id="benchmarks">
+      <div class="sec-head">
+        <div>
+          <div class="sec-tag">// 02. EXECUTED BENCHMARKS</div>
+          <h2 class="sec-title">Baseline vs. Fluid SQLite FTS5</h2>
+        </div>
+        <p class="sec-desc">Tested on <code>n=50</code> held-out samples per suite across Kaggle T4 &amp; HF Blackwell MIG with test splits strictly excluded from indexing.</p>
+      </div>
+
+      <div class="bench-shell">
+        <div class="bench-tabs">
+          <button class="tab-btn active" data-tab="accuracy" type="button">Qwen3-1.7B Accuracy Lift</button>
+          <button class="tab-btn" data-tab="tokens" type="button">TARG+CRAG Token Savings</button>
+          <button class="tab-btn" data-tab="safety" type="button">Verification Precision</button>
+        </div>
+        <div class="bench-rows" id="bench-rows"></div>
+      </div>
+    </section>
+
+    <section class="sec container reveal" id="terminal">
+      <div class="sec-head">
+        <div>
+          <div class="sec-tag">// 03. LIVE PRODUCTION REPLAY</div>
+          <h2 class="sec-title">0-Quota Cloud CPU Output (<code>$0</code> API)</h2>
+        </div>
+        <p class="sec-desc">Captured verbatim inside a 4-core AMD EPYC (<code>3,918 MiB</code> RAM) Nous Portal container running <code>Qwen3-0.6B-Q4_K_M</code> + 7-tool MCP server.</p>
+      </div>
+
+      <div class="terminal-card">
+        <div class="term-bar">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <span>hermes-main-7595:/opt/data/aii_bundle · offline_zero_quota=true · 2,553 MiB RAM free</span>
+          <span>EXIT_RC=0</span>
+        </div>
+        <div class="term-controls">
+          <button class="q-btn active" data-q="0" type="button">1. Single-Hop Factual (ATP)</button>
+          <button class="q-btn" data-q="1" type="button">2. Two-Hop FTS5 Bridge (YG Ent.)</button>
+          <button class="q-btn" data-q="2" type="button">3. Strict CERTIFIED Receipt (1996)</button>
+        </div>
+        <div class="term-body" id="term-body"></div>
+      </div>
+    </section>
+
+    <section class="sec container reveal" id="systems">
+      <div class="sec-head">
+        <div>
+          <div class="sec-tag">// 04. OPEN-SOURCE &amp; CORE SYSTEMS</div>
+          <h2 class="sec-title">Shipped Engineering Stack</h2>
+        </div>
+        <p class="sec-desc">Zero slideware: every repository includes unit tests, hardware telemetry, and documented failure modes.</p>
+      </div>
+
+      <div class="projects-bento">
+        <article class="spotlight-card span-12">
+          <div class="proj-head">
+            <h3 class="proj-title"><a href="https://github.com/opptunist/aii-zero-quota-agent" target="_blank" rel="noopener">aii-zero-quota-agent &mdash; 645k SQLite FTS5 + Qwen3 CPU Agent &amp; Hermes MCP &nearr;</a></h3>
+            <span class="pill emerald">Flagship · Dec 2026</span>
+          </div>
+          <p class="proj-desc">Turns tiny <code>0.6B–1.7B</code> models into grounded, self-remembering agents using zero vector DBs and zero cloud inference spend.</p>
+          <ul class="proj-list">
+            <li><strong><code>645,143</code> Facts in <code>296.74 MB</code>:</strong> Portable <code>.sqlite.gz</code> corpus (<code>794.93 MB</code> raw, <code>1,292 B/fact</code>, <code>62.55 ms</code> warm laptop CPU lookup) across HotpotQA, SQuAD v2, SciQ, ARC, and MMLU training knowledge.</li>
+            <li><strong>Adaptive Confidence Routing (<code>TARG</code> + Abstention Guard + <code>CRAG</code>):</strong> Cuts mean prompt tokens <code>24.9%–59.6%</code> (<code>0.0%</code> EM drop on SciQ/MMLU) by skipping RAG only when logits show non-abstaining confidence.</li>
+            <li><strong>Persistent User Memory &amp; 7-Tool MCP:</strong> <code>brain.db</code> separates immutable pinned prefs from writable recency-weighted episodic memory, running at <code>41.6–43.8 tok/s</code> inside Hermes (<code>6/6</code> tests passing).</li>
+          </ul>
+          <div class="honest-note">Honest ablation log: unweighted v5 lexical reranking degraded native BM25 IDF (HotpotQA dual-hop hits dropped <code>21 → 15</code>) and <code>0.6B</code> multi-hop reasoning still trails <code>1.7B</code> (<code>12%</code> vs <code>34%</code>); both are logged directly in <code>benchmarks/</code>.</div>
+          <div class="tags"><span class="tag">Python stdlib</span><span class="tag">SQLite FTS5</span><span class="tag">llama.cpp</span><span class="tag">Qwen3-0.6B / 1.7B</span><span class="tag">Stdio MCP</span></div>
+        </article>
+
+        <article class="spotlight-card span-6">
+          <div class="proj-head">
+            <h3 class="proj-title"><a href="https://github.com/opptunist/aii-verifier" target="_blank" rel="noopener">aii-verifier &mdash; Fail-Closed Gate &nearr;</a></h3>
+            <span class="pill">43/43 Tests OK</span>
+          </div>
+          <p class="proj-desc">Typed zero-dependency sufficiency gate + pre-execution MCP tool guard + SHA-256 audit receipt chain.</p>
+          <ul class="proj-list">
+            <li>Rejects <strong><code>84.8%</code></strong> of decoys vs <strong><code>100.0%</code></strong> false-acceptance by naive substring matching (<code>76.2%</code> certified precision on <code>benchmark.py</code>, <code>100.0%</code> on multi-numeral notes).</li>
+            <li><code>tool_gate.py</code> blocks hallucinated percentages, mismatched calculators, and bad dates prior to tool execution.</li>
+          </ul>
+          <div class="tags"><span class="tag">Deterministic Gate</span><span class="tag">SHA-256 Receipts</span><span class="tag">Apify MCP Actor</span></div>
+        </article>
+
+        <article class="spotlight-card span-6">
+          <div class="proj-head">
+            <h3 class="proj-title"><a href="https://github.com/opptunist/aii-w4-swap" target="_blank" rel="noopener">aii-w4-swap &mdash; W4 Hadamard + FP8 &nearr;</a></h3>
+            <span class="pill">Blackwell &amp; T4 Verified</span>
+          </div>
+          <p class="proj-desc">4-bit Hadamard-SVDQuant linear layers paired with <code>torch._scaled_mm</code> FP8 dispatch and <code>1,000</code>-adapter SQLite hot-swap.</p>
+          <ul class="proj-list">
+            <li><strong><code>3.54×–3.61×</code></strong> DiT weight compression (<code>19.74–19.76 dB</code> SNR) &amp; <strong><code>1.09×–1.13×</code> BF16 throughput</strong> at <code>M=4096</code> (<code>M=64</code> Python overhead documented).</li>
+            <li>Stores <code>1,000</code> LoRAs in <code>160.0 KB</code> SQLite; hot-swaps <strong><code>240</code> layers in <code>23.27 ms</code></strong> without repacking base weights.</li>
+          </ul>
+          <div class="tags"><span class="tag">PyTorch</span><span class="tag">Triton</span><span class="tag">FP8 _scaled_mm</span><span class="tag">ComfyUI</span></div>
+        </article>
+
+        <article class="spotlight-card span-5">
+          <div class="proj-head">
+            <h3 class="proj-title"><a href="https://github.com/opptunist/aii-local-search" target="_blank" rel="noopener">aii-local-search</a> &amp; <a href="https://github.com/opptunist/aii-fts5-memory" target="_blank" rel="noopener">aii-fts5-memory</a></h3>
+            <span class="pill">Zero Paid APIs</span>
+          </div>
+          <p class="proj-desc">Self-hosted web search &amp; Markdown citation recall without third-party SaaS search bills.</p>
+          <ul class="proj-list">
+            <li>SSRF-hardened FastAPI search (<code>ddgs</code>, Bing unwrap, SQLite TTL cache, Wikipedia/Wikidata/GDELT ingest).</li>
+            <li>Zero-daemon <code>SQLite FTS5</code> Markdown indexer emitting exact <code>file:line</code> citations.</li>
+          </ul>
+          <div class="tags"><span class="tag">FastAPI</span><span class="tag">SSRF Guard</span><span class="tag">Porter Stemmer</span></div>
+        </article>
+
+        <article class="spotlight-card span-7" id="experience">
+          <div class="proj-head">
+            <h3 class="proj-title">Enterprise Impact &amp; Core Runtimes (CMA CGM · Aii-go · Tenantry)</h3>
+            <span class="pill amber">Eureka Winner 2026</span>
+          </div>
+          <p class="proj-desc">5 years shipping high-reliability enterprise automation at CMA CGM (CEVA Logistics), alongside standalone Go, PostgreSQL RLS, and Kotlin systems.</p>
+          <ul class="proj-list">
+            <li><strong>CMA CGM Eureka — Idea of the Year (Nov 2026):</strong> Automated CEVA payroll &amp; USA billing workflows, cutting workload <strong><code>4.0 → 0.5 FTE</code> (<code>87.5%</code>)</strong> via ABBYY Vantage IDP, Automation Anywhere, Power Automate, Python, VBA &amp; Power BI; <strong>2023 GEM Award</strong>.</li>
+            <li><strong>Aii-go &amp; Tenantry &amp; AiiNative:</strong> <code>20.8 MB</code> Go 1.26 single-binary backend (<code>81+</code> routes), Next.js + forced PostgreSQL RLS SaaS (<code>6/6</code> DB checks), and <code>91.52 MiB</code> signed Kotlin Multiplatform APK compiled on Kaggle CPU.</li>
+          </ul>
+          <div class="tags"><span class="tag">Go 1.26</span><span class="tag">PostgreSQL RLS</span><span class="tag">ABBYY Vantage</span><span class="tag">Kotlin KMP</span></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div class="foot-flex">
+      <div>
+        <strong>Aswin V</strong> · AI Systems Engineer · B.C.A., Univ. of Madras (<code>70%</code>) · Google Certified Data Analyst
+      </div>
+      <div class="foot-links">
+        <a href="./resume.html">Resume (HTML)</a>
+        <a href="./Aswin_V_Resume_Dec2026.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+        <a href="https://github.com/opptunist" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://huggingface.co/emxea" target="_blank" rel="noopener">Hugging Face</a>
         <a href="https://www.linkedin.com/in/aswin-vincent-raj-a47630452/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:theopp.tunist@gmail.com">theopp.tunist@gmail.com</a>
       </div>
-    </header>
+    </div>
+  </footer>
 
-    <section class="metrics-strip">
-      <div class="stat">
-        <div class="stat-val">4.0 → 0.5 FTE</div>
-        <div class="stat-lbl">87.5% enterprise workload reduction (CMA CGM Eureka Award 2026)</div>
-      </div>
-      <div class="stat">
-        <div class="stat-val">3.54×–3.61×</div>
-        <div class="stat-lbl">Hadamard-W4 DiT weight compression + 23.27 ms 240-layer LoRA swap</div>
-      </div>
-      <div class="stat">
-        <div class="stat-val">100% / 81.2%</div>
-        <div class="stat-lbl">Sufficiency gate precision on real multi-numeral notes &amp; E2E pipeline</div>
-      </div>
-      <div class="stat">
-        <div class="stat-val">20.8 MB</div>
-        <div class="stat-lbl">Single-binary Go AI backend (~62k LOC, 3 direct dependencies)</div>
-      </div>
-    </section>
+  <script>
+    (() => {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    <h2>Selected Systems &amp; Benchmarks</h2>
-    <section class="projects">
-      <article class="card">
-        <div class="card-head">
-          <div class="card-title"><a href="https://github.com/opptunist/aii-w4-swap" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">1. aii-w4-swap &amp; ComfyUI-Aii-W4 &mdash; 4-Bit Quantization + SQLite LoRA Hot-Swap &nearr;</a></div>
-          <span class="badge">Triton · PyTorch · SQLite</span>
-        </div>
-        <p>Packs DiT linear layers into 4-bit Hadamard <code>H_64</code> residual weights with a low-rank SVD branch and dynamically hot-swaps LoRA adapters from SQLite without re-packing base weights.</p>
-        <ul>
-          <li><strong>FP8 Tensor Core Dispatch (Blackwell MIG, CC 12.0):</strong> Column-major Triton unpack into <code>torch._scaled_mm</code> achieved <strong>1.09×</strong> vs BF16 (<code>0.792 ms</code> vs <code>0.863 ms</code>) on <code>(4096, 3840, 3840)</code> and <strong>1.13×</strong> (<code>1.675 ms</code> vs <code>1.890 ms</code>) on <code>(4096, 3840, 10240)</code>, with <code>3.54×–3.61×</code> compression.</li>
-          <li><strong>Zero-Repack Hot-Swap:</strong> Indexed <code>1,000</code> adapters in a <code>160.0 KB</code> SQLite DB and swapped <code>240</code> layers in <strong>23.27 ms</strong> (Blackwell) / <strong>66.43 ms</strong> (Tesla T4); includes <code>.safetensors</code> parser (<code>convert_loras_to_sqlite.py</code>) and dual-adapter <code>ZipLoRA-Ortho</code> merging.</li>
-        </ul>
-        <div class="callout">Honest limit: Small-batch <code>M=64</code> runs at <code>0.48×</code> BF16 due to Python wrapper overhead, and Turing <code>sm_75</code> (T4) falls back to <code>associative_dequant</code> (<code>0.57×–0.77×</code> FP16).</div>
-        <div class="tags">
-          <span class="tag">PyTorch</span><span class="tag">Triton</span><span class="tag">FP8 _scaled_mm</span><span class="tag">ComfyUI</span><span class="tag">SQLite</span>
-        </div>
-      </article>
+      // 1. Scroll progress + cursor spotlight glow
+      const scrollBar = document.getElementById('scroll-bar');
+      const glow = document.getElementById('cursor-glow');
+      let mx = window.innerWidth * 0.5, my = window.innerHeight * 0.35;
+      let gx = mx, gy = my;
 
-      <article class="card">
-        <div class="card-head">
-          <div class="card-title"><a href="https://github.com/opptunist/aii-verifier" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">2. aii-verifier &mdash; Deterministic Sufficiency Gate, Receipts &amp; Agent Harness &nearr;</a></div>
-          <span class="badge">Python Stdlib · FTS5 · SHA-256</span>
-        </div>
-        <p>Local retrieval + deterministic sufficiency gating + tamper-evident audit receipts built to eliminate ungrounded or wrong-slot model answers.</p>
-        <ul>
-          <li><strong>Package, Audit &amp; Drift Suite (<code>aii_verifier</code>):</strong> Installable zero-dependency stdlib package (<code>25</code> unit tests), <code>benchmark.py</code> (<code>76.2%</code> precision vs <code>45.5%</code> baseline on <code>22</code> items), <code>audit.py</code>, and <code>monitor.py</code> CI drift gate.</li>
-          <li><strong>Sufficiency Gate &amp; Retrieval:</strong> <code>sufficiency.py</code> hit <strong>100.0% (20/20)</strong> precision on <code>22</code> real multi-numeral notes vs <code>40.7%</code> containment and raised the <code>29</code>-item Kaggle CPU pipeline to <strong>81.2%</strong>; paired with <a href="https://github.com/opptunist/aii-fts5-memory" target="_blank" rel="noopener"><code>aii-fts5-memory</code></a> and FTS5 scaling to <code>55,061</code> Common Crawl facts (<code>97.2%</code> R@1).</li>
-          <li><strong>Governance &amp; Receipts:</strong> Append-only SHA-256 hash-chained JSONL receipts (<code>467</code> lines), event-sourced task harness (<code>11/11</code> selftest guarantees), and mechanical provenance enforcement (<code>onboard.py</code>).</li>
-        </ul>
-        <div class="callout">Self-audit highlight: Identified and retired inflated copy-policy evals (where a regex scored <code>100%</code>) and containment-echo scoring (<code>40.0%</code> exact match vs <code>76.7%</code> containment).</div>
-        <div class="tags">
-          <span class="tag">SQLite FTS5</span><span class="tag">RAG Verification</span><span class="tag">SHA-256 Hash Chain</span><span class="tag">Eval Design</span>
-        </div>
-      </article>
+      window.addEventListener('scroll', () => {
+        const h = document.documentElement;
+        const pct = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) * 100;
+        scrollBar.style.width = pct.toFixed(2) + '%';
+      }, { passive: true });
 
-      <article class="card">
-        <div class="card-head">
-          <div class="card-title">3. Aii-go &amp; <a href="https://github.com/opptunist/aii-local-search" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">aii-local-search &nearr;</a> &mdash; Sovereign Go Runtime &amp; Search Service</div>
-          <span class="badge">Go · TypeScript · Tauri 2</span>
-        </div>
-        <p>Local-first AI assistant backend and desktop client designed with zero first-party servers and zero telemetry.</p>
-        <ul>
-          <li><strong>Single Binary Core:</strong> <code>~170</code> Go files (<code>~62,000</code> lines) with <code>3</code> direct dependencies (<code>modernc.org/sqlite</code>, <code>webpush-go</code>, <code>golang.org/x/crypto</code>) compiling to a <strong>20.8 MB</strong> binary with <code>81+</code> API routes and free-first BYOK routing.</li>
-          <li><strong>Orchestration &amp; Retrieval:</strong> Multi-model ensemble/synthesis (<code>brain_broadcast.go</code>, <code>ensemble.go</code>), 9-stage pure Turn pipeline, 11 named reasoning procedures, and a loopback FastAPI retrieval sidecar (<code>pysearch/</code>).</li>
-        </ul>
-        <div class="tags">
-          <span class="tag">Go</span><span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Tauri 2</span><span class="tag">FastAPI</span>
-        </div>
-      </article>
+      window.addEventListener('pointermove', (e) => {
+        mx = e.clientX; my = e.clientY;
+      }, { passive: true });
 
-      <article class="card">
-        <div class="card-head">
-          <div class="card-title">4. AiiNative Android Companion &amp; Tenantry Multi-Tenant SaaS</div>
-          <span class="badge">Kotlin KMP · Next.js · Postgres RLS</span>
-        </div>
-        <p>Two shipped application stacks spanning mobile edge inference packaging and production multi-tenant SaaS security.</p>
-        <ul>
-          <li><strong>AiiNative APK:</strong> Kotlin Multiplatform app compiled and signed on Kaggle CPU (<strong>91.52 MiB</strong> APK, <code>7m 36s</code>) bundling <code>41.84 MiB</code> SQLite knowledge assets, MediaPipe runtime, and AES-256-GCM key storage. (<code>libllama_aii.so</code> JNI for runtime LoRA loading is the next milestone.)</li>
-          <li><strong>Tenantry SaaS Platform:</strong> Next.js + PostgreSQL modular monolith enforcing tenant isolation via <strong>forced PostgreSQL Row-Level Security</strong> under non-superuser <code>tenantry_app</code>; <code>6/6</code> automated RLS &amp; webhook-idempotency checks pass.</li>
-        </ul>
-        <div class="tags">
-          <span class="tag">Kotlin Multiplatform</span><span class="tag">Android</span><span class="tag">Next.js</span><span class="tag">PostgreSQL RLS</span><span class="tag">Stripe</span>
-        </div>
-      </article>
-    </section>
+      document.querySelectorAll('.spotlight-card').forEach(card => {
+        card.addEventListener('pointermove', (e) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        });
+      });
 
-    <h2>Verified Benchmark Matrix</h2>
-    <table>
-      <thead>
-        <tr>
-          <th>System / Experiment</th>
-          <th>Environment</th>
-          <th>Measured Result</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><code>aii-w4-swap</code> DiT GEMM (<code>4096×3840×10240</code>)</td>
-          <td>HF PRO ZeroGPU (Blackwell MIG)</td>
-          <td><code>1.675 ms</code> vs <code>1.890 ms</code> BF16 (<code>1.13×</code>), <code>3.61×</code> compression</td>
-        </tr>
-        <tr>
-          <td><code>aii-w4-swap</code> 240-layer SQLite Hot-Swap</td>
-          <td>Blackwell MIG / Kaggle Tesla T4</td>
-          <td><code>23.27 ms</code> (Blackwell) / <code>66.43 ms</code> (T4), <code>160.0 KB</code> DB (1k adapters)</td>
-        </tr>
-        <tr>
-          <td><code>sufficiency.py</code> v2 Multi-Numeral Gate</td>
-          <td>Local / Kaggle CPU (22 real notes)</td>
-          <td><code>100.0%</code> (<code>20/20</code>) certified precision vs <code>40.7%</code> containment</td>
-        </tr>
-        <tr>
-          <td><code>aii-gated-answer-cpu</code> End-to-End</td>
-          <td>Kaggle CPU (29 items)</td>
-          <td><code>81.2%</code> certified precision (vs <code>51.7%</code> raw) at <code>55.2%</code> coverage</td>
-        </tr>
-        <tr>
-          <td>Common Crawl FTS5 Ingest &amp; Retrieval</td>
-          <td>Kaggle CPU (55,061 facts)</td>
-          <td><code>97.2%</code> R@1, <code>330.7 B/fact</code>, <code>4,019 facts/s</code></td>
-        </tr>
-        <tr>
-          <td>CMA CGM / CEVA Payroll &amp; Billing Automation</td>
-          <td>Enterprise Production (Dec 2021–Present)</td>
-          <td><code>4.0 FTE → 0.5 FTE</code> (<code>87.5%</code> reduction), Eureka Award Nov 2026</td>
-        </tr>
-      </tbody>
-    </table>
+      // 2. Neural FTS5 Constellation Canvas
+      const canvas = document.getElementById('neural-canvas');
+      const ctx = canvas.getContext('2d');
+      let W = 0, H = 0;
+      const nodes = [];
+      const NODE_COUNT = 44;
 
-    <h2>Professional Experience &amp; Education</h2>
-    <section class="projects">
-      <article class="card">
-        <div class="card-head">
-          <div class="card-title">Senior Officer — CMA CGM (CEVA Logistics Division)</div>
-          <span class="badge">Dec 2021 – Present · Chennai</span>
-        </div>
-        <ul>
-          <li><strong>Eureka — Idea of the Year (Nov 2026):</strong> End-to-end automation across CEVA payroll and USA billing (<code>4.0 FTE → 0.5 FTE</code>).</li>
-          <li><strong>Intelligent Document Processing:</strong> Built ABBYY Vantage extraction &amp; validation pipelines for shipping and compliance contracts.</li>
-          <li><strong>RPA &amp; Reporting:</strong> Production bots in Automation Anywhere, Power Automate, Python, and VBA with Power BI dashboards.</li>
-        </ul>
-      </article>
-      <article class="card">
-        <div class="card-head">
-          <div class="card-title">Education &amp; Certifications</div>
-          <span class="badge">2018 – 2021</span>
-        </div>
-        <ul>
-          <li><strong>B.C.A.</strong>, Patrician College of Arts and Science, University of Madras (<code>70%</code>)</li>
-          <li>Google Certified Data Analyst · Big Data &amp; Entrepreneurship Development</li>
-        </ul>
-      </article>
-    </section>
+      function resize() {
+        W = canvas.width = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize, { passive: true });
 
-    <footer>
-      Every metric on this page is backed by executed test runs, Kaggle/ZeroGPU logs, or verified production records; retired or inflated benchmarks are intentionally excluded.
-    </footer>
-  </div>
+      for (let i = 0; i < NODE_COUNT; i++) {
+        nodes.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          vx: (Math.random() - 0.5) * 0.32,
+          vy: (Math.random() - 0.5) * 0.32,
+          r: Math.random() * 1.8 + 1.1,
+          hub: i % 9 === 0
+        });
+      }
+
+      function tick() {
+        gx += (mx - gx) * 0.12;
+        gy += (my - gy) * 0.12;
+        glow.style.left = gx + 'px';
+        glow.style.top = gy + 'px';
+
+        ctx.clearRect(0, 0, W, H);
+        if (!reduced) {
+          for (let i = 0; i < nodes.length; i++) {
+            const a = nodes[i];
+            a.x += a.vx; a.y += a.vy;
+            if (a.x < 0 || a.x > W) a.vx *= -1;
+            if (a.y < 0 || a.y > H) a.vy *= -1;
+
+            const mdx = a.x - gx, mdy = a.y - gy;
+            const md = Math.hypot(mdx, mdy);
+
+            for (let j = i + 1; j < nodes.length; j++) {
+              const b = nodes[j];
+              const d = Math.hypot(a.x - b.x, a.y - b.y);
+              if (d < 155) {
+                const alpha = (1 - d / 155) * (md < 220 ? 0.28 : 0.11);
+                ctx.strokeStyle = a.hub || md < 220 ? `rgba(56, 189, 248, ${alpha})` : `rgba(148, 163, 184, ${alpha})`;
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(a.x, a.y);
+                ctx.lineTo(b.x, b.y);
+                ctx.stroke();
+              }
+            }
+            ctx.fillStyle = a.hub ? '#34d399' : '#38bdf8';
+            ctx.beginPath();
+            ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+      tick();
+
+      // 3. Scroll Reveal + KPI Count-up
+      function animateNum(el) {
+        const target = parseFloat(el.dataset.count);
+        const dec = parseInt(el.dataset.dec || '0', 10);
+        const suffix = el.dataset.suffix || '';
+        const comma = el.dataset.fmt === 'comma';
+        const dur = reduced ? 1 : 900;
+        const start = performance.now();
+        function step(now) {
+          const t = Math.min(1, (now - start) / dur);
+          const eased = 1 - Math.pow(1 - t, 3);
+          const val = target * eased;
+          let txt = dec ? val.toFixed(dec) : Math.round(val).toString();
+          if (comma) txt = Number(txt).toLocaleString('en-US');
+          el.textContent = txt + suffix;
+          if (t < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            entry.target.querySelectorAll('[data-count]').forEach(el => {
+              if (!el.dataset.done) { el.dataset.done = '1'; animateNum(el); }
+            });
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.05 });
+      document.querySelectorAll('.reveal').forEach(el => {
+        if (el.getBoundingClientRect().top < window.innerHeight * 0.98) {
+          el.classList.add('in');
+          el.querySelectorAll('[data-count]').forEach(n => {
+            if (!n.dataset.done) { n.dataset.done = '1'; animateNum(n); }
+          });
+        } else {
+          io.observe(el);
+        }
+      });
+
+      // 4. Methodology Stepper
+      const STEPS = [
+        {
+          badge: 'VERIFIED IN MEMORY + ADAPTERS',
+          title: 'Decouple Reasoning Weights from Memory',
+          desc: 'Forcing factual recall into transformer parameters wastes billions of FLOPs. I keep runtime models compact (0.6B–1.7B or 4-bit quantized) and offload encyclopedic passages, episodic user memory (brain.db), and 1,000+ LoRA adapters into inspectable SQLite indexes.',
+          proof: 'PROOF → Qwen3-1.7B jumped 8% → 34% (HotpotQA) & 30% → 58% (SciQ) via 296.74 MB SQLite FTS5; 1,000 DiT LoRAs stored in 160.0 KB SQLite (23.27 ms 240-layer swap).'
+        },
+        {
+          badge: 'BLIND SPLITS + REGRESSION LOGS',
+          title: 'Falsify Before Celebrating (Log Regressions)',
+          desc: 'Test splits for ARC, MMLU, and SciQ stay strictly blind outside indexing. Every iteration compares against zero-DB baselines and preserves failures alongside gains—catching bad prompt truncation, containment traps, and reranker drops early.',
+          proof: 'LOGGED → Caught 0.0% early SQuAD v2 span truncation (fixed to 40%/44%), documented v5 reranker IDF loss (21 → 15 hops), and noted M=64 FP8 wrapper overhead (0.48×).'
+        },
+        {
+          badge: 'STRUCTURAL GATE + SHA-256 AUDIT',
+          title: 'Fail Closed with Receipts & Tool Gates',
+          desc: 'Naive substring checks blindly accept numeric decoys whenever wrong numbers appear nearby. aii_verifier binds entities structurally to question tokens, blocks ungrounded tool arguments pre-execution, and chains SHA-256 audit receipts.',
+          proof: 'PROOF → Rejected 84.8% of multi-numeral decoys where substring containment suffered 100.0% false-acceptance; 43/43 service tests & 6/6 core suite tests passing.'
+        },
+        {
+          badge: 'COMMODITY SILICON TO ENTERPRISE',
+          title: 'Optimize for Real Hardware Ceilings',
+          desc: 'Systems only count when they run inside constrained environments: 4 GB cloud containers with zero API budget, laptop CPUs, Blackwell MIG Tensor Cores, and live enterprise payroll/billing queues.',
+          proof: 'PROOF → Qwen3-0.6B live on 4-core AMD EPYC at 41.6–43.8 tok/s ($0 API cost, ~2.5 GiB RAM free); CMA CGM Eureka Award for cutting workload 4.0 → 0.5 FTE (87.5%).'
+        }
+      ];
+      document.querySelectorAll('.method-step').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.method-step').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const d = STEPS[Number(btn.dataset.step)];
+          document.getElementById('md-badge').textContent = d.badge;
+          document.getElementById('md-title').textContent = d.title;
+          document.getElementById('md-desc').textContent = d.desc;
+          document.getElementById('md-proof').textContent = d.proof;
+        });
+      });
+
+      // 5. Interactive Benchmark Bars
+      const TABS = {
+        accuracy: [
+          { name: 'HotpotQA (multi-hop val, n=50)', base: 8, lift: 34, label: '8.0% no_db → <strong>34.0% EM (4.25×)</strong>' },
+          { name: 'SQuAD v2 (answerable / +gate)', base: 8, lift: 44, label: '8.0% ans → <strong>40.0% ans / 44.0% +gate</strong>' },
+          { name: 'SciQ (science test, blind split)', base: 30, lift: 58, label: '30.0% no_db → <strong>58.0% EM (68.2% F1)</strong>' },
+          { name: 'ARC-Challenge (test, blind split)', base: 66, lift: 72, label: '66.0% no_db → <strong>72.0% EM</strong>' },
+          { name: 'MMLU (57-subject test, blind split)', base: 34, lift: 42, label: '34.0% no_db → <strong>42.0% EM</strong>' }
+        ],
+        tokens: [
+          { name: 'ARC-Challenge (v5 TARG + Logit Gap)', base: 100, lift: 40.4, label: '343 → 138.6 tok (<strong>-59.6% saved</strong>)' },
+          { name: 'MMLU (v4 TARG + Abstention Guard)', base: 100, lift: 52.2, label: '418.3 → 218.5 tok (<strong>-47.8% saved, 0.0% loss</strong>)' },
+          { name: 'SciQ (v4 Selective Gated FTS5)', base: 100, lift: 75.1, label: '303.9 → 228.3 tok (<strong>-24.9% saved, 0.0% loss</strong>)' },
+          { name: 'SQuAD v2 (v4 Selective + Gate)', base: 100, lift: 85.3, label: '411.3 → 350.7 tok (<strong>-14.7% saved</strong>)' },
+          { name: 'HotpotQA (v4 Selective Route)', base: 100, lift: 87.5, label: '332.1 → 290.5 tok (<strong>-12.5% saved</strong>)' }
+        ],
+        safety: [
+          { name: 'benchmark.py Decoy Rejection (33 decoys)', base: 0, lift: 84.8, label: '0.0% containment → <strong>84.8% rejected</strong>' },
+          { name: 'Multi-Numeral Notes Precision (n=22)', base: 40.7, lift: 100, label: '40.7% containment → <strong>100.0% (20/20) certified</strong>' },
+          { name: 'Kaggle CPU E2E QA Precision (n=29)', base: 51.7, lift: 81.2, label: '51.7% raw → <strong>81.2% certified (55.2% cov)</strong>' },
+          { name: 'Unit & Integration Tests Passing (Actor + Repo)', base: 0, lift: 100, label: '<strong>43/43 Actor + 6/6 Core Tests OK</strong>' }
+        ]
+      };
+
+      const benchRows = document.getElementById('bench-rows');
+      function renderBench(key) {
+        benchRows.innerHTML = TABS[key].map(r => `
+          <div class="b-row">
+            <div class="b-top">
+              <span class="b-name">${r.name}</span>
+              <span class="b-nums">${r.label}</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-base" style="width: 0%" data-w="${r.base}%"></div>
+              <div class="bar-lift" style="width: 0%" data-w="${r.lift}%"></div>
+            </div>
+          </div>
+        `).join('');
+        requestAnimationFrame(() => {
+          benchRows.querySelectorAll('[data-w]').forEach(el => { el.style.width = el.dataset.w; });
+        });
+      }
+      renderBench('accuracy');
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderBench(btn.dataset.tab);
+        });
+      });
+
+      // 6. Live Offline CPU Replay Switcher
+      const REPLAYS = [
+        `$ python3 /opt/data/aii_bundle/aii_hermes_mcp.py offline-qa \\
+    --question "What do mitochondria generate in eukaryotic cells?"
+
+{
+  "model": "Qwen3-0.6B-Q4_K_M.gguf",
+  "offline_zero_quota": true,
+  "answer": "ATP",
+  "tok_per_sec": 43.82,
+  "elapsed_ms": 2827.27,
+  "grounding": { "source_layer": "645k_sqlite_fts5", "total_facts": 645143, "elapsed_ms": 126.86, "crag_relevance_score": 1.0 },
+  "verification": { "status": "AMBIGUOUS", "note": "Conserves strict binding against neighbor 'Mitochondria'" }
+}`,
+        `$ python3 /opt/data/aii_bundle/aii_hermes_mcp.py offline-qa \\
+    --two-hop --question "Which South Korean entertainment company launched the album 2014 S/S?"
+
+{
+  "model": "Qwen3-0.6B-Q4_K_M.gguf",
+  "offline_zero_quota": true,
+  "answer": "YG Entertainment.",
+  "tok_per_sec": 41.59,
+  "elapsed_ms": 2278.5,
+  "grounding": { "titles": ["2014 S/S", "YG Entertainment"], "two_hop": true, "elapsed_ms": 183.32, "crag_relevance_score": 0.75 },
+  "verification": { "status": "AMBIGUOUS", "better": "YG Entertainment Inc" }
+}`,
+        `$ python3 /opt/data/aii_bundle/aii_hermes_mcp.py offline-qa \\
+    --question "In what year was YG Entertainment established?"
+
+{
+  "model": "Qwen3-0.6B-Q4_K_M.gguf",
+  "offline_zero_quota": true,
+  "answer": "1996",
+  "tok_per_sec": 43.37,
+  "elapsed_ms": 2226.95,
+  "grounding": { "titles": ["YG Entertainment", "Big Mama (band)"], "elapsed_ms": 134.14, "crag_relevance_score": 0.7667 },
+  "verification": { "status": "CERTIFIED", "ok": true, "answer_type": "year", "support": 1.2667, "sha256": "6e69a3d326672ce5132dcbb59c523032..." }
+}`
+      ];
+      const termBody = document.getElementById('term-body');
+      termBody.textContent = REPLAYS[0];
+      document.querySelectorAll('.q-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.q-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          termBody.textContent = REPLAYS[Number(btn.dataset.q)];
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
