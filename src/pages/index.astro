@@ -394,7 +394,6 @@ const telemetry = [
       font-family: var(--font-display);
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
-      scroll-behavior: smooth;
     }
 
     body {
@@ -406,14 +405,7 @@ const telemetry = [
 
     ::selection { background: var(--accent); color: #07080c; }
 
-    .grain {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 90;
-      opacity: 0.04;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
+    .grain { display: none; }
 
     /* Preloader curtain */
     .curtain {
@@ -483,15 +475,16 @@ const telemetry = [
       aspect-ratio: 16 / 10;
       pointer-events: none;
       z-index: 60;
-      transform: translate(-50%, -50%) scale(0.84) rotate(-2deg);
+      transform: translate3d(-500px, -500px, 0) scale(0.9);
       opacity: 0;
       overflow: hidden;
-      transition: opacity 0.32s var(--ease), transform 0.45s var(--ease);
-      filter: drop-shadow(0 24px 60px rgba(0, 0, 0, 0.65));
+      transition: opacity 0.25s var(--ease);
+      top: 0;
+      left: 0;
+      will-change: transform, opacity;
     }
     .preview-floater.show {
       opacity: 0.92;
-      transform: translate(-50%, -50%) scale(1) rotate(0deg);
     }
     .preview-floater img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
@@ -499,7 +492,7 @@ const telemetry = [
       .cursor, .preview-floater { display: none !important; }
     }
 
-    /* Hairline fixed topbar */
+    /* Hairline fixed topbar (zero backdrop-filter GPU stall) */
     .topbar {
       position: fixed;
       top: 0;
@@ -510,11 +503,10 @@ const telemetry = [
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
       gap: 12px;
-      padding: 16px var(--pad);
-      border-bottom: 1px solid rgba(242, 237, 228, 0.12);
-      background: rgba(7, 8, 12, 0.68);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      padding: 15px var(--pad);
+      border-bottom: 1px solid rgba(242, 237, 228, 0.14);
+      background: rgba(7, 8, 12, 0.92);
+      transform: translateZ(0);
     }
     .brand-mark {
       display: inline-flex;
@@ -526,6 +518,7 @@ const telemetry = [
       color: var(--accent);
       display: inline-block;
       transform-origin: center;
+      will-change: transform, opacity;
       animation: aswin-beat 2.2s ease-in-out infinite;
     }
     .brand-dot {
@@ -533,43 +526,23 @@ const telemetry = [
       height: 6px;
       border-radius: 50%;
       background: var(--accent);
-      box-shadow: 0 0 10px rgba(255, 84, 48, 0.85);
+      will-change: transform, opacity;
       animation: aswin-dot 2.2s ease-in-out infinite;
       flex-shrink: 0;
     }
     @keyframes aswin-beat {
-      0%, 100% {
-        opacity: 0.92;
-        text-shadow: 0 0 6px rgba(255, 84, 48, 0.35);
-        transform: scale(1);
-      }
-      12% {
-        opacity: 1;
-        text-shadow: 0 0 16px rgba(255, 84, 48, 0.95), 0 0 28px rgba(255, 84, 48, 0.45);
-        transform: scale(1.045);
-      }
-      22% {
-        opacity: 0.94;
-        text-shadow: 0 0 8px rgba(255, 84, 48, 0.4);
-        transform: scale(1);
-      }
-      32% {
-        opacity: 1;
-        text-shadow: 0 0 14px rgba(255, 84, 48, 0.85), 0 0 24px rgba(255, 84, 48, 0.35);
-        transform: scale(1.03);
-      }
-      48% {
-        opacity: 0.92;
-        text-shadow: 0 0 6px rgba(255, 84, 48, 0.35);
-        transform: scale(1);
-      }
+      0%, 100% { opacity: 0.88; transform: scale(1); }
+      12% { opacity: 1; transform: scale(1.06); }
+      22% { opacity: 0.9; transform: scale(1); }
+      32% { opacity: 1; transform: scale(1.04); }
+      48% { opacity: 0.88; transform: scale(1); }
     }
     @keyframes aswin-dot {
-      0%, 100% { transform: scale(1); box-shadow: 0 0 6px rgba(255, 84, 48, 0.6); }
-      12% { transform: scale(1.45); box-shadow: 0 0 14px rgba(255, 84, 48, 1); }
-      22% { transform: scale(1.05); box-shadow: 0 0 7px rgba(255, 84, 48, 0.65); }
-      32% { transform: scale(1.3); box-shadow: 0 0 12px rgba(255, 84, 48, 0.95); }
-      48% { transform: scale(1); box-shadow: 0 0 6px rgba(255, 84, 48, 0.6); }
+      0%, 100% { opacity: 0.75; transform: scale(1); }
+      12% { opacity: 1; transform: scale(1.55); }
+      22% { opacity: 0.82; transform: scale(1.05); }
+      32% { opacity: 1; transform: scale(1.38); }
+      48% { opacity: 0.75; transform: scale(1); }
     }
     .topbar a {
       color: var(--ink);
@@ -580,7 +553,7 @@ const telemetry = [
       text-transform: uppercase;
       transition: opacity 0.2s;
     }
-    .topbar a:hover { opacity: 0.6; }
+    .topbar a:hover { opacity: 0.65; }
     .topbar-left { justify-self: start; }
     .topbar-mid {
       justify-self: center;
@@ -633,7 +606,6 @@ const telemetry = [
       object-position: center 32%;
       transform: scale(1.12);
       will-change: transform;
-      filter: contrast(1.06) brightness(0.84);
     }
     .hero-shade {
       position: absolute;
@@ -802,10 +774,11 @@ const telemetry = [
       white-space: nowrap;
     }
 
-    /* Pinned Cinema Plate */
+    /* GPU-composited Cinema Plate (zero layout reflow) */
     .plate-section {
       position: relative;
-      height: 100svh;
+      height: 78svh;
+      min-height: 440px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -815,18 +788,19 @@ const telemetry = [
     }
     .plate-frame {
       position: relative;
-      width: 76%;
-      height: 68%;
+      width: 100%;
+      height: 100%;
       overflow: hidden;
-      will-change: width, height;
+      transform: scale(0.92);
+      transform-origin: center;
+      will-change: transform;
     }
     .plate-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transform: scale(1.16);
+      transform: scale(1.04);
       will-change: transform;
-      filter: contrast(1.06) brightness(0.78);
     }
     .plate-caption {
       position: absolute;
@@ -1418,9 +1392,8 @@ const telemetry = [
     <span>ZERO TRACKERS · STORY + SYSTEMS + SOUND</span>
   </footer>
 
-  <script is:inline src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-  <script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
-  <script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
   <script is:inline>
     // Live Chennai IST clock
     const clockEl = document.getElementById("istClock");
@@ -1450,29 +1423,45 @@ const telemetry = [
       }
     });
 
-    // Precision cursor + floating index preview
+    // Scroll progress hairline (passive, GPU transform only)
+    const rail = document.getElementById("progressRail");
+    let scrollTick = false;
+    window.addEventListener("scroll", () => {
+      if (scrollTick) return;
+      scrollTick = true;
+      requestAnimationFrame(() => {
+        const m = document.documentElement.scrollHeight - window.innerHeight;
+        rail.style.transform = `scaleX(${m > 0 ? window.scrollY / m : 0})`;
+        scrollTick = false;
+      });
+    }, { passive: true });
+
+    // Demand-driven cursor + floating preview (0% CPU when mouse is idle)
     const cursor = document.getElementById("cursor");
     const floater = document.getElementById("previewFloater");
     const previewImg = document.getElementById("previewImg");
-    let mx = window.innerWidth / 2, my = window.innerHeight / 2;
-    let cx = mx, cy = my, fx = mx, fy = my;
-
     if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-      window.addEventListener("mousemove", (e) => {
+      let mx = 0, my = 0, cx = 0, cy = 0, fx = 0, fy = 0, rafId = 0;
+      const stepCursor = () => {
+        cx += (mx - cx) * 0.28;
+        cy += (my - cy) * 0.28;
+        fx += (mx - fx) * 0.14;
+        fy += (my - fy) * 0.14;
+        cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+        if (floater.classList.contains("show")) {
+          floater.style.transform = `translate3d(${fx}px, ${fy}px, 0) translate(-50%, -50%) scale(1)`;
+        }
+        if (Math.hypot(mx - cx, my - cy) > 0.35 || (floater.classList.contains("show") && Math.hypot(mx - fx, my - fy) > 0.5)) {
+          rafId = requestAnimationFrame(stepCursor);
+        } else {
+          rafId = 0;
+        }
+      };
+      window.addEventListener("pointermove", (e) => {
         mx = e.clientX; my = e.clientY;
         cursor.classList.add("visible");
-      });
-      const loopCursor = () => {
-        cx += (mx - cx) * 0.24;
-        cy += (my - cy) * 0.24;
-        fx += (mx - fx) * 0.1;
-        fy += (my - fy) * 0.1;
-        cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
-        floater.style.left = fx + "px";
-        floater.style.top = fy + "px";
-        requestAnimationFrame(loopCursor);
-      };
-      requestAnimationFrame(loopCursor);
+        if (!rafId) rafId = requestAnimationFrame(stepCursor);
+      }, { passive: true });
 
       document.querySelectorAll("[data-cursor]").forEach((el) => {
         el.addEventListener("mouseenter", () => {
@@ -1487,8 +1476,9 @@ const telemetry = [
 
       document.querySelectorAll(".index-row[data-preview]").forEach((row) => {
         row.addEventListener("mouseenter", () => {
-          previewImg.src = row.dataset.preview;
+          if (previewImg.getAttribute("src") !== row.dataset.preview) previewImg.src = row.dataset.preview;
           floater.classList.add("show");
+          if (!rafId) rafId = requestAnimationFrame(stepCursor);
         });
         row.addEventListener("mouseleave", () => {
           floater.classList.remove("show");
@@ -1496,99 +1486,69 @@ const telemetry = [
       });
     }
 
-    // Motion choreography (GSAP + Lenis, graceful fallback if reduced motion or offline)
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Fast non-blocking motion (native scroll, GPU transforms only, no Lenis, no pin reflow)
     const curtain = document.getElementById("curtain");
     const countEl = document.getElementById("curtainCount");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const hideCurtainNow = () => {
+      if (curtain) curtain.style.display = "none";
+    };
 
-    if (!reduce && window.gsap) {
-      gsap.registerPlugin(ScrollTrigger);
-
-      if (window.Lenis) {
-        const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
-        lenis.on("scroll", ScrollTrigger.update);
-        gsap.ticker.add((time) => lenis.raf(time * 1000));
-        gsap.ticker.lagSmoothing(0);
-      }
-
-      const prog = { v: 0 };
-      const tl = gsap.timeline();
-      tl.to(prog, {
-        v: 100,
-        duration: 0.5,
-        ease: "power2.out",
-        onUpdate: () => { countEl.textContent = String(Math.round(prog.v)).padStart(2, "0"); }
-      })
-      .to(curtain, {
-        yPercent: -100,
-        duration: 0.68,
-        ease: "expo.inOut",
-        onComplete: () => { curtain.style.display = "none"; }
-      })
-      .from(".hero .mask-inner", {
-        yPercent: 115,
-        duration: 0.9,
-        stagger: 0.08,
-        ease: "expo.out"
-      }, "-=0.36")
-      .from(".hero-foot", {
-        opacity: 0,
-        y: 20,
-        duration: 0.72,
-        ease: "power3.out"
-      }, "-=0.52");
-
-      gsap.to("#progressRail", {
-        scaleX: 1,
-        ease: "none",
-        scrollTrigger: { trigger: document.body, start: "top top", end: "bottom bottom", scrub: 0.1 }
-      });
-
-      gsap.to("#heroImg", {
-        yPercent: 18,
-        scale: 1.24,
-        ease: "none",
-        scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
-      });
-
-      gsap.utils.toArray(".js-reveal").forEach((el) => {
-        gsap.from(el, {
-          y: 32,
-          opacity: 0,
-          duration: 0.85,
-          ease: "power3.out",
-          scrollTrigger: { trigger: el, start: "top 88%", once: true }
-        });
-      });
-
-      gsap.timeline({
-        scrollTrigger: {
-          trigger: "#plateSection",
-          start: "top top",
-          end: "+=80%",
-          scrub: true,
-          pin: true
+    window.addEventListener("DOMContentLoaded", () => {
+      if (reduce) { hideCurtainNow(); return; }
+      // Ultra-fast 260ms curtain counter then slide away immediately
+      let v = 0;
+      const timer = setInterval(() => {
+        v = Math.min(100, v + 25);
+        countEl.textContent = String(v).padStart(2, "0");
+        if (v >= 100) {
+          clearInterval(timer);
+          curtain.style.transition = "transform 0.42s cubic-bezier(0.16, 1, 0.3, 1)";
+          curtain.style.transform = "translate3d(0, -100%, 0)";
+          setTimeout(hideCurtainNow, 450);
         }
-      })
-      .to("#plateFrame", { width: "100%", height: "100%", ease: "none" }, 0)
-      .to("#plateImg", { scale: 1.0, ease: "none" }, 0);
+      }, 45);
 
-      gsap.from(".index-row", {
-        y: 20,
-        opacity: 0,
-        stagger: 0.04,
-        duration: 0.6,
-        ease: "power3.out",
-        scrollTrigger: { trigger: "#systems .index-list", start: "top 84%", once: true }
-      });
-    } else {
-      curtain.style.display = "none";
-      const rail = document.getElementById("progressRail");
-      window.addEventListener("scroll", () => {
-        const m = document.documentElement.scrollHeight - window.innerHeight;
-        rail.style.transform = `scaleX(${m > 0 ? window.scrollY / m : 0})`;
-      }, { passive: true });
-    }
+      const startGsap = () => {
+        if (!window.gsap || !window.ScrollTrigger) return;
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.from(".hero .mask-inner", {
+          yPercent: 105,
+          duration: 0.72,
+          stagger: 0.06,
+          ease: "expo.out",
+          clearProps: "transform"
+        });
+
+        gsap.to("#heroImg", {
+          yPercent: 12,
+          ease: "none",
+          scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
+        });
+
+        // Pure GPU transform scale — zero width/height layout reflow
+        gsap.to("#plateFrame", {
+          scale: 1.0,
+          ease: "none",
+          scrollTrigger: { trigger: "#plateSection", start: "top bottom", end: "center center", scrub: true }
+        });
+
+        gsap.utils.toArray(".js-reveal").forEach((el) => {
+          gsap.from(el, {
+            y: 22,
+            opacity: 0,
+            duration: 0.55,
+            ease: "power2.out",
+            clearProps: "transform,opacity",
+            scrollTrigger: { trigger: el, start: "top 92%", once: true }
+          });
+        });
+      };
+
+      if (window.gsap && window.ScrollTrigger) startGsap();
+      else window.addEventListener("load", startGsap, { once: true });
+    });
   </script>
 </body>
 </html>
