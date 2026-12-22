@@ -1,1026 +1,1226 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import {
-  BENCHMARKS,
-  EDUCATION,
-  EXPERIENCE,
-  FEATURED_BOOK,
-  HERO_STATS,
-  PROFILE,
-  PROJECTS,
-  SKILL_GROUPS,
-} from '../data/portfolio';
-
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-const tickerItems = [
-  'BLACKWELL MIG CC 12.0 · 1.13× BF16 GEMM',
-  '240-LAYER SQLITE LORA SWAP · 23.27 MS',
-  'SUFFICIENCY GATE · 100.0% MULTI-NUMERAL PRECISION',
-  'CMA CGM EUREKA AWARD · 4.0 → 0.5 FTE (-87.5%)',
-  'COMMON CRAWL FTS5 · 97.2% R@1 AT 55,061 FACTS',
-  '4 PUBLIC CI-GREEN REPOS · ZERO RETIRED CLAIMS',
+const systemsIndex = [
+  {
+    num: '01',
+    name: 'SEC Filing Radar',
+    role: 'Apify + Hosted MCP · $0.005/co',
+    href: 'https://apify.com/opptunist/aii-sec-filing-intel',
+    preview: `${base}/assets/systems-gate.jpg`,
+    cursor: 'RUN',
+    meta: 'EDGAR + XBRL · NVDA NT 10-Q + $215.94B FY rev caught live',
+  },
+  {
+    num: '02',
+    name: 'Supply-Chain Gate',
+    role: 'Apify + Hosted MCP · $0.004/pkg',
+    href: 'https://apify.com/opptunist/aii-pkg-supplychain-audit',
+    preview: `${base}/assets/systems-gate.jpg`,
+    cursor: 'RUN',
+    meta: 'OSV.dev + npm/PyPI + OpenSSF · ALLOW / REVIEW / BLOCK',
+  },
+  {
+    num: '03',
+    name: 'Domain Trust X-Ray',
+    role: 'Apify + Hosted MCP · $0.006/dom',
+    href: 'https://apify.com/opptunist/aii-domain-trust-radar',
+    preview: `${base}/assets/hero-flashback.jpg`,
+    cursor: 'RUN',
+    meta: 'RDAP + DoH DNS (MX/SPF/DMARC) + crt.sh + /llms.txt',
+  },
+  {
+    num: '04',
+    name: 'aii-verifier',
+    role: 'Fail-Closed Gate · Apify + PyPI',
+    href: 'https://apify.com/opptunist/aii-verifier-apify-actor',
+    preview: `${base}/assets/systems-gate.jpg`,
+    cursor: 'OPEN',
+    meta: '43/43 tests · 84.8% decoy rejection · SHA-256 receipts',
+  },
+  {
+    num: '05',
+    name: 'Aii JARVIS Brain',
+    role: 'Live Agent OS · 26 MCP Tools',
+    href: 'https://emxea-aii-jarvis-brain.hf.space',
+    preview: `${base}/assets/hero-flashback.jpg`,
+    cursor: 'LIVE',
+    meta: 'SQLite FTS5 + CaMeL security + AST formal gate + A2A',
+  },
+  {
+    num: '06',
+    name: 'aii-w4-swap',
+    role: 'Triton Kernels · W4 → FP8',
+    href: 'https://github.com/opptunist/aii-w4-swap',
+    preview: `${base}/assets/systems-gate.jpg`,
+    cursor: 'CODE',
+    meta: '3.54–3.61× shrink · 1.13× BF16 MIG · 23.27 ms LoRA swap',
+  },
+  {
+    num: '07',
+    name: 'aii-tools-lab',
+    role: 'Sub-1B Router · 100% Holdout',
+    href: 'https://github.com/opptunist/aii-tools-lab',
+    preview: `${base}/assets/systems-gate.jpg`,
+    cursor: 'CODE',
+    meta: 'Qwen3.5-0.8B CPU · 32.5% → 40/40 dev & 24/24 holdout',
+  },
+  {
+    num: '08',
+    name: 'aii-context-kit',
+    role: 'OS-Locked Memory · SHA-256',
+    href: 'https://github.com/opptunist/aii-context-kit',
+    preview: `${base}/assets/hero-flashback.jpg`,
+    cursor: 'CODE',
+    meta: '0/10 race losses vs 3/10 raw append · 5/5 proof claims',
+  },
+  {
+    num: '09',
+    name: 'aii-local-search',
+    role: 'Zero-API Search · SSRF Guard',
+    href: 'https://github.com/opptunist/aii-local-search',
+    preview: `${base}/assets/systems-gate.jpg`,
+    cursor: 'CODE',
+    meta: 'FastAPI + SQLite TTL + Trafilatura + Wikidata SPARQL',
+  },
+  {
+    num: '10',
+    name: 'Paisa Radar',
+    role: 'Free Tool · Grants & Schemes',
+    href: 'https://emxea-paisa-radar.hf.space',
+    preview: `${base}/assets/hero-flashback.jpg`,
+    cursor: 'LIVE',
+    meta: 'Public scheme intelligence · zero paywall',
+  },
+  {
+    num: '11',
+    name: 'Constraint-Breaker',
+    role: '64p Field Manual · $9.99',
+    href: 'https://tunist.gumroad.com/l/constraint-breaker-playbook',
+    preview: `${base}/assets/music-studio.jpg`,
+    cursor: 'READ',
+    meta: 'PDF + EPUB + audit receipts + 7 retired claims exposed',
+  },
+];
+
+const telemetry = [
+  { name: 'aii-w4-swap DiT GEMM (4096×3840×10240)', env: 'Blackwell MIG CC 12.0', result: '1.675 ms vs 1.890 ms BF16 (1.13×) · 3.61× shrink', limit: 'M=64 decode: 0.48× BF16 (Python wrapper); T4: 0.57–0.77×' },
+  { name: '240-Layer SQLite LoRA Hot-Swap', env: 'Blackwell MIG / Kaggle T4', result: '23.27 ms (MIG) · 66.43 ms (T4) · 160 KB DB (1,000 LoRAs)', limit: 'Requires rank-r SVD factorization at pack time' },
+  { name: 'aii-tools-lab Two-Stage Router (v10)', env: 'Qwen3.5-0.8B-Q5_K_M CPU', result: '40/40 (100%) v3 · 24/24 (100%) holdout · 0.89s load', limit: 'v7 inline few-shots regressed 85% → 80% (removed)' },
+  { name: 'aii-verifier Sufficiency & Tool Gate', env: 'Python Stdlib · 22 items / 33 decoys', result: '84.8% decoy rejection · 76.2% precision (100% isolated)', limit: 'Retired earlier 27.6% inflated copy-policy eval' },
+  { name: '645k SQLite FTS5 Knowledge Pack', env: '296.74 MB .sqlite.gz · 4c AMD EPYC', result: 'HotpotQA 8→34% · SciQ 30→58% · ~43 tok/s ($0 API)', limit: 'Blind test splits strictly excluded from index' },
+  { name: 'CMA CGM / CEVA Payroll & Billing', env: 'Enterprise Production (2021–2026)', result: '4.0 → 0.5 FTE (-87.5%) · Eureka Idea of the Year', limit: 'ABBYY Vantage + Automation Anywhere + Python/VBA' },
 ];
 ---
 
-<BaseLayout title={`${PROFILE.name} — AI Systems & Kernel Engineer`} activePage="portfolio">
-  <div class="aurora" aria-hidden="true"></div>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aswin V (@opptunist) — Story, Systems &amp; Sound</title>
+  <meta name="description" content="Aswin Vincent Raj (@opptunist). Compact AI systems, live Hosted MCP APIs, W4→FP8 kernels, deterministic verification, enterprise automation, and sound. Chennai." />
+  <meta name="theme-color" content="#07080c" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style is:global>
+    @font-face {
+      font-family: "UnboundedLocal";
+      src: url("/opptunist/assets/Unbounded-wght.ttf") format("truetype");
+      font-weight: 200 900;
+      font-display: swap;
+    }
 
-  <main class="wrap">
+    :root {
+      --bg: #07080c;
+      --ink: #f2ede4;
+      --muted: rgba(242, 237, 228, 0.56);
+      --dim: rgba(242, 237, 228, 0.38);
+      --line: rgba(242, 237, 228, 0.14);
+      --line-strong: rgba(242, 237, 228, 0.42);
+      --accent: #ff5430;
+      --amber: #f5b651;
+      --cyan: #57c7ff;
+      --font-display: "UnboundedLocal", ui-sans-serif, system-ui, sans-serif;
+      --font-serif: "Instrument Serif", Georgia, Cambria, serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --pad: clamp(18px, 4vw, 48px);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-display);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    ::selection { background: var(--accent); color: #07080c; }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Preloader curtain */
+    .curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: #050609;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: var(--pad);
+      pointer-events: none;
+    }
+    .curtain-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .curtain-count {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: clamp(3rem, 9vw, 6.5rem);
+      line-height: 0.9;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Custom precision cursor + floating preview plate */
+    .cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 14px;
+      height: 14px;
+      margin: -7px 0 0 -7px;
+      border-radius: 50%;
+      border: 1px solid rgba(242, 237, 228, 0.7);
+      pointer-events: none;
+      z-index: 150;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #07080c;
+      background: transparent;
+      transition: width 0.3s var(--ease), height 0.3s var(--ease), margin 0.3s var(--ease), background 0.25s, border-color 0.25s, opacity 0.25s;
+      opacity: 0;
+    }
+    .cursor.active {
+      width: 78px;
+      height: 78px;
+      margin: -39px 0 0 -39px;
+      background: var(--accent);
+      border-color: var(--accent);
+      opacity: 1;
+    }
+    .cursor.visible { opacity: 1; }
+
+    .preview-floater {
+      position: fixed;
+      width: 280px;
+      aspect-ratio: 16 / 10;
+      pointer-events: none;
+      z-index: 60;
+      transform: translate(-50%, -50%) scale(0.84) rotate(-2deg);
+      opacity: 0;
+      overflow: hidden;
+      transition: opacity 0.32s var(--ease), transform 0.45s var(--ease);
+      filter: drop-shadow(0 24px 60px rgba(0, 0, 0, 0.65));
+    }
+    .preview-floater.show {
+      opacity: 0.92;
+      transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    }
+    .preview-floater img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    @media (hover: none), (pointer: coarse) {
+      .cursor, .preview-floater { display: none !important; }
+    }
+
+    /* Hairline fixed topbar */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      padding: 16px var(--pad);
+      border-bottom: 1px solid rgba(242, 237, 228, 0.12);
+      mix-blend-mode: difference;
+    }
+    .topbar a {
+      color: var(--ink);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: opacity 0.2s;
+    }
+    .topbar a:hover { opacity: 0.6; }
+    .topbar-left { justify-self: start; }
+    .topbar-mid {
+      justify-self: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .topbar-right {
+      justify-self: end;
+      display: flex;
+      gap: clamp(12px, 2vw, 22px);
+      align-items: center;
+    }
+    @media (max-width: 760px) {
+      .topbar { grid-template-columns: 1fr auto; }
+      .topbar-mid, .hide-sm { display: none; }
+    }
+
+    .progress-rail {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 100%;
+      transform-origin: left center;
+      transform: scaleX(0);
+      background: var(--accent);
+      z-index: 110;
+      pointer-events: none;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      isolation: isolate;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 110px var(--pad) clamp(28px, 5vw, 56px);
+      overflow: hidden;
+    }
+    .hero-bg { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 32%;
+      transform: scale(1.12);
+      will-change: transform;
+      filter: contrast(1.06) brightness(0.84);
+    }
+    .hero-shade {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(to top, var(--bg) 3%, rgba(7, 8, 12, 0.45) 48%, rgba(7, 8, 12, 0.25) 100%);
+    }
+    .mask-line { overflow: hidden; display: block; }
+    .mask-inner { display: block; will-change: transform; }
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(2.8rem, 11.4vw, 10.6rem);
+      line-height: 0.88;
+      letter-spacing: -0.045em;
+    }
+    .hero-title .serif-accent {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      padding-right: 0.08em;
+      color: var(--accent);
+    }
+    .hero-foot {
+      margin-top: clamp(24px, 4vw, 44px);
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1.4fr 1fr auto;
+      gap: 24px;
+      align-items: end;
+    }
+    .hero-lead {
+      margin: 0;
+      max-width: 48ch;
+      font-family: var(--font-serif);
+      font-size: clamp(1.2rem, 2vw, 1.55rem);
+      line-height: 1.3;
+      color: rgba(242, 237, 228, 0.9);
+    }
+    .hero-coords {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      line-height: 1.7;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .hero-scroll {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--line-strong);
+      padding-bottom: 4px;
+      white-space: nowrap;
+    }
+    @media (max-width: 820px) {
+      .hero-foot { grid-template-columns: 1fr; gap: 14px; }
+    }
+
+    /* Kinetic Marquee */
+    .marquee-wrap {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+      padding: 20px 0;
+    }
+    .marquee-track {
+      display: flex;
+      gap: 28px;
+      width: max-content;
+      animation: marquee 30s linear infinite;
+      font-family: var(--font-display);
+      font-size: clamp(1.1rem, 2.4vw, 2.1rem);
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+    .marquee-item { white-space: nowrap; display: inline-flex; align-items: center; gap: 28px; }
+    .marquee-item.hollow { color: transparent; -webkit-text-stroke: 1px rgba(242, 237, 228, 0.42); }
+    .marquee-dot { color: var(--accent); -webkit-text-stroke: 0; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* Editorial sections — zero boxes */
+    .editorial {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: clamp(72px, 11vw, 148px) var(--pad);
+    }
+    .ed-grid {
+      display: grid;
+      grid-template-columns: minmax(140px, 0.28fr) 1fr;
+      gap: clamp(24px, 5vw, 72px);
+      align-items: start;
+    }
+    @media (max-width: 780px) {
+      .ed-grid { grid-template-columns: 1fr; gap: 18px; }
+    }
+    .ed-index {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding-top: 10px;
+    }
+    .ed-statement {
+      margin: 0 0 clamp(44px, 7vw, 78px);
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2rem, 4.8vw, 4.1rem);
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+      max-width: 24ch;
+    }
+    .ed-statement em { font-style: italic; color: var(--accent); }
+
+    /* Ledger rows */
+    .ledger { border-top: 1px solid var(--line); }
+    .ledger-row {
+      display: grid;
+      grid-template-columns: minmax(120px, 0.34fr) 1fr auto;
+      gap: clamp(14px, 3vw, 40px);
+      align-items: baseline;
+      padding: clamp(22px, 3vw, 32px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+    @media (max-width: 720px) {
+      .ledger-row { grid-template-columns: 1fr; gap: 6px; }
+    }
+    .ledger-num {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: clamp(1.5rem, 3.2vw, 2.7rem);
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .ledger-num.accent { color: var(--accent); }
+    .ledger-num.amber { color: var(--amber); }
+    .ledger-body {
+      font-family: var(--font-serif);
+      font-size: clamp(1.1rem, 1.8vw, 1.38rem);
+      line-height: 1.4;
+      color: rgba(242, 237, 228, 0.84);
+    }
+    .ledger-meta {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* Pinned Cinema Plate */
+    .plate-section {
+      position: relative;
+      height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .plate-frame {
+      position: relative;
+      width: 76%;
+      height: 68%;
+      overflow: hidden;
+      will-change: width, height;
+    }
+    .plate-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.16);
+      will-change: transform;
+      filter: contrast(1.06) brightness(0.78);
+    }
+    .plate-caption {
+      position: absolute;
+      inset: auto var(--pad) clamp(24px, 5vw, 48px) var(--pad);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .plate-caption .kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .plate-caption p {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.8rem, 4.4vw, 3.8rem);
+      line-height: 1;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Systems / APIs Hairline Index */
+    .business {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: clamp(72px, 11vw, 148px) var(--pad);
+    }
+    .biz-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+    .biz-title {
+      margin: 0 0 clamp(38px, 6vw, 72px);
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(2.4rem, 7.6vw, 7.2rem);
+      line-height: 0.92;
+      letter-spacing: -0.045em;
+      text-transform: lowercase;
+    }
+    .biz-title em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--accent);
+    }
+
+    .index-list { border-top: 1px solid var(--line); }
+    .index-row {
+      display: grid;
+      grid-template-columns: 48px minmax(180px, 1fr) minmax(180px, 0.85fr) minmax(160px, 0.52fr) 32px;
+      gap: clamp(12px, 2vw, 28px);
+      align-items: center;
+      padding: clamp(18px, 2.5vw, 26px) 0;
+      border-bottom: 1px solid var(--line);
+      text-decoration: none;
+      color: var(--ink);
+      position: relative;
+      transition: color 0.3s var(--ease), border-color 0.3s, padding-left 0.38s var(--ease);
+    }
+    .index-row::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(255, 84, 48, 0.09), transparent 72%);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.45s var(--ease);
+      z-index: -1;
+    }
+    .index-row:hover::before { transform: scaleX(1); }
+    .index-row:hover { border-bottom-color: var(--accent); padding-left: 12px; }
+    .idx-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+    .idx-name {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 3vw, 2.45rem);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+    }
+    .idx-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.45;
+      color: rgba(242, 237, 228, 0.68);
+    }
+    .idx-role {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+    .idx-arrow {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      color: var(--muted);
+      justify-self: end;
+      transition: transform 0.35s var(--ease), color 0.3s;
+    }
+    .index-row:hover .idx-arrow { transform: translate(4px, -4px); color: var(--accent); }
+
+    @media (max-width: 980px) {
+      .index-row { grid-template-columns: 38px 1fr auto 24px; }
+      .idx-meta { display: none; }
+    }
+    @media (max-width: 640px) {
+      .index-row { grid-template-columns: 34px 1fr 24px; }
+      .idx-role { display: none; }
+    }
+
+    /* Telemetry hairline table */
+    .tel-table { border-top: 1px solid var(--line); }
+    .tel-row {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr 1.2fr 1fr;
+      gap: clamp(12px, 2vw, 28px);
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: baseline;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.5;
+    }
+    .tel-row.tel-head {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-top: 14px;
+      padding-bottom: 14px;
+    }
+    .tel-name { color: var(--ink); font-weight: 500; }
+    .tel-env { color: var(--muted); }
+    .tel-res { color: var(--cyan); }
+    .tel-lim { color: rgba(245, 182, 81, 0.82); }
+    @media (max-width: 860px) {
+      .tel-row.tel-head { display: none; }
+      .tel-row { grid-template-columns: 1fr; gap: 5px; }
+    }
+
+    .copy-line {
+      margin-top: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .text-action {
+      appearance: none;
+      border: 0;
+      border-bottom: 1px solid var(--line-strong);
+      background: none;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 0;
+      cursor: pointer;
+      transition: color 0.25s, border-color 0.25s;
+    }
+    .text-action:hover { color: var(--accent); border-color: var(--accent); }
+
+    /* Post-credits full-bleed bridge to Music */
+    .music-bridge {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      min-height: 76svh;
+      padding: clamp(48px, 7vw, 96px) var(--pad);
+      text-decoration: none;
+      color: var(--ink);
+      overflow: hidden;
+      border-top: 1px solid var(--line);
+    }
+    .music-bridge img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+      transform: scale(1.06);
+      transition: transform 1.2s var(--ease), filter 0.6s;
+      filter: brightness(0.72) contrast(1.08);
+    }
+    .music-bridge:hover img { transform: scale(1.11); filter: brightness(0.92) contrast(1.1); }
+    .music-bridge::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(to top, rgba(7, 8, 12, 0.92) 8%, rgba(7, 8, 12, 0.18) 65%);
+    }
+    .mb-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 14px;
+    }
+    .mb-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(2.8rem, 8.6vw, 7.6rem);
+      font-weight: 400;
+      line-height: 0.94;
+      letter-spacing: -0.02em;
+    }
+    .mb-sub {
+      margin: 18px 0 0;
+      max-width: 44ch;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      color: rgba(242, 237, 228, 0.78);
+      text-transform: uppercase;
+    }
+
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 24px var(--pad);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .curtain { display: none; }
+      .marquee-track { animation: none; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress-rail" id="progressRail" aria-hidden="true"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="preview-floater" id="previewFloater" aria-hidden="true">
+    <img id="previewImg" src={`${base}/assets/hero-flashback.jpg`} alt="" />
+  </div>
+
+  <div class="curtain" id="curtain" aria-hidden="true">
+    <span class="curtain-label">ASWIN V // FLASHBACK SEQUENCE</span>
+    <span class="curtain-count" id="curtainCount">00</span>
+  </div>
+
+  <header class="topbar">
+    <a class="topbar-left" href="#top">ASWIN V</a>
+    <div class="topbar-mid" id="istClock">CHENNAI · --:--:-- IST</div>
+    <nav class="topbar-right" aria-label="Primary navigation">
+      <a href="#ledger">Story</a>
+      <a href="#systems">APIs</a>
+      <a class="hide-sm" href="#telemetry">Proof</a>
+      <a href={`${base}/resume.html`} data-cursor="CV">Resume</a>
+      <a href={`${base}/music.html`} data-cursor="PLAY">Music ↗</a>
+    </nav>
+  </header>
+
+  <main id="top">
     <section class="hero">
-      <div class="hero-left">
-        <div class="eyebrow mono">
-          <span class="status-pill">CHENNAI · OPEN TO HIGH-IMPACT AI &amp; SYSTEMS ROLES</span>
-        </div>
-
-        <h1 class="hero-title">
-          Engineering AI systems that <span class="gradient-text">prove what they claim.</span>
-        </h1>
-
-        <p class="hero-sub">
-          <strong>{PROFILE.name}</strong> ({PROFILE.handle}) &mdash; {PROFILE.tagline}
-        </p>
-
-        <div class="hero-actions">
-          <a class="cta-primary" href="#book-heading">
-            The Constraint-Breaker Playbook ($9.99) &rarr;
-          </a>
-          <a class="cta-secondary" href={`${base}/resume.html`}>
-            View Print-Ready Resume
-          </a>
-          <a class="cta-secondary" href="#systems-heading">
-            Inspect CI Work
-          </a>
-          <a class="cta-secondary" href={`mailto:${PROFILE.emailPrimary}`}>
-            {PROFILE.emailPrimary}
-          </a>
-        </div>
-
-        <div class="award-banner">
-          <span class="award-badge mono">HONOR · NOV 2026</span>
-          <span>{PROFILE.awardBanner}</span>
-        </div>
+      <div class="hero-bg">
+        <img id="heroImg" src={`${base}/assets/hero-flashback.jpg`} alt="Rain-slicked rooftop silhouette looking over abstract light towers at night" />
       </div>
+      <div class="hero-shade"></div>
 
-      <aside class="telemetry-console" aria-label="Interactive Benchmark Console">
-        <div class="console-head">
-          <div class="win-dots" aria-hidden="true">
-            <span></span><span></span><span></span>
-          </div>
-          <span class="mono console-title">verified_telemetry.ts</span>
-          <div class="console-tabs" role="tablist">
-            <button class="ctab active" type="button" data-panel="kernel">W4→FP8</button>
-            <button class="ctab" type="button" data-panel="gate">Gate v2</button>
-            <button class="ctab" type="button" data-panel="rpa">CEVA FTE</button>
-          </div>
+      <div class="hero-eyebrow mask-line"><span class="mask-inner">FLASHBACK · 13.0827° N / 80.2707° E</span></div>
+      <h1 class="hero-title">
+        <span class="mask-line"><span class="mask-inner">ASWIN</span></span>
+        <span class="mask-line"><span class="mask-inner"><span class="serif-accent">Vincent</span> RAJ</span></span>
+      </h1>
+
+      <div class="hero-foot">
+        <p class="hero-lead">
+          Tiny weights, live Hosted MCP APIs, fail-closed verification gates, and enterprise automation —
+          built on weak hardware with zero excuses, measured against reality.
+        </p>
+        <div class="hero-coords">
+          @OPPTUNIST · @ASWIN_AII · @EMXEA_<br />
+          NO TRACKERS · STORY + ENGINEERING
         </div>
-
-        <div class="console-body">
-          <div class="cpanel active" data-panel="kernel">
-            <div class="cp-kicker mono">HF PRO ZEROGPU · BLACKWELL MIG CC 12.0</div>
-            <div class="cp-big">1.13× BF16 <span class="cp-sub">with 3.61× compression</span></div>
-            <div class="bars">
-              <div class="bar-row">
-                <span class="mono">BF16 Dense (3840→10240)</span>
-                <div class="track"><div class="fill muted-fill" style="width: 100%">1.890 ms</div></div>
-              </div>
-              <div class="bar-row">
-                <span class="mono">aii-w4-swap Triton FP8</span>
-                <div class="track"><div class="fill accent-fill" style="width: 88.6%">1.675 ms</div></div>
-              </div>
-              <div class="bar-row">
-                <span class="mono">240-Layer LoRA Swap</span>
-                <div class="track"><div class="fill green-fill" style="width: 28%">23.27 ms</div></div>
-              </div>
-            </div>
-            <p class="cp-note mono">Honest limit: M=64 decode runs 0.48× BF16 (Python wrapper overhead).</p>
-          </div>
-
-          <div class="cpanel" data-panel="gate">
-            <div class="cp-kicker mono">KAGGLE CPU + 22 REAL MULTI-NUMERAL NOTES</div>
-            <div class="cp-big">100.0% <span class="cp-sub">precision vs 40.7% containment</span></div>
-            <div class="bars">
-              <div class="bar-row">
-                <span class="mono">Substring Containment</span>
-                <div class="track"><div class="fill muted-fill" style="width: 40.7%">40.7%</div></div>
-              </div>
-              <div class="bar-row">
-                <span class="mono">Raw 0.8B Pipeline (29 items)</span>
-                <div class="track"><div class="fill muted-fill" style="width: 51.7%">51.7%</div></div>
-              </div>
-              <div class="bar-row">
-                <span class="mono">Sufficiency Gate v2 E2E</span>
-                <div class="track"><div class="fill green-fill" style="width: 81.2%">81.2%</div></div>
-              </div>
-            </div>
-            <p class="cp-note mono">Zero-dependency stdlib package · 25 unit tests passing.</p>
-          </div>
-
-          <div class="cpanel" data-panel="rpa">
-            <div class="cp-kicker mono">CMA CGM / CEVA LOGISTICS PRODUCTION</div>
-            <div class="cp-big">-87.5% <span class="cp-sub">4.0 FTE → 0.5 FTE workload</span></div>
-            <div class="bars">
-              <div class="bar-row">
-                <span class="mono">Manual Operations Baseline</span>
-                <div class="track"><div class="fill muted-fill" style="width: 100%">4.0 FTE</div></div>
-              </div>
-              <div class="bar-row">
-                <span class="mono">Automated IDP + RPA State</span>
-                <div class="track"><div class="fill green-fill" style="width: 12.5%">0.5 FTE</div></div>
-              </div>
-            </div>
-            <p class="cp-note mono">ABBYY Vantage · Automation Anywhere · Power Automate · Power BI</p>
-          </div>
-        </div>
-      </aside>
+        <a class="hero-scroll" href="#systems" data-cursor="OPEN">Skip to APIs &amp; work ↓</a>
+      </div>
     </section>
 
-    <div class="ticker" aria-label="Verified Engineering Highlights">
-      <div class="ticker-track mono">
-        {[...tickerItems, ...tickerItems].map((item) => (
-          <span>{item}</span>
-        ))}
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item">Hosted MCP APIs <span class="marquee-dot">·</span></span>
+        <span class="marquee-item hollow">Fail-Closed Gates <span class="marquee-dot">·</span></span>
+        <span class="marquee-item">W4→FP8 Kernels <span class="marquee-dot">·</span></span>
+        <span class="marquee-item hollow">Enterprise Proof <span class="marquee-dot">·</span></span>
+        <span class="marquee-item">EMXEA Sound <span class="marquee-dot">·</span></span>
+        <span class="marquee-item hollow">Chennai <span class="marquee-dot">·</span></span>
+        <span class="marquee-item">Hosted MCP APIs <span class="marquee-dot">·</span></span>
+        <span class="marquee-item hollow">Fail-Closed Gates <span class="marquee-dot">·</span></span>
+        <span class="marquee-item">W4→FP8 Kernels <span class="marquee-dot">·</span></span>
+        <span class="marquee-item hollow">Enterprise Proof <span class="marquee-dot">·</span></span>
+        <span class="marquee-item">EMXEA Sound <span class="marquee-dot">·</span></span>
+        <span class="marquee-item hollow">Chennai <span class="marquee-dot">·</span></span>
       </div>
     </div>
 
-    <section class="stats-grid" aria-label="Key Engineering Telemetry">
-      {HERO_STATS.map((s) => (
-        <div class="stat-card" data-reveal>
-          <div class="stat-val mono">{s.value}</div>
-          <div class="stat-lbl">{s.label}</div>
-        </div>
-      ))}
-    </section>
-
-    <section class="book-showcase" aria-labelledby="book-heading" data-reveal>
-      <div class="book-card">
-        <div class="book-copy">
-          <span class="sec-kicker mono">{FEATURED_BOOK.kicker}</span>
-          <h2 id="book-heading">{FEATURED_BOOK.title}</h2>
-          <p class="book-sub">{FEATURED_BOOK.subtitle}</p>
-          <ul class="book-list">
-            {FEATURED_BOOK.highlights.map((item) => (
-              <li>{item}</li>
-            ))}
-          </ul>
-          <div class="book-actions">
-            <a class="cta-primary" href={FEATURED_BOOK.gumroadUrl} target="_blank" rel="noopener">
-              Get {FEATURED_BOOK.priceTag} on Gumroad &nearr;
-            </a>
-            <a class="cta-secondary" href={FEATURED_BOOK.linkedinPostUrl} target="_blank" rel="noopener">
-              Read Launch Breakdown &nearr;
-            </a>
-          </div>
-          <p class="book-meta mono">{FEATURED_BOOK.formatsNote}</p>
-        </div>
-
-        <aside class="book-specimen" aria-label="Book Cover Preview">
-          <div class="spec-top mono">
-            <span>FIELD MANUAL · 14 CHAPTERS</span>
-            <span>64 PAGES</span>
-          </div>
-          <div class="spec-title">
-            The <span>Constraint-Breaker</span> Playbook
-          </div>
-          <p class="spec-desc">Verified AI Systems, W4&rarr;FP8 GPU Kernels &amp; Zero-Alloc Rust DSP</p>
-          <div class="spec-kpis">
-            <div class="spec-kpi">
-              <strong class="mono">100.0%</strong>
-              <span>0.8B CPU Tools (24/24)</span>
-            </div>
-            <div class="spec-kpi">
-              <strong class="mono">3.62&times; W4</strong>
-              <span>Wan 28B &rarr; 15.1 GB FP8</span>
-            </div>
-            <div class="spec-kpi">
-              <strong class="mono">4.0 &rarr; 0.5</strong>
-              <span>Enterprise FTE (-87.5%)</span>
-            </div>
-          </div>
-          <div class="spec-foot mono">
-            <span>Aswin V (@opptunist)</span>
-            <span>PDF + EPUB + HTML</span>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <section aria-labelledby="systems-heading">
-      <div class="section-head">
+    <section class="editorial" id="ledger">
+      <div class="ed-grid">
+        <div class="ed-index">01 // THE LEDGER</div>
         <div>
-          <span class="sec-kicker mono">01 // ARCHITECTURE &amp; CODE</span>
-          <h2 id="systems-heading">Flagship Systems &amp; Public CI Repositories</h2>
-        </div>
-        <div class="filter-bar" role="tablist" aria-label="Filter projects by domain">
-          <button class="filter-btn active" type="button" data-filter="all">All ({PROJECTS.length})</button>
-          <button class="filter-btn" type="button" data-filter="ml">ML &amp; Kernels</button>
-          <button class="filter-btn" type="button" data-filter="verification">Verification &amp; Search</button>
-          <button class="filter-btn" type="button" data-filter="systems">Systems &amp; SaaS</button>
+          <h2 class="ed-statement js-reveal">
+            Built on a laptop that shouldn't have been enough. <em>Measured</em> against reality anyway.
+          </h2>
+
+          <div class="ledger">
+            <div class="ledger-row js-reveal">
+              <div class="ledger-num">7.4 GB</div>
+              <div class="ledger-body">Local RAM on a Ryzen 5 4500U with no CUDA GPU — forcing compression, SQLite offloading, and discipline over cloud burn.</div>
+              <div class="ledger-meta">Constraint</div>
+            </div>
+            <div class="ledger-row js-reveal">
+              <div class="ledger-num accent">87.5%</div>
+              <div class="ledger-body">Enterprise payroll &amp; USA billing load cut (4.0 → 0.5 FTE) at CMA CGM / CEVA Logistics. Eureka Idea of the Year, Nov 2026.</div>
+              <div class="ledger-meta">Enterprise</div>
+            </div>
+            <div class="ledger-row js-reveal">
+              <div class="ledger-num">100%</div>
+              <div class="ledger-body">Sub-1B CPU tool calling (40/40 dev &amp; 24/24 unseen holdout on Qwen3.5-0.8B) via decoupled two-stage routing &amp; span grounding.</div>
+              <div class="ledger-meta">Verified</div>
+            </div>
+            <div class="ledger-row js-reveal">
+              <div class="ledger-num amber">3.61×</div>
+              <div class="ledger-body">Hadamard-W4 DiT compression with 1.13× BF16 Triton FP8 kernel on Blackwell MIG and 23.27 ms 240-layer SQLite LoRA hot-swap.</div>
+              <div class="ledger-meta">Kernels</div>
+            </div>
+            <div class="ledger-row js-reveal">
+              <div class="ledger-num">&lt; 1 ms</div>
+              <div class="ledger-body">Deterministic slot-aware verification gate. Zero LLM calls, zero drift, SHA-256 receipts — refuses rather than guesses.</div>
+              <div class="ledger-meta">Architecture</div>
+            </div>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="bento-grid" id="projectsGrid">
-        {PROJECTS.map((project, idx) => (
-          <ProjectCard project={project} index={idx} featured={idx === 0} />
+    <section class="plate-section" id="plateSection">
+      <div class="plate-frame" id="plateFrame">
+        <img id="plateImg" src={`${base}/assets/systems-gate.jpg`} alt="Obsidian monolith frames pierced by a clean vermilion and cyan beam through a hexagonal gate" />
+        <div class="plate-caption">
+          <span class="kicker">02 // THE PRINCIPLE</span>
+          <p>The model proposes. The gate disposes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="business" id="systems">
+      <div class="biz-kicker">03 // LIVE APIS, ACTORS &amp; SYSTEMS</div>
+      <h2 class="biz-title js-reveal">tools built to <em>ship.</em></h2>
+
+      <nav class="index-list" aria-label="Live APIs and engineering systems">
+        {systemsIndex.map((item) => (
+          <a
+            class="index-row"
+            href={item.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-preview={item.preview}
+            data-cursor={item.cursor}
+          >
+            <span class="idx-num">{item.num}</span>
+            <span class="idx-name">{item.name}</span>
+            <span class="idx-meta">{item.meta}</span>
+            <span class="idx-role">{item.role}</span>
+            <span class="idx-arrow">↗</span>
+          </a>
         ))}
-      </div>
+      </nav>
     </section>
 
-    <section aria-labelledby="bench-heading" data-reveal>
-      <div class="section-head compact">
+    <section class="editorial" id="telemetry">
+      <div class="ed-grid">
+        <div class="ed-index">04 // TELEMETRY</div>
         <div>
-          <span class="sec-kicker mono">02 // FALSIFIABLE EVIDENCE</span>
-          <h2 id="bench-heading">Verified Benchmark Matrix</h2>
-        </div>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>System / Experiment</th>
-              <th>Environment</th>
-              <th>Measured Result</th>
-            </tr>
-          </thead>
-          <tbody>
-            {BENCHMARKS.map((row) => (
-              <tr>
-                <td><strong>{row.system}</strong></td>
-                <td>{row.environment}</td>
-                <td><code class="mono">{row.result}</code></td>
-              </tr>
+          <h2 class="ed-statement js-reveal">
+            Every win sits next to its <em>limit.</em>
+          </h2>
+          <div class="tel-table">
+            <div class="tel-row tel-head">
+              <span>System</span>
+              <span>Environment</span>
+              <span>Verified Result</span>
+              <span>Honest Limit / Note</span>
+            </div>
+            {telemetry.map((r) => (
+              <div class="tel-row js-reveal">
+                <span class="tel-name">{r.name}</span>
+                <span class="tel-env">{r.env}</span>
+                <span class="tel-res">{r.result}</span>
+                <span class="tel-lim">{r.limit}</span>
+              </div>
             ))}
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section aria-labelledby="skills-heading">
-      <div class="section-head compact">
-        <div>
-          <span class="sec-kicker mono">03 // FULL ENGINEERING STACK</span>
-          <h2 id="skills-heading">Technical Stack Across Production &amp; Research</h2>
-        </div>
-      </div>
-      <div class="skills-bento">
-        {SKILL_GROUPS.map((grp, i) => (
-          <article class="skill-card" data-reveal>
-            <div class="skill-num mono">0{i + 1}</div>
-            <h3>{grp.name}</h3>
-            <p>{grp.items}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-
-    <section aria-labelledby="exp-heading">
-      <div class="section-head compact">
-        <div>
-          <span class="sec-kicker mono">04 // PRODUCTION TRACK RECORD</span>
-          <h2 id="exp-heading">Enterprise Automation &amp; Credentials</h2>
-        </div>
-      </div>
-      <div class="exp-grid">
-        <article class="plain-card" data-reveal>
-          <div class="plain-head">
-            <h3>{EXPERIENCE.title}</h3>
-            <span class="period mono">{EXPERIENCE.period}</span>
           </div>
-          <ul>
-            {EXPERIENCE.bullets.map((item) => (
-              <li>{item}</li>
-            ))}
-          </ul>
-        </article>
-
-        <article class="plain-card" data-reveal>
-          <div class="plain-head">
-            <h3>Education, Certifications &amp; Honors</h3>
-          </div>
-          <ul>
-            {EDUCATION.map((item) => (
-              <li>{item}</li>
-            ))}
-          </ul>
-        </article>
+        </div>
       </div>
     </section>
 
-    <footer data-reveal>
-      <div>
-        Built with <a href="https://astro.build" target="_blank" rel="noopener">Astro</a> &middot; <a href={`${base}/resume.html`}>Resume PDF</a> &middot; <a href={PROFILE.githubUrl} target="_blank" rel="noopener">github.com/opptunist</a>
+    <section class="business" id="business">
+      <div class="biz-kicker">05 // FINAL TRANSMISSION</div>
+      <h2 class="biz-title js-reveal">shall we do <em>business?</em></h2>
+
+      <nav class="index-list" aria-label="Contact and profiles">
+        <a class="index-row" href={`${base}/resume.html`} data-preview={`${base}/assets/hero-flashback.jpg`} data-cursor="READ">
+          <span class="idx-num">01</span>
+          <span class="idx-name">Resume (HTML)</span>
+          <span class="idx-meta">Full stack, enterprise record &amp; credentials</span>
+          <span class="idx-role">Print-Ready CV</span>
+          <span class="idx-arrow">→</span>
+        </a>
+        <a class="index-row" href={`${base}/Aswin_V_Resume_Dec2026.pdf`} target="_blank" rel="noopener noreferrer" data-preview={`${base}/assets/systems-gate.jpg`} data-cursor="PDF">
+          <span class="idx-num">02</span>
+          <span class="idx-name">Resume (PDF)</span>
+          <span class="idx-meta">2-page downloadable PDF · Dec 2026</span>
+          <span class="idx-role">Download</span>
+          <span class="idx-arrow">↗</span>
+        </a>
+        <a class="index-row" href="https://apify.com/opptunist" target="_blank" rel="noopener noreferrer" data-preview={`${base}/assets/systems-gate.jpg`} data-cursor="STORE">
+          <span class="idx-num">03</span>
+          <span class="idx-name">Apify Store</span>
+          <span class="idx-meta">5 public Actors · Pay-Per-Event + MCP</span>
+          <span class="idx-role">@opptunist</span>
+          <span class="idx-arrow">↗</span>
+        </a>
+        <a class="index-row" href="https://github.com/opptunist" target="_blank" rel="noopener noreferrer" data-preview={`${base}/assets/systems-gate.jpg`} data-cursor="CODE">
+          <span class="idx-num">04</span>
+          <span class="idx-name">GitHub</span>
+          <span class="idx-meta">CI-green open source · MIT / Apache-2.0</span>
+          <span class="idx-role">@opptunist</span>
+          <span class="idx-arrow">↗</span>
+        </a>
+        <a class="index-row" href="https://www.linkedin.com/in/aswin-vincent-raj-a47630452/" target="_blank" rel="noopener noreferrer" data-preview={`${base}/assets/hero-flashback.jpg`} data-cursor="CHAT">
+          <span class="idx-num">05</span>
+          <span class="idx-name">LinkedIn</span>
+          <span class="idx-meta">Roles, audits &amp; enterprise builds</span>
+          <span class="idx-role">Connect</span>
+          <span class="idx-arrow">↗</span>
+        </a>
+        <a class="index-row" href="https://huggingface.co/emxea" target="_blank" rel="noopener noreferrer" data-preview={`${base}/assets/systems-gate.jpg`} data-cursor="HF">
+          <span class="idx-num">06</span>
+          <span class="idx-name">Hugging Face</span>
+          <span class="idx-meta">Spaces &amp; 645k FTS5 dataset pack</span>
+          <span class="idx-role">@emxea</span>
+          <span class="idx-arrow">↗</span>
+        </a>
+        <a class="index-row" href="https://x.com/Aswin_Aii" target="_blank" rel="noopener noreferrer" data-preview={`${base}/assets/hero-flashback.jpg`} data-cursor="READ">
+          <span class="idx-num">07</span>
+          <span class="idx-name">X</span>
+          <span class="idx-meta">Build logs &amp; honest benchmarks</span>
+          <span class="idx-role">@Aswin_Aii</span>
+          <span class="idx-arrow">↗</span>
+        </a>
+        <a class="index-row" href="https://www.instagram.com/emxea_/" target="_blank" rel="noopener noreferrer" data-preview={`${base}/assets/music-studio.jpg`} data-cursor="VIEW">
+          <span class="idx-num">08</span>
+          <span class="idx-name">Instagram</span>
+          <span class="idx-meta">Systems &amp; sound</span>
+          <span class="idx-role">@emxea_</span>
+          <span class="idx-arrow">↗</span>
+        </a>
+        <a class="index-row" href="mailto:theopp.tunist@gmail.com" data-preview={`${base}/assets/hero-flashback.jpg`} data-cursor="MAIL">
+          <span class="idx-num">09</span>
+          <span class="idx-name">theopp.tunist@gmail.com</span>
+          <span class="idx-meta">Async first · no fluff</span>
+          <span class="idx-role">Direct Email</span>
+          <span class="idx-arrow">↗</span>
+        </a>
+      </nav>
+
+      <div class="copy-line">
+        <button class="text-action" type="button" id="copyBtn" data-cursor="COPY">Copy this URL</button>
+        <span class="ledger-meta">2026 · CHENNAI, INDIA · B.C.A. UNIV. OF MADRAS</span>
       </div>
-      <div class="footer-note mono">Zero unverified claims &middot; All metrics trace to executed runs or CI logs.</div>
-    </footer>
+    </section>
+
+    <a class="music-bridge" href={`${base}/music.html`} data-cursor="LISTEN">
+      <img src={`${base}/assets/music-studio.jpg`} alt="Late-night music studio with amber and violet soundwaves drifting into rain" />
+      <span class="mb-kicker">POST-CREDITS // SIDE B</span>
+      <h3 class="mb-title">The Music I Made →</h3>
+      <p class="mb-sub">My soul speaking without saying who or when.</p>
+    </a>
   </main>
 
+  <footer class="footer">
+    <span>ASWIN V // @OPPTUNIST // EMXEA</span>
+    <span>ZERO TRACKERS · STORY + SYSTEMS + SOUND</span>
+  </footer>
+
+  <script is:inline src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
   <script is:inline>
-    // Interactive filter pills
-    const buttons = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('#projectsGrid .bento-card');
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const filter = btn.getAttribute('data-filter');
-        buttons.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        cards.forEach((card) => {
-          const cat = card.getAttribute('data-category');
-          card.style.display = filter === 'all' || cat === filter ? '' : 'none';
+    // Live Chennai IST clock
+    const clockEl = document.getElementById("istClock");
+    const updateClock = () => {
+      try {
+        const t = new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Asia/Kolkata",
+          hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+        }).format(new Date());
+        clockEl.textContent = `CHENNAI · ${t} IST`;
+      } catch {
+        clockEl.textContent = "CHENNAI · IST";
+      }
+    };
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // Copy URL
+    const copyBtn = document.getElementById("copyBtn");
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        copyBtn.textContent = "Copied URL";
+        setTimeout(() => (copyBtn.textContent = "Copy this URL"), 1800);
+      } catch {
+        copyBtn.textContent = "Copy from address bar";
+      }
+    });
+
+    // Precision cursor + floating index preview
+    const cursor = document.getElementById("cursor");
+    const floater = document.getElementById("previewFloater");
+    const previewImg = document.getElementById("previewImg");
+    let mx = window.innerWidth / 2, my = window.innerHeight / 2;
+    let cx = mx, cy = my, fx = mx, fy = my;
+
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      window.addEventListener("mousemove", (e) => {
+        mx = e.clientX; my = e.clientY;
+        cursor.classList.add("visible");
+      });
+      const loopCursor = () => {
+        cx += (mx - cx) * 0.24;
+        cy += (my - cy) * 0.24;
+        fx += (mx - fx) * 0.1;
+        fy += (my - fy) * 0.1;
+        cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+        floater.style.left = fx + "px";
+        floater.style.top = fy + "px";
+        requestAnimationFrame(loopCursor);
+      };
+      requestAnimationFrame(loopCursor);
+
+      document.querySelectorAll("[data-cursor]").forEach((el) => {
+        el.addEventListener("mouseenter", () => {
+          cursor.textContent = el.dataset.cursor || "";
+          cursor.classList.add("active");
+        });
+        el.addEventListener("mouseleave", () => {
+          cursor.textContent = "";
+          cursor.classList.remove("active");
         });
       });
-    });
 
-    // Interactive telemetry console tabs
-    const tabs = document.querySelectorAll('.ctab');
-    const panels = document.querySelectorAll('.cpanel');
-    tabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        const key = tab.getAttribute('data-panel');
-        tabs.forEach((t) => t.classList.remove('active'));
-        panels.forEach((p) => p.classList.toggle('active', p.getAttribute('data-panel') === key));
-        tab.classList.add('active');
-      });
-    });
-
-    // Subtle pointer spotlight on Bento cards
-    cards.forEach((card) => {
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
-      });
-    });
-
-    // Scroll reveal
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('revealed');
-            observer.unobserve(entry.target);
-          }
+      document.querySelectorAll(".index-row[data-preview]").forEach((row) => {
+        row.addEventListener("mouseenter", () => {
+          previewImg.src = row.dataset.preview;
+          floater.classList.add("show");
         });
-      },
-      { threshold: 0.08 }
-    );
-    document.querySelectorAll('[data-reveal]').forEach((el) => observer.observe(el));
+        row.addEventListener("mouseleave", () => {
+          floater.classList.remove("show");
+        });
+      });
+    }
+
+    // Motion choreography (GSAP + Lenis, graceful fallback if reduced motion or offline)
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const curtain = document.getElementById("curtain");
+    const countEl = document.getElementById("curtainCount");
+
+    if (!reduce && window.gsap) {
+      gsap.registerPlugin(ScrollTrigger);
+
+      if (window.Lenis) {
+        const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+        lenis.on("scroll", ScrollTrigger.update);
+        gsap.ticker.add((time) => lenis.raf(time * 1000));
+        gsap.ticker.lagSmoothing(0);
+      }
+
+      const prog = { v: 0 };
+      const tl = gsap.timeline();
+      tl.to(prog, {
+        v: 100,
+        duration: 0.5,
+        ease: "power2.out",
+        onUpdate: () => { countEl.textContent = String(Math.round(prog.v)).padStart(2, "0"); }
+      })
+      .to(curtain, {
+        yPercent: -100,
+        duration: 0.68,
+        ease: "expo.inOut",
+        onComplete: () => { curtain.style.display = "none"; }
+      })
+      .from(".hero .mask-inner", {
+        yPercent: 115,
+        duration: 0.9,
+        stagger: 0.08,
+        ease: "expo.out"
+      }, "-=0.36")
+      .from(".hero-foot", {
+        opacity: 0,
+        y: 20,
+        duration: 0.72,
+        ease: "power3.out"
+      }, "-=0.52");
+
+      gsap.to("#progressRail", {
+        scaleX: 1,
+        ease: "none",
+        scrollTrigger: { trigger: document.body, start: "top top", end: "bottom bottom", scrub: 0.1 }
+      });
+
+      gsap.to("#heroImg", {
+        yPercent: 18,
+        scale: 1.24,
+        ease: "none",
+        scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
+      });
+
+      gsap.utils.toArray(".js-reveal").forEach((el) => {
+        gsap.from(el, {
+          y: 32,
+          opacity: 0,
+          duration: 0.85,
+          ease: "power3.out",
+          scrollTrigger: { trigger: el, start: "top 88%", once: true }
+        });
+      });
+
+      gsap.timeline({
+        scrollTrigger: {
+          trigger: "#plateSection",
+          start: "top top",
+          end: "+=80%",
+          scrub: true,
+          pin: true
+        }
+      })
+      .to("#plateFrame", { width: "100%", height: "100%", ease: "none" }, 0)
+      .to("#plateImg", { scale: 1.0, ease: "none" }, 0);
+
+      gsap.from(".index-row", {
+        y: 20,
+        opacity: 0,
+        stagger: 0.04,
+        duration: 0.6,
+        ease: "power3.out",
+        scrollTrigger: { trigger: "#systems .index-list", start: "top 84%", once: true }
+      });
+    } else {
+      curtain.style.display = "none";
+      const rail = document.getElementById("progressRail");
+      window.addEventListener("scroll", () => {
+        const m = document.documentElement.scrollHeight - window.innerHeight;
+        rail.style.transform = `scaleX(${m > 0 ? window.scrollY / m : 0})`;
+      }, { passive: true });
+    }
   </script>
-</BaseLayout>
-
-<style>
-  .aurora {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: -1;
-    background:
-      radial-gradient(65% 45% at 15% 0%, rgba(56, 189, 248, 0.16), transparent 60%),
-      radial-gradient(50% 40% at 88% 14%, rgba(129, 140, 248, 0.12), transparent 60%),
-      radial-gradient(45% 40% at 50% 95%, rgba(52, 211, 153, 0.08), transparent 60%);
-  }
-
-  .wrap {
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 42px 24px 80px;
-  }
-
-  .hero {
-    display: grid;
-    grid-template-columns: 1.18fr 0.82fr;
-    gap: 28px;
-    align-items: center;
-    padding-bottom: 36px;
-  }
-
-  .eyebrow {
-    margin-bottom: 14px;
-  }
-
-  .status-pill {
-    display: inline-block;
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    color: var(--accent);
-    padding: 5px 11px;
-    border-radius: 999px;
-    border: 1px solid var(--border-strong);
-    background: var(--accent-soft);
-  }
-
-  .hero-title {
-    font-size: clamp(38px, 5.2vw, 64px);
-    font-weight: 800;
-    letter-spacing: -0.04em;
-    line-height: 1.03;
-    margin-bottom: 16px;
-  }
-
-  .gradient-text {
-    background: linear-gradient(125deg, var(--accent) 0%, var(--accent-2) 55%, var(--green) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  .hero-sub {
-    font-size: 16.5px;
-    color: var(--muted);
-    max-width: 600px;
-    margin-bottom: 22px;
-  }
-
-  .hero-sub strong {
-    color: var(--text);
-  }
-
-  .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 20px;
-  }
-
-  .cta-primary {
-    padding: 11px 18px;
-    border-radius: 999px;
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    color: #ffffff;
-    font-weight: 600;
-    font-size: 13.5px;
-    text-decoration: none;
-    box-shadow: 0 10px 26px rgba(56, 189, 248, 0.25);
-    transition: transform 0.18s ease, opacity 0.18s ease;
-  }
-
-  .cta-primary:hover {
-    transform: translateY(-2px);
-    opacity: 0.94;
-  }
-
-  .cta-secondary {
-    padding: 10px 16px;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text);
-    font-weight: 600;
-    font-size: 13px;
-    text-decoration: none;
-    transition: border-color 0.18s ease, color 0.18s ease;
-  }
-
-  .cta-secondary:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-
-  .award-banner {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    padding: 11px 15px;
-    border-radius: 10px;
-    background: var(--amber-soft);
-    border: 1px solid color-mix(in srgb, var(--amber) 35%, transparent);
-    font-size: 13px;
-    color: var(--muted);
-  }
-
-  .award-badge {
-    font-size: 10.5px;
-    font-weight: 700;
-    color: var(--amber);
-    letter-spacing: 0.08em;
-  }
-
-  /* Interactive Telemetry Console */
-  .telemetry-console {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    overflow: hidden;
-    box-shadow: var(--shadow);
-  }
-
-  .console-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    flex-wrap: wrap;
-    padding: 11px 15px;
-    background: var(--surface-alt);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .win-dots {
-    display: inline-flex;
-    gap: 6px;
-  }
-
-  .win-dots span {
-    width: 9px;
-    height: 9px;
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--muted) 40%, transparent);
-  }
-
-  .console-title {
-    font-size: 11.5px;
-    color: var(--muted);
-  }
-
-  .console-tabs {
-    display: inline-flex;
-    gap: 4px;
-  }
-
-  .ctab {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10.5px;
-    padding: 4px 8px;
-    border-radius: 6px;
-    border: 1px solid transparent;
-    background: transparent;
-    color: var(--muted);
-    cursor: pointer;
-  }
-
-  .ctab.active {
-    background: var(--accent-soft);
-    border-color: var(--border-strong);
-    color: var(--accent);
-    font-weight: 600;
-  }
-
-  .console-body {
-    padding: 20px;
-  }
-
-  .cpanel {
-    display: none;
-  }
-
-  .cpanel.active {
-    display: block;
-  }
-
-  .cp-kicker {
-    font-size: 10.5px;
-    letter-spacing: 0.08em;
-    color: var(--dim);
-    margin-bottom: 6px;
-  }
-
-  .cp-big {
-    font-family: 'Bricolage Grotesque', sans-serif;
-    font-size: 28px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    color: var(--text);
-    margin-bottom: 14px;
-  }
-
-  .cp-sub {
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--accent);
-  }
-
-  .bars {
-    display: grid;
-    gap: 10px;
-    margin-bottom: 14px;
-  }
-
-  .bar-row span {
-    display: block;
-    font-size: 11px;
-    color: var(--muted);
-    margin-bottom: 3px;
-  }
-
-  .track {
-    width: 100%;
-    background: var(--surface-alt);
-    border-radius: 7px;
-    overflow: hidden;
-    border: 1px solid var(--border);
-  }
-
-  .fill {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    font-weight: 600;
-    padding: 4px 8px;
-    color: #ffffff;
-    white-space: nowrap;
-  }
-
-  .muted-fill {
-    background: #475569;
-  }
-
-  .accent-fill {
-    background: linear-gradient(90deg, var(--accent), var(--accent-2));
-  }
-
-  .green-fill {
-    background: linear-gradient(90deg, #059669, #34d399);
-    color: #022c22;
-  }
-
-  .cp-note {
-    font-size: 11px;
-    color: var(--dim);
-  }
-
-  /* Marquee Ticker */
-  .ticker {
-    overflow: hidden;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    background: color-mix(in srgb, var(--surface) 75%, transparent);
-    padding: 11px 0;
-    margin-bottom: 30px;
-  }
-
-  .ticker-track {
-    display: flex;
-    gap: 44px;
-    width: max-content;
-    font-size: 11.5px;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-    animation: oppTicker 34s linear infinite;
-  }
-
-  .ticker:hover .ticker-track {
-    animation-play-state: paused;
-  }
-
-  @keyframes oppTicker {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
-
-  /* Stats */
-  .stats-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 14px;
-    margin-bottom: 46px;
-  }
-
-  .stat-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 18px 20px;
-    box-shadow: var(--shadow);
-  }
-
-  .stat-val {
-    font-size: 22px;
-    font-weight: 700;
-    color: var(--accent);
-    margin-bottom: 4px;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .stat-lbl {
-    font-size: 12.6px;
-    color: var(--muted);
-  }
-
-  /* Featured Book Showcase */
-  .book-showcase {
-    margin: 12px 0 46px;
-  }
-
-  .book-card {
-    display: grid;
-    grid-template-columns: 1.25fr 0.75fr;
-    gap: 28px;
-    align-items: center;
-    background: var(--surface);
-    border: 1px solid var(--border-strong);
-    border-radius: 20px;
-    padding: 28px 30px;
-    box-shadow: var(--shadow);
-  }
-
-  .book-sub {
-    color: var(--muted);
-    font-size: 14.8px;
-    margin: 10px 0 14px;
-    line-height: 1.55;
-  }
-
-  .book-list {
-    padding-left: 18px;
-    display: grid;
-    gap: 6px;
-    font-size: 13.4px;
-    color: var(--text);
-    margin-bottom: 18px;
-  }
-
-  .book-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 12px;
-  }
-
-  .book-meta {
-    font-size: 11px;
-    color: var(--dim);
-  }
-
-  .book-specimen {
-    background: #F5F4EF;
-    color: #0F172A;
-    border: 1px solid #D6D3C9;
-    border-top: 6px solid #0F766E;
-    border-radius: 14px;
-    padding: 20px;
-    box-shadow: 0 18px 38px rgba(15, 23, 42, 0.22);
-  }
-
-  .spec-top {
-    display: flex;
-    justify-content: space-between;
-    font-size: 10px;
-    letter-spacing: 0.08em;
-    color: #0F766E;
-    font-weight: 600;
-    margin-bottom: 14px;
-  }
-
-  .spec-title {
-    font-family: 'Bricolage Grotesque', sans-serif;
-    font-size: 24px;
-    font-weight: 800;
-    line-height: 1.08;
-    letter-spacing: -0.02em;
-    margin-bottom: 8px;
-  }
-
-  .spec-title span {
-    color: #0F766E;
-  }
-
-  .spec-desc {
-    font-size: 12.2px;
-    color: #475569;
-    margin-bottom: 16px;
-    line-height: 1.4;
-  }
-
-  .spec-kpis {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-    margin-bottom: 16px;
-  }
-
-  .spec-kpi {
-    background: #FFFFFF;
-    border: 1px solid #E4E2DA;
-    border-radius: 8px;
-    padding: 8px 9px;
-  }
-
-  .spec-kpi strong {
-    display: block;
-    font-size: 12px;
-    color: #0F766E;
-  }
-
-  .spec-kpi span {
-    display: block;
-    font-size: 10px;
-    color: #475569;
-    line-height: 1.25;
-  }
-
-  .spec-foot {
-    display: flex;
-    justify-content: space-between;
-    font-size: 10.5px;
-    color: #475569;
-    border-top: 1px solid #E4E2DA;
-    padding-top: 10px;
-  }
-
-  /* Section Headings */
-  .section-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 14px;
-    flex-wrap: wrap;
-    margin: 46px 0 18px;
-  }
-
-  .section-head.compact {
-    margin: 50px 0 18px;
-  }
-
-  .sec-kicker {
-    display: block;
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    color: var(--accent);
-    margin-bottom: 4px;
-  }
-
-  h2 {
-    font-size: clamp(22px, 2.6vw, 28px);
-    font-weight: 800;
-    letter-spacing: -0.025em;
-  }
-
-  .filter-bar {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-
-  .filter-btn {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11.5px;
-    padding: 7px 12px;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--muted);
-    cursor: pointer;
-    transition: all 0.16s ease;
-  }
-
-  .filter-btn:hover,
-  .filter-btn.active {
-    border-color: var(--accent);
-    background: var(--accent-soft);
-    color: var(--accent);
-  }
-
-  .bento-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-  }
-
-  .table-wrap {
-    overflow-x: auto;
-    border-radius: 16px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    box-shadow: var(--shadow);
-  }
-
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13.5px;
-  }
-
-  th,
-  td {
-    padding: 13px 16px;
-    text-align: left;
-    border-bottom: 1px solid var(--border);
-  }
-
-  th {
-    background: var(--surface-alt);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-  }
-
-  tr:last-child td {
-    border-bottom: none;
-  }
-
-  .skills-bento {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 16px;
-  }
-
-  .skill-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    padding: 20px 22px;
-    box-shadow: var(--shadow);
-  }
-
-  .skill-num {
-    font-size: 11px;
-    color: var(--accent);
-    margin-bottom: 6px;
-  }
-
-  .skill-card h3 {
-    font-size: 16px;
-    font-weight: 700;
-    margin-bottom: 8px;
-  }
-
-  .skill-card p {
-    font-size: 13.2px;
-    color: var(--muted);
-    line-height: 1.58;
-  }
-
-  .exp-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 18px;
-  }
-
-  .plain-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 22px 24px;
-    box-shadow: var(--shadow);
-  }
-
-  .plain-head {
-    margin-bottom: 12px;
-  }
-
-  .plain-head h3 {
-    font-size: 16.5px;
-    font-weight: 700;
-  }
-
-  .period {
-    font-size: 11.5px;
-    color: var(--accent);
-  }
-
-  .plain-card ul {
-    padding-left: 18px;
-    display: grid;
-    gap: 8px;
-    font-size: 13.6px;
-  }
-
-  footer {
-    margin-top: 56px;
-    padding-top: 22px;
-    border-top: 1px solid var(--border);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    font-size: 13px;
-    color: var(--muted);
-  }
-
-  footer a {
-    color: var(--accent);
-    text-decoration: none;
-  }
-
-  .footer-note {
-    font-size: 11.5px;
-    color: var(--dim);
-  }
-
-  /* Scroll Reveal */
-  [data-reveal] {
-    opacity: 0;
-    transform: translateY(14px);
-    transition: opacity 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-
-  [data-reveal].revealed {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  @media (max-width: 960px) {
-    .hero {
-      grid-template-columns: 1fr;
-    }
-    .book-card {
-      grid-template-columns: 1fr;
-    }
-    .bento-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>
+</body>
+</html>
