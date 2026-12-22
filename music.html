@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Music I Made — EMXEA</title>
+  <meta name="description" content="My soul speaking without saying who or when." />
+  <meta name="theme-color" content="#07080c" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: "UnboundedLocal";
+      src: url("assets/Unbounded-wght.ttf") format("truetype");
+      font-weight: 200 900;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #07080c;
+      --ink: #f3eee5;
+      --muted: rgba(243, 238, 229, 0.56);
+      --line: rgba(243, 238, 229, 0.16);
+      --amber: #f5b651;
+      --font-display: "UnboundedLocal", ui-sans-serif, system-ui, sans-serif;
+      --font-serif: "Instrument Serif", Georgia, Cambria, serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --pad: clamp(18px, 4vw, 48px);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+      font-family: var(--font-serif);
+    }
+
+    ::selection { background: var(--amber); color: #0b0907; }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 80;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px var(--pad);
+      border-bottom: 1px solid rgba(243, 238, 229, 0.12);
+      mix-blend-mode: difference;
+    }
+
+    .topbar a, .topbar span {
+      color: var(--ink);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .topbar a:hover { opacity: 0.6; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      isolation: isolate;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 120px var(--pad) clamp(32px, 6vw, 64px);
+      overflow: hidden;
+    }
+
+    .hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+      transform: scale(1.1);
+      filter: brightness(0.84) contrast(1.06);
+      will-change: transform;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(to top, var(--bg) 4%, rgba(7, 8, 12, 0.36) 52%, rgba(7, 8, 12, 0.22) 100%);
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(3.2rem, 11vw, 9.6rem);
+      line-height: 0.88;
+      letter-spacing: -0.025em;
+    }
+
+    .hero-foot {
+      margin-top: clamp(24px, 4vw, 44px);
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .hero-note {
+      margin: 0;
+      max-width: 44ch;
+      font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+      line-height: 1.32;
+      color: rgba(243, 238, 229, 0.9);
+    }
+
+    .listen-link {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--amber);
+      text-decoration: none;
+      border-bottom: 1px solid var(--amber);
+      padding-bottom: 4px;
+      white-space: nowrap;
+      transition: opacity 0.2s;
+    }
+    .listen-link:hover { opacity: 0.7; }
+
+    /* Scrubbed triptych horizontal pan */
+    .pan-section {
+      position: relative;
+      overflow: hidden;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      height: 76vh;
+      min-height: 420px;
+    }
+
+    .pan-section img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 118%;
+      height: 100%;
+      object-fit: cover;
+      will-change: transform;
+      filter: contrast(1.06) brightness(0.92);
+    }
+
+    .pan-labels {
+      position: absolute;
+      bottom: 20px;
+      left: var(--pad);
+      right: var(--pad);
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(243, 238, 229, 0.85);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+      pointer-events: none;
+    }
+
+    /* Pure Editorial Essays — ZERO BOXES */
+    .essays {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: clamp(72px, 11vw, 150px) var(--pad);
+    }
+
+    .intro-quote {
+      margin: 0 0 clamp(60px, 9vw, 110px);
+      font-size: clamp(1.9rem, 4.4vw, 3.6rem);
+      line-height: 1.12;
+      max-width: 24ch;
+      letter-spacing: -0.015em;
+    }
+
+    .essay-row {
+      display: grid;
+      grid-template-columns: minmax(140px, 0.34fr) 1fr;
+      gap: clamp(20px, 4vw, 64px);
+      padding: clamp(36px, 5vw, 56px) 0;
+      border-top: 1px solid var(--line);
+      align-items: start;
+    }
+
+    .essay-row:last-child { border-bottom: 1px solid var(--line); }
+
+    @media (max-width: 760px) {
+      .essay-row { grid-template-columns: 1fr; gap: 14px; }
+    }
+
+    .essay-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .essay-meta strong {
+      display: block;
+      color: var(--amber);
+      font-weight: 500;
+    }
+
+    .essay-body h2 {
+      margin: 0 0 14px;
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: clamp(1.5rem, 3.4vw, 2.6rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+
+    .essay-body p {
+      margin: 0;
+      max-width: 56ch;
+      font-size: clamp(1.15rem, 1.9vw, 1.4rem);
+      line-height: 1.5;
+      color: rgba(243, 238, 229, 0.84);
+    }
+
+    .essay-sound {
+      margin-top: 18px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Closing */
+    .closing {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: clamp(48px, 8vw, 110px) var(--pad) clamp(64px, 9vw, 120px);
+      text-align: center;
+    }
+
+    .closing blockquote {
+      margin: 0 auto 38px;
+      max-width: 24ch;
+      font-style: italic;
+      font-size: clamp(2rem, 5vw, 4rem);
+      line-height: 1.1;
+    }
+
+    .closing-nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 28px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .closing-nav a {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 4px;
+      transition: color 0.25s, border-color 0.25s;
+    }
+
+    .closing-nav a:hover {
+      color: var(--amber);
+      border-color: var(--amber);
+    }
+
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 24px var(--pad);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a href="./">← Index</a>
+    <span>SIDE B // EMXEA</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img id="musicHeroImg" src="assets/music-studio.jpg" alt="Late-night music studio with amber and violet soundwaves drifting into rain" />
+      <span class="eyebrow">Liner Notes · EMXEA</span>
+      <h1>The Music I Made</h1>
+      <div class="hero-foot">
+        <p class="hero-note">
+          My soul speaking without saying who or when — written after the machines go quiet.
+        </p>
+        <a class="listen-link" href="https://youtu.be/6-1S86ehZzo" target="_blank" rel="noopener noreferrer">
+          Listen on YouTube ↗
+        </a>
+      </div>
+    </section>
+
+    <section class="pan-section" id="panSection">
+      <img id="panImg" src="assets/three-chapters.jpg" alt="Nocturnal horizon fading from pale blue lantern to crimson moon behind rain glass to warm amber light" />
+      <div class="pan-labels">
+        <span>Learning</span>
+        <span>Silence</span>
+        <span>Stillness</span>
+      </div>
+    </section>
+
+    <section class="essays">
+      <p class="intro-quote js-reveal">
+        You don't need to know who a song was written for to hear what it cost to write it.
+      </p>
+
+      <article class="essay-row js-reveal">
+        <div class="essay-meta">
+          <strong>01 / Learning</strong>
+          Soft Light
+        </div>
+        <div class="essay-body">
+          <h2>Learning to Hold What Matters</h2>
+          <p>
+            Some versions of us only understand the weight of gentleness after it slips through our fingers.
+            These notes come from quiet humility — no blame, only gratitude for the grace that taught a
+            younger heart how to care better.
+          </p>
+          <div class="essay-sound">Soft keys · open distance · quiet gratitude</div>
+        </div>
+      </article>
+
+      <article class="essay-row js-reveal">
+        <div class="essay-meta">
+          <strong>02 / Silence</strong>
+          Rain Glass
+        </div>
+        <div class="essay-body">
+          <h2>Words That Stayed Unsent</h2>
+          <p>
+            Some feelings don't ask to be answered — they just need a room where they can exist without
+            disturbing the silence. When understanding runs out, melody becomes the only honest way to let
+            something heavy breathe without turning bitter.
+          </p>
+          <div class="essay-sound">Late reverb · unfinished chords · respect over noise</div>
+        </div>
+      </article>
+
+      <article class="essay-row js-reveal">
+        <div class="essay-meta">
+          <strong>03 / Stillness</strong>
+          Warm Lamp
+        </div>
+        <div class="essay-body">
+          <h2>Where the Light Stays On</h2>
+          <p>
+            Eventually you stop chasing storms and start protecting peace. The quietest songs are about
+            showing up whole — choosing kindness, staying loyal, keeping both feet on the ground, and
+            building a life that feels like home.
+          </p>
+          <div class="essay-sound">Warm amber tone · steady pulse · building forward</div>
+        </div>
+      </article>
+    </section>
+
+    <section class="closing js-reveal">
+      <blockquote>
+        "No bitterness. No masks. Just a good heart learning out loud."
+      </blockquote>
+      <div class="closing-nav">
+        <a href="https://youtu.be/6-1S86ehZzo" target="_blank" rel="noopener noreferrer">Featured Track ↗</a>
+        <a href="https://www.instagram.com/emxea_/" target="_blank" rel="noopener noreferrer">Instagram (@emxea_)</a>
+        <a href="./#business">Shall we do business?</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>EMXEA // CHENNAI</span>
+    <span>SIDE B · LINER NOTES</span>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script>
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduce && window.gsap) {
+      gsap.registerPlugin(ScrollTrigger);
+      if (window.Lenis) {
+        const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+        lenis.on("scroll", ScrollTrigger.update);
+        gsap.ticker.add((time) => lenis.raf(time * 1000));
+        gsap.ticker.lagSmoothing(0);
+      }
+
+      gsap.to("#musicHeroImg", {
+        yPercent: 16,
+        scale: 1.2,
+        ease: "none",
+        scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
+      });
+
+      gsap.fromTo("#panImg",
+        { xPercent: 0 },
+        {
+          xPercent: -15,
+          ease: "none",
+          scrollTrigger: { trigger: "#panSection", start: "top bottom", end: "bottom top", scrub: true }
+        }
+      );
+
+      gsap.utils.toArray(".js-reveal").forEach((el) => {
+        gsap.from(el, {
+          y: 34,
+          opacity: 0,
+          duration: 0.9,
+          ease: "power3.out",
+          scrollTrigger: { trigger: el, start: "top 86%", once: true }
+        });
+      });
+    }
+  </script>
+</body>
+</html>
