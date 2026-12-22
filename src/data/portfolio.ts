@@ -57,6 +57,22 @@ export const HERO_STATS = [
 
 export const PROJECTS: ProjectItem[] = [
   {
+    id: 'aii-b2b-mcp-suite',
+    category: 'systems',
+    categoryLabel: 'Systems & SaaS',
+    title: 'Zero-Key B2B Intelligence Suite — 3 Apify Pay-Per-Event + Hosted MCP Actors',
+    repoUrl: 'https://apify.com/opptunist/aii-sec-filing-intel',
+    badge: 'Apify Store · FastMCP · 256 MB RAM · $0 API Cost',
+    summary:
+      'Three zero-proxy, zero-browser public-data intelligence Actors that join 3–4 official APIs per call into compact agent-ready verdicts with SHA-256 provenance receipts (Batch + Hosted /mcp + REST).',
+    bullets: [
+      'SEC Filing & Risk Signal Radar (aii-sec-filing-intel · $0.005/company): Joins SEC EDGAR tickers, submissions, decoded 8-K item codes, NT late-filing notices, and XBRL financials (caught live NVDA NT 10-Q + $215.94B FY revenue, +65.47% YoY).',
+      'OSS Supply-Chain & CVE Risk Gate (aii-pkg-supplychain-audit · $0.004/pkg): Joins OSV.dev CVEs, npm/PyPI metadata & downloads, license checks, and OpenSSF Scorecard into ALLOW/REVIEW/BLOCK gates with exact upgrade hints.',
+      'B2B Domain Trust & Vendor X-Ray (aii-domain-trust-radar · $0.006/domain): Joins RDAP age/registrar, Cloudflare DoH DNS (MX/SPF/DMARC/CAA), crt.sh CT subdomains, live HTTPS security headers, and /llms.txt probes.',
+    ],
+    tags: ['Apify Actors', 'FastMCP', 'SEC EDGAR', 'OSV.dev', 'RDAP / DoH', 'SHA-256 Receipts'],
+  },
+  {
     id: 'aii-w4-swap',
     category: 'ml',
     categoryLabel: 'ML & Kernels',
