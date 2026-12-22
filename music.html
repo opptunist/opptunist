@@ -6,6 +6,18 @@
   <title>The Music I Made — EMXEA</title>
   <meta name="description" content="My soul speaking without saying who or when." />
   <meta name="theme-color" content="#07080c" />
+  <link rel="canonical" href="https://opptunist.github.io/opptunist/music.html" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <meta property="og:type" content="music.playlist" />
+  <meta property="og:title" content="The Music I Made — EMXEA" />
+  <meta property="og:description" content="My soul speaking without saying who or when." />
+  <meta property="og:url" content="https://opptunist.github.io/opptunist/music.html" />
+  <meta property="og:image" content="https://opptunist.github.io/opptunist/assets/music-studio.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Music I Made — EMXEA" />
+  <meta name="twitter:description" content="My soul speaking without saying who or when." />
+  <meta name="twitter:image" content="https://opptunist.github.io/opptunist/assets/music-studio.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -68,7 +80,9 @@
       align-items: center;
       padding: 16px var(--pad);
       border-bottom: 1px solid rgba(243, 238, 229, 0.12);
-      mix-blend-mode: difference;
+      background: rgba(7, 8, 12, 0.68);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
     }
 
     .topbar a, .topbar span {
@@ -334,7 +348,7 @@
 
   <header class="topbar">
     <a href="./">← Index</a>
-    <span>SIDE B // EMXEA</span>
+    <span style="color:#ff5430">● SIDE B // EMXEA</span>
   </header>
 
   <main>
@@ -353,7 +367,7 @@
     </section>
 
     <section class="pan-section" id="panSection">
-      <img id="panImg" src="assets/three-chapters.jpg" alt="Nocturnal horizon fading from pale blue lantern to crimson moon behind rain glass to warm amber light" />
+      <img id="panImg" loading="lazy" decoding="async" src="assets/three-chapters.jpg" alt="Nocturnal horizon fading from pale blue lantern to crimson moon behind rain glass to warm amber light" />
       <div class="pan-labels">
         <span>Learning</span>
         <span>Silence</span>

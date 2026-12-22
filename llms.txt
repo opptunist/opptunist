@@ -1,0 +1,33 @@
+# Aswin V (@opptunist) — Story, Systems & Sound
+
+> Aswin Vincent Raj (`@opptunist` / `@emxea_`) is an AI Systems Engineer and Enterprise Automation Lead based in Chennai, India. He builds compact, fail-closed AI systems, zero-API-key Hosted MCP intelligence APIs on Apify Store, W4→FP8 Triton inference kernels, and enterprise RPA pipelines.
+
+## Canonical Links
+- [Portfolio & Story](https://opptunist.github.io/opptunist/): Main unified portfolio (editorial story, live MCP APIs, verified telemetry & limits, Side B sound).
+- [Full LLM Dossier](https://opptunist.github.io/opptunist/llms-full.txt): Complete structured factual reference with benchmarks, API pricing, and credentials.
+- [HTML Resume](https://opptunist.github.io/opptunist/resume.html): Print-ready CV.
+- [PDF Resume (Dec 2026)](https://opptunist.github.io/opptunist/Aswin_V_Resume_Dec2026.pdf): Downloadable 2-page PDF.
+- [Side B — The Music I Made](https://opptunist.github.io/opptunist/music.html): Liner notes & sound by EMXEA.
+
+## Live Apify Pay-Per-Event + Hosted MCP APIs (Zero API Key)
+- [SEC Filing & Risk Signal Radar](https://apify.com/opptunist/aii-sec-filing-intel): `$0.005`/company (`$0.0005` batch start). Joins SEC EDGAR `company_tickers`, `submissions`, decoded `8-K` risk codes, `NT 10-K/Q` late-filing alerts, and XBRL FY financials with SHA-256 receipts.
+- [OSS Supply-Chain & CVE Risk Gate](https://apify.com/opptunist/aii-pkg-supplychain-audit): `$0.004`/package (`$0.0005` batch start). Joins OSV.dev CVEs, npm/PyPI metadata & downloads, license checks, and OpenSSF Scorecard into `ALLOW`/`REVIEW`/`BLOCK` verdicts.
+- [B2B Domain Trust & Vendor X-Ray](https://apify.com/opptunist/aii-domain-trust-radar): `$0.006`/domain (`$0.0005` batch start). Joins RDAP age/registrar, Cloudflare DoH DNS (`MX`/`SPF`/`DMARC`/`CAA`), `crt.sh` CT subdomains, live HTTPS security headers, and `/llms.txt`.
+- [AI Grounding Verifier & Tool-Call Gate](https://apify.com/opptunist/aii-verifier-apify-actor): Deterministic RAG sufficiency & pre-execution tool-call gate with SHA-256 receipt chains.
+
+## Open-Source & Cloud Systems
+- [Aii JARVIS Brain](https://emxea-aii-jarvis-brain.hf.space): Live multi-engine Agent OS with 26 stateless MCP tools, SQLite FTS5, CaMeL security, and AST formal gating.
+- [aii-w4-swap](https://github.com/opptunist/aii-w4-swap): Hadamard-W4 DiT compression (`3.54–3.61×`) + Triton FP8 kernel (`1.13×` BF16 MIG) + `23.27 ms` SQLite LoRA hot-swap.
+- [aii-tools-lab](https://github.com/opptunist/aii-tools-lab): Two-stage tool router lifting `Qwen3.5-0.8B` CPU from `32.5%` to `40/40` dev & `24/24` unseen holdout (`100%`).
+- [aii-context-kit](https://github.com/opptunist/aii-context-kit): OS-locked file memory (`0/10` race losses) & tamper-evident SHA-256 hash chains.
+- [aii-local-search](https://github.com/opptunist/aii-local-search): Zero-paid-API FastAPI multi-engine search with SSRF protection.
+- [The Constraint-Breaker Playbook](https://tunist.gumroad.com/l/constraint-breaker-playbook): 64-page field manual (`$9.99` digital edition).
+
+## Contact & Profiles
+- Email: theopp.tunist@gmail.com
+- GitHub: https://github.com/opptunist
+- Apify Store: https://apify.com/opptunist
+- LinkedIn: https://www.linkedin.com/in/aswin-vincent-raj-a47630452/
+- Hugging Face: https://huggingface.co/emxea
+- X: https://x.com/Aswin_Aii
+- Instagram: https://www.instagram.com/emxea_/

@@ -1,0 +1,58 @@
+# Aswin Vincent Raj (@opptunist) — Complete Verified Dossier (llms-full.txt)
+
+Last Updated: 2026-12-23
+Location: Chennai, Tamil Nadu, India (Open to Remote / Relocation)
+Email: theopp.tunist@gmail.com
+Portfolio: https://opptunist.github.io/opptunist/
+Resume (HTML): https://opptunist.github.io/opptunist/resume.html
+Resume (PDF): https://opptunist.github.io/opptunist/Aswin_V_Resume_Dec2026.pdf
+
+## Summary
+Aswin V is an AI Systems Engineer and Enterprise Automation Lead known for building compact, deterministic, fail-closed AI architectures under tight hardware constraints (7.4 GB local Ryzen 5 4500U laptop, zero local CUDA GPU) and documenting negative ablations and limits alongside every win.
+
+## Enterprise Track Record
+- Role: Senior Officer — CMA CGM Global Business Services (CEVA Logistics Division), Dec 2021 – Present.
+- Honor: CMA CGM Eureka — Idea of the Year (Nov 2026) for cutting payroll and USA operational billing workload from 4.0 FTE to 0.5 FTE (87.5% reduction).
+- Prior Honor: CEVA GEM Award — Performer of the Month (2023).
+- Stack: ABBYY Vantage (IDP), Automation Anywhere, Power Automate, Power BI, Python, VBA, Cargowise, OFS.
+- Education: B.C.A., Patrician College of Arts and Science, University of Madras (2018–2021, 70%).
+- Certifications: Google Certified Data Analyst; SAP Business One (Production & Logistics); NSIC Big Data & Entrepreneurship.
+
+## Live Monetized Apify Actors (Pay-Per-Event + Hosted Standby /mcp)
+All three run on 256 MB min RAM with zero API keys, zero proxies, zero headless browsers, and emit SHA-256 provenance receipts (`receipt_sha256` + `sources[]`).
+
+1. SEC Filing & Risk Signal Radar (`aii-sec-filing-intel`)
+   - URL: https://apify.com/opptunist/aii-sec-filing-intel
+   - Price: $0.005 USD per `company-brief` ($0.0005 batch `actor-start`)
+   - Sources joined: SEC EDGAR `company_tickers.json`, `submissions/CIK*.json`, `api/xbrl/companyfacts/CIK*.json`
+   - Outputs: Decoded 8-K items (1.03, 2.05, 4.01, 4.02, 5.02, etc.), NT 10-K/NT 10-Q late filings, S-1/S-3 dilution shelves, SC 13D activist stakes, Form 4 clustering, FY XBRL financials with YoY growth, net margin, cash-to-debt, `CLEAN`/`WATCH`/`ALERT` score (0–100).
+   - Verified live test (Dec 22, 2026): `NVDA` -> `ALERT 59/100`, FY revenue `$215,938,000,000` (`2026-01-25`, `+65.47%` YoY), net margin `55.6%`, caught real `2026-12-04` `NT 10-Q`.
+
+2. OSS Supply-Chain & CVE Risk Gate (`aii-pkg-supplychain-audit`)
+   - URL: https://apify.com/opptunist/aii-pkg-supplychain-audit
+   - Price: $0.004 USD per `package-audited` ($0.0005 batch `actor-start`)
+   - Sources joined: OSV.dev (`api.osv.dev/v1/query`), npm Registry + Downloads API, PyPI JSON API, OpenSSF Scorecard (`api.securityscorecards.dev`)
+   - Outputs: `ALLOW`/`REVIEW`/`BLOCK` verdict, risk score (0–100), live CVEs + fix hints, package age (<30d typosquat alert), staleness (>2yr), maintainer count, license risk (AGPL/SSPL/BSL), OpenSSF score (0–10).
+   - Verified live test (Dec 22, 2026): `npm:lodash@4.17.20` -> `REVIEW 48/100` (4 CVEs, upgrade `-> 4.18.1`); `pypi:requests@2.34.2` -> `ALLOW 0/100` (Apache-2.0, OpenSSF `7.7/10`).
+
+3. B2B Domain Trust & Vendor X-Ray (`aii-domain-trust-radar`)
+   - URL: https://apify.com/opptunist/aii-domain-trust-radar
+   - Price: $0.006 USD per `domain-xray` ($0.0005 batch `actor-start`)
+   - Sources joined: RDAP (`rdap.org`), Cloudflare DoH DNS (`A`/`AAAA`/`MX`/`NS`/`TXT`/`DMARC`/`CAA`), Certificate Transparency (`crt.sh`), live HTTPS header probe (`/robots.txt`, `/llms.txt`, `/.well-known/security.txt`)
+   - Outputs: `TRUSTED`/`CAUTION`/`HIGH_RISK` verdict, trust score (0–100), domain age, registrar, email provider classification (Google Workspace, M365, Zoho, Proton, Proofpoint, Mimecast), SPF/DMARC policy strength, CT subdomain count, security headers.
+   - Verified live test (Dec 22, 2026): `stripe.com` -> `TRUSTED 100/100`, `11,424` days old, Google Workspace, DMARC `reject`, SPF `~all`, `173` CT subdomains, `llms.txt=true`.
+
+4. AI Grounding Verifier & Tool-Call Gate (`aii-verifier-apify-actor`)
+   - URL: https://apify.com/opptunist/aii-verifier-apify-actor
+   - Purpose: Deterministic slot-aware RAG sufficiency gate, pre-execution tool-call provenance gate, and SHA-256 receipt-chain auditor (<1 ms, zero LLM calls).
+
+## Verified Benchmarks & Honest Limits
+- `aii-w4-swap` DiT GEMM (4096x3840x10240, Blackwell MIG CC 12.0): `1.675 ms` vs `1.890 ms` BF16 (`1.13x`), `3.54–3.61x` compression. Honest limit: `M=64` decode runs `0.48x` BF16 (Python wrapper overhead); T4 falls back to `0.57–0.77x`.
+- 240-layer SQLite LoRA hot-swap: `23.27 ms` (Blackwell MIG), `66.43 ms` (Kaggle T4), `160.0 KB` SQLite DB for `1,000` adapters.
+- `aii-tools-lab` Two-Stage Router (v10, `Qwen3.5-0.8B-Q5_K_M` CPU, `0.89s` load): `40/40 (100%)` dev, `24/24 (100%)` unseen holdout (up from `32.5%` monolithic baseline). Honest limit: v7 inline few-shots regressed `85% -> 80%` (removed).
+- `aii-verifier` (Python stdlib, 22 multi-numeral items / 33 decoys): `84.8%` decoy rejection, `76.2%` certified precision (`100%` isolated multi-numeral). Honest limit: retired earlier inflated `27.6%` copy-policy eval.
+- 645k SQLite FTS5 Knowledge Pack (`296.74 MB` `.sqlite.gz`, 4c AMD EPYC): HotpotQA `8% -> 34%`, SciQ `30% -> 58%`, `~43 tok/s` (`$0` API). Blind test splits strictly excluded.
+
+## Publications & Creative Work
+- Book: *The Constraint-Breaker Playbook* (64 pages, $9.99 digital PDF/EPUB): https://tunist.gumroad.com/l/constraint-breaker-playbook
+- Sound / Music (Side B by EMXEA): https://opptunist.github.io/opptunist/music.html
